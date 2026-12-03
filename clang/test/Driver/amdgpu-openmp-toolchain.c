@@ -29,6 +29,37 @@
 // CHECK-PHASES: 12: assembler, {11}, object, (host-openmp)
 // CHECK-PHASES: 13: clang-linker-wrapper, {12}, image, (host-openmp)
 
+// RUN:   %clang -ccc-print-phases --target=x86_64-unknown-linux-gnu -fopenmp -fopenmp-targets=amdgcn-amd-amdhsa -Xopenmp-target=amdgcn-amd-amdhsa -march=gfx906 \
+// RUN:     -Xopenmp-target=amdgcn-amd-amdhsa -fno-offload-lto %s 2>&1 | FileCheck --check-prefix=CHECK-PHASES-NO-LTO %s
+// CHECK-PHASES-NO-LTO: 7: backend, {6}, assembler, (device-openmp, gfx906)
+// CHECK-PHASES-NO-LTO: 8: assembler, {7}, object, (device-openmp, gfx906)
+
+// -Xarch_<cpu> cannot change the offload LTO mode: it would apply to the device
+// compile jobs but not to the device link.
+// RUN:   not %clang -### --target=x86_64-unknown-linux-gnu -fopenmp --offload-arch=gfx906 \
+// RUN:     -Xarch_gfx906 -fno-offload-lto -nogpulib %s 2>&1 | FileCheck --check-prefix=CHECK-XARCH-LTO %s
+// CHECK-XARCH-LTO: error: invalid Xarch argument: '-Xarch_gfx906 -fno-offload-lto', the offload LTO mode cannot be set for one architecture
+// RUN:   not %clang -### --target=x86_64-unknown-linux-gnu -fopenmp --offload-arch=gfx906 \
+// RUN:     -Xarch_gfx906 -fno-openmp-target-jit -nogpulib %s 2>&1 | FileCheck --check-prefix=CHECK-XARCH-JIT %s
+// CHECK-XARCH-JIT: error: invalid Xarch argument: '-Xarch_gfx906 -fno-openmp-target-jit', the offload LTO mode cannot be set for one architecture
+// RUN:   %clang -ccc-print-phases --target=x86_64-unknown-linux-gnu -fopenmp --offload-arch=gfx906 \
+// RUN:     -Xarch_device -fno-offload-lto -nogpulib %s 2>&1 | FileCheck --check-prefix=CHECK-PHASES-NO-LTO %s
+
+// The linker wrapper embeds bitcode for all targets if the host link arguments
+// have -fopenmp-target-jit, so the device code is LTO bitcode then.
+// RUN:   %clang -ccc-print-phases --target=x86_64-unknown-linux-gnu -fopenmp --offload-arch=gfx906 -fopenmp-target-jit \
+// RUN:     -Xarch_device -fno-openmp-target-jit -Xarch_device -fno-offload-lto -nogpulib %s 2>&1 \
+// RUN:   | FileCheck --check-prefix=CHECK-PHASES-JIT %s
+// RUN:   %clang -ccc-print-phases --target=x86_64-unknown-linux-gnu -fopenmp --offload-arch=gfx906 -Xarch_host -fopenmp-target-jit \
+// RUN:     -Xarch_device -fno-offload-lto -nogpulib %s 2>&1 | FileCheck --check-prefix=CHECK-PHASES-JIT %s
+// RUN:   %clang -### --target=x86_64-unknown-linux-gnu -fopenmp --offload-arch=gfx906 -Xarch_host -fopenmp-target-jit \
+// RUN:     -Xarch_device -fno-offload-lto -nogpulib %s 2>&1 | FileCheck --check-prefix=CHECK-JIT-EMBED %s
+// CHECK-PHASES-JIT: 7: backend, {6}, lto-bc, (device-openmp, gfx906)
+// CHECK-JIT-EMBED: clang-linker-wrapper{{.*}}--embed-bitcode
+// A device-only compilation has no device link and keeps the toolchain's choice.
+// RUN:   %clang -ccc-print-phases --target=x86_64-unknown-linux-gnu -fopenmp --offload-arch=gfx906 \
+// RUN:     --offload-device-only -c -fopenmp-target-jit -nogpulib %s 2>&1 | FileCheck --check-prefix=CHECK-PHASES-NO-LTO %s
+
 // RUN:   %clang -### --target=x86_64-unknown-linux-gnu -ccc-print-bindings -fopenmp -fopenmp-targets=amdgcn-amd-amdhsa -Xopenmp-target=amdgcn-amd-amdhsa -march=gfx803 -nogpulib %s 2>&1 | FileCheck %s --check-prefix=CHECK-BINDINGS
 // RUN:   %clang -### --target=x86_64-unknown-linux-gnu -ccc-print-bindings -fopenmp -fopenmp-targets=amdgcn-amd-amdhsa --offload-arch=gfx803 -nogpulib %s 2>&1 | FileCheck %s --check-prefix=CHECK-BINDINGS
 // CHECK-BINDINGS: "x86_64-unknown-linux-gnu" - "clang", inputs: ["[[INPUT:.+]]"], output: "[[HOST_BC:.+]]"

@@ -4300,8 +4300,25 @@ Driver::BuildOffloadingActions(Compilation &C, llvm::opt::DerivedArgList &Args,
         // Propagate the ToolChain so we can use it in ConstructPhaseAction.
         A->propagateDeviceOffloadInfo(Kind, TCAndArch->second,
                                       TCAndArch->first);
-        A = ConstructPhaseAction(C, Args, Phase, A, Kind,
-                                 TCAndArch->first->getLTOMode(Args, Kind));
+        // For OpenMP, the backend phase picks the LTO mode from the device
+        // arguments, as the device link does. If this command runs the linker
+        // wrapper and the host link arguments have -fopenmp-target-jit, the
+        // linker wrapper embeds bitcode for all targets, so use LTO then.
+        LTOKind LTOMode;
+        if (Kind == Action::OFK_OpenMP && Phase == phases::Backend) {
+          LTOMode = TCAndArch->first->getLTOMode(
+              C.getArgsForToolChain(TCAndArch->first, /*BA=*/{}, Kind), Kind);
+          if (!offloadDeviceOnly() && getFinalPhase(Args) == phases::Link &&
+              !ShouldEmitStaticLibrary(Args) &&
+              C.getArgsForToolChain(&C.getDefaultToolChain(), /*BA=*/{},
+                                    Action::OFK_None)
+                  .hasFlag(options::OPT_fopenmp_target_jit,
+                           options::OPT_fno_openmp_target_jit, false))
+            LTOMode = LTOK_Full;
+        } else {
+          LTOMode = TCAndArch->first->getLTOMode(Args, Kind);
+        }
+        A = ConstructPhaseAction(C, Args, Phase, A, Kind, LTOMode);
 
         if (isa<CompileJobAction>(A) && isa<CompileJobAction>(HostAction) &&
             Kind == Action::OFK_OpenMP &&
