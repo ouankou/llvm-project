@@ -13,6 +13,13 @@
 // RUN: %clang -ccc-print-phases --target=spirv64 -flto %t/a.o %t/b.o 2>&1 | FileCheck --check-prefix=CHECK-POSITIVE-PHASES-OBJ %s
 // RUN: not %clang -### --target=spirv64 -flto %t/a.o %t/b.o --sycl-link 2>&1 | FileCheck --check-prefix=CHECK-ERROR %s
 
+// RUN: %clang -### --target=spirv64 -flto -O1 %t/a.o %t/b.o 2>&1 | FileCheck --check-prefix=CHECK-OPTIONS %s
+// CHECK-OPTIONS: llvm-lto{{(.exe)?}}" "-O1" "{{.*}}a.o" "{{.*}}b.o" "-o" "a.out" "-enable-lto-internalization=false"
+// RUN: %clang -### --target=spirv64 -flto -O2 -Wl,-O0 %t/a.o %t/b.o 2>&1 | FileCheck --check-prefix=CHECK-LINKER-OPT %s
+// CHECK-LINKER-OPT: llvm-lto{{(.exe)?}}" "-O2" "-O0"
+// RUN: %clang -### --target=spirv64 -flto -O2 -fno-vectorize -fno-slp-vectorize -Wl,-vectorize-slp=1 %t/a.o %t/b.o 2>&1 | FileCheck --check-prefix=CHECK-VECTORIZE %s
+// CHECK-VECTORIZE: llvm-lto{{(.exe)?}}" "-O2" "-vectorize-loops=0" "-vectorize-slp=0" "-vectorize-slp=1"
+
 // CHECK-POSITIVE-TOOL: llvm-lto{{.*}} "{{.*}}a-{{.*}}.o" "{{.*}}b-{{.*}}.o" "--disable-verify" "-o" "a.out" "-enable-lto-internalization=false"
 
 // CHECK-POSITIVE-PHASES: 0: input, "{{.*}}a.c", c
