@@ -27,6 +27,12 @@
 // RUN: %clang -### -target x86_64-linux-gnu -nocudalib --cuda-feature=+ptx61 --offload-arch=sm_70 --cuda-path=%S/Inputs/CUDA_111/usr/local/cuda %s 2>&1 | FileCheck -check-prefix MANUAL-FEATURE %s
 // MANUAL-FEATURE: -cc1{{.*}}-target-feature{{.*}}+ptx61
 
+// Only OpenMP picks the device LTO phase from the device arguments.
+// RUN: %clang -### -target x86_64-linux-gnu -nocudalib -ccc-print-phases -fgpu-rdc --cuda-emit-nvcc-abi \
+// RUN:        --offload-arch=sm_52 --cuda-path=%S/Inputs/CUDA_111/usr/local/cuda -Xarch_device -foffload-lto %s 2>&1 \
+// RUN: | FileCheck -check-prefix NVCC-ABI-LTO %s
+// NVCC-ABI-LTO: backend, {{.*}}, assembler, (device-cuda, sm_52)
+
 // RUN: %clang -### -target x86_64-linux-gnu -nocudalib -ccc-print-bindings --offload-link %s 2>&1 \
 // RUN: | FileCheck -check-prefix DEVICE-LINK %s
 

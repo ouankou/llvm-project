@@ -31,6 +31,23 @@
 // PHASES-JIT-NEXT: 12: assembler, {11}, object, (host-openmp)
 // PHASES-JIT-NEXT: 13: clang-linker-wrapper, {12}, image, (host-openmp)
 
+// -fopenmp-target-jit does not change CUDA device code.
+// RUN: %clang -### --target=x86_64-unknown-linux-gnu -ccc-print-phases -x cuda --offload-arch=sm_52 \
+// RUN:   --cuda-path=%S/Inputs/CUDA_111/usr/local/cuda -nocudainc -nocudalib -Xarch_host -fopenmp-target-jit %s 2>&1 \
+// RUN: | FileCheck -check-prefix=PHASES-CUDA %s
+// PHASES-CUDA: backend, {{.*}}, assembler, (device-cuda, sm_52)
+
+// Without a linker wrapper job, -fopenmp-target-jit for the host does not change
+// the device code.
+// RUN: %clang -### --target=x86_64-unknown-linux-gnu -ccc-print-phases -fopenmp=libomp -S \
+// RUN:   --offload-arch=sm_52 --cuda-path=%S/Inputs/CUDA_111/usr/local/cuda -Xarch_host -fopenmp-target-jit %s 2>&1 \
+// RUN: | FileCheck -check-prefix=PHASES-JIT-S %s
+// RUN: %clang -### --target=x86_64-unknown-linux-gnu -ccc-print-phases -fopenmp=libomp --emit-static-lib \
+// RUN:   --offload-arch=sm_52 --cuda-path=%S/Inputs/CUDA_111/usr/local/cuda -Xarch_host -fopenmp-target-jit %s 2>&1 \
+// RUN: | FileCheck -check-prefixes=PHASES-JIT-S,PHASES-JIT-LIB %s
+// PHASES-JIT-S: backend, {{.*}}, assembler, (device-openmp, sm_52)
+// PHASES-JIT-LIB: static-lib-linker
+
 // Check that we add the `--embed-bitcode` flag to the linker wrapper.
 // RUN: %clang -### --target=x86_64-unknown-linux-gnu -fopenmp=libomp \
 // RUN:   --cuda-path=%S/Inputs/CUDA_111/usr/local/cuda \
