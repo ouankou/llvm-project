@@ -32,4 +32,15 @@ void SPIRVOpenMPToolChain::addClangTargetOptions(
     return;
   addOpenMPDeviceRTL(getDriver(), DriverArgs, CC1Args, "", getTriple(), HostTC);
 }
+
+LTOKind SPIRVOpenMPToolChain::getLTOMode(const ArgList &Args,
+                                         Action::OffloadKind Kind) const {
+  LTOKind Mode = SPIRVToolChain::getLTOMode(Args, Kind);
+  if (getDriver().offloadDeviceOnly() &&
+      !Args.hasArg(options::OPT_foffload_lto, options::OPT_foffload_lto_EQ) &&
+      !Args.hasFlag(options::OPT_fopenmp_target_jit,
+                    options::OPT_fno_openmp_target_jit, false))
+    return LTOK_None;
+  return Mode;
+}
 } // namespace clang::driver::toolchains

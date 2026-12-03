@@ -8618,7 +8618,11 @@ void Clang::ConstructJob(Compilation &C, const JobAction &JA,
 
   if (Arg *A = Args.getLastArg(options::OPT_ffat_lto_objects,
                                options::OPT_fno_fat_lto_objects)) {
-    if (IsUsingLTO && A->getOption().matches(options::OPT_ffat_lto_objects)) {
+    // SPIR-V has no fat object format. OpenMP SPIR-V device code is embedded in
+    // the host object, so only the host object can be fat.
+    if (IsUsingLTO && A->getOption().matches(options::OPT_ffat_lto_objects) &&
+        !(JA.isDeviceOffloading(Action::OFK_OpenMP) && Triple.isSPIRV() &&
+          !D.offloadDeviceOnly())) {
       assert(LTOMode == LTOK_Full || LTOMode == LTOK_Thin);
       if (!Triple.isOSBinFormatELF() && !Triple.isOSBinFormatCOFF()) {
         D.Diag(diag::err_drv_unsupported_opt_for_target)

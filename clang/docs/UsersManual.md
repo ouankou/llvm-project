@@ -5717,7 +5717,7 @@ Execute `clang-cl /?` to see a list of supported options:
 >                           Use external machine object code emitter.
 >   -fno-knr-functions      Disable support for K&R C function declarations
 >   -fno-lto                Disable LTO mode (default)
->   -fno-offload-lto        Disable LTO mode (default) for offload compilation
+>   -fno-offload-lto        Disable LTO mode for offload compilation
 >   -fno-offload-via-llvm   Don't use LLVM/Offload as portable offloading runtime.
 >   -fno-profile-generate   Disable generation of profile instrumentation.
 >   -fno-profile-instr-generate
