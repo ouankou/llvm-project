@@ -70,3 +70,20 @@
 // CHECK-LINKER-ARG-NOT: -mllvm
 // CHECK-LINKER-ARG-NOT: --spirv-ext=+SPV_INTEL_function_pointers
 // CHECK-LINKER-ARG: --linker-path
+
+// The -mllvm options go to the device link as compiler options, not as linker
+// options. This also holds with host LTO (-flto=full), which makes the SPIR-V
+// toolchain report native LLVM support.
+// RUN: %clang -mllvm --spirv-ext=+SPV_INTEL_inline_assembly -### --target=x86_64-unknown-linux-gnu -fopenmp=libomp -fopenmp-targets=spirv64-intel \
+// RUN:        -foffload-lto -nogpulib %s 2>&1 \
+// RUN: | FileCheck %s --check-prefix=CHECK-LTO-MLLVM --implicit-check-not=--device-linker=spirv64-intel=-mllvm
+// RUN: %clang -mllvm --spirv-ext=+SPV_INTEL_inline_assembly -### --target=x86_64-unknown-linux-gnu -fopenmp=libomp -fopenmp-targets=spirv64-intel \
+// RUN:        -foffload-lto -flto=full -nogpulib %s 2>&1 \
+// RUN: | FileCheck %s --check-prefix=CHECK-LTO-MLLVM --implicit-check-not=--device-linker=spirv64-intel=-mllvm
+// CHECK-LTO-MLLVM: clang-linker-wrapper{{.*}}"--device-compiler=spirv64-intel=-mllvm" "--device-compiler=spirv64-intel=--spirv-ext=+SPV_INTEL_inline_assembly"
+
+// The driver passes them the same way without LTO. The linker wrapper drops
+// them if the device objects are SPIR-V (see openmp-spirv-lto.c).
+// RUN: %clang -mllvm --spirv-ext=+SPV_INTEL_inline_assembly -### --target=x86_64-unknown-linux-gnu -fopenmp=libomp -fopenmp-targets=spirv64-intel \
+// RUN:        -fno-offload-lto -nogpulib %s 2>&1 \
+// RUN: | FileCheck %s --check-prefix=CHECK-LTO-MLLVM --implicit-check-not=--device-linker=spirv64-intel=-mllvm
