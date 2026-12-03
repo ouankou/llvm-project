@@ -1218,6 +1218,74 @@ linkAndWrapDeviceFiles(ArrayRef<SmallVector<OffloadFile>> LinkerInputFiles,
       return createStringError("Linking images of SYCL offload kind with "
                                "images of any other kind is not supported");
 
+    // OpenMP SPIR-V device code, except for AMD, which uses lld, is linked
+    // either as LLVM IR with LTO, or as SPIR-V by spirv-link, and the two
+    // cannot be mixed. Pick the linker from the inputs, which may not match
+    // the LTO mode of the link, e.g. objects built with -fno-offload-lto or a
+    // link without -fopenmp-targets.
+    llvm::Triple TT(LinkerArgs.getLastArgValue(OPT_triple_EQ));
+    if (TT.isSPIRV() && TT.getVendor() != llvm::Triple::AMD &&
+        ActiveOffloadKindMask == OFK_OpenMP) {
+      auto IsBitcode = [](const OffloadFile &F) {
+        return identify_magic(F.getBinary()->getImage()) == file_magic::bitcode;
+      };
+      bool IsLTO = llvm::all_of(Input, IsBitcode);
+      if (!IsLTO && llvm::any_of(Input, IsBitcode))
+        return createStringError(
+            "Linking SPIR-V device code compiled with and without LTO is not "
+            "supported");
+
+      std::vector<std::string> CompilerArgs =
+          LinkerArgs.getAllArgValues(OPT_compiler_arg_EQ);
+      std::vector<std::string> LinkerFlags =
+          LinkerArgs.getAllArgValues(OPT_linker_arg_EQ);
+      LinkerArgs.eraseArg(OPT_compiler_arg_EQ);
+      LinkerArgs.eraseArg(OPT_linker_arg_EQ);
+      auto AddArg = [&](OptSpecifier Opt, StringRef Value) {
+        LinkerArgs.AddJoinedArg(nullptr, Tbl.getOption(Opt),
+                                BaseArgs.MakeArgString(Value));
+      };
+
+      // Only llvm-lto generates code, and it takes the -mllvm options as linker
+      // options. -disable-llvm-optzns is a cc1 option spelled with -mllvm.
+      bool UsesLTO = false;
+      SmallVector<StringRef> LLVMArgs;
+      for (size_t I = 0; I < CompilerArgs.size(); ++I) {
+        StringRef Arg = CompilerArgs[I];
+        if (Arg == "-mllvm" && I + 1 < CompilerArgs.size()) {
+          if (CompilerArgs[++I] != "-disable-llvm-optzns")
+            LLVMArgs.push_back(CompilerArgs[I]);
+          continue;
+        }
+        if (Arg == "-fno-lto" || Arg == "-flto=none")
+          UsesLTO = false;
+        else if (Arg == "-flto" || Arg.starts_with("-flto="))
+          UsesLTO = true;
+        AddArg(OPT_compiler_arg_EQ, Arg);
+      }
+
+      // Pass the -mllvm options first, so that explicit linker options still
+      // override them. With --embed-bitcode, llvm-link only links the bitcode.
+      if (IsLTO && !LinkerArgs.hasArg(OPT_embed_bitcode))
+        for (StringRef Arg : LLVMArgs)
+          AddArg(OPT_linker_arg_EQ, Arg);
+      // The flags the driver passes for spirv-link, which llvm-lto rejects.
+      const StringRef SPIRVLinkFlags[] = {"--allow-partial-linkage",
+                                          "--create-library"};
+      for (StringRef Flag : LinkerFlags)
+        if (!IsLTO || !llvm::is_contained(SPIRVLinkFlags, Flag))
+          AddArg(OPT_linker_arg_EQ, Flag);
+      if (IsLTO) {
+        if (!UsesLTO)
+          AddArg(OPT_compiler_arg_EQ, "-flto=full");
+      } else {
+        AddArg(OPT_compiler_arg_EQ, "-fno-lto");
+        for (StringRef Flag : SPIRVLinkFlags)
+          if (!llvm::is_contained(LinkerFlags, Flag))
+            AddArg(OPT_linker_arg_EQ, Flag);
+      }
+    }
+
     // Write any remaining device inputs to an output file.
     SmallVector<StringRef> InputFiles;
     for (const OffloadFile &File : Input) {
