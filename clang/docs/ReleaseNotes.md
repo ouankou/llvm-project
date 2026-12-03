@@ -2085,6 +2085,14 @@ The `alpha.cplusplus.UseAfterLifetimeEnd` checker was renamed to `alpha.core.Use
 
 - Optimization remarks for a loop associated with an OpenMP loop directive now
   point at the loop instead of the `#pragma omp` line.
+- OpenMP offloading to SPIR-V (`-fopenmp-targets=spirv64-intel`) now uses full
+  LTO for device code by default, as AMDGPU does. Device code is generated at
+  link time, so pass options such as `-mllvm --spirv-ext=...` to the link,
+  together with `-fopenmp-targets=spirv64-intel`; a link that uses
+  `--offload-link` without offload targets takes them as
+  `-Xoffload-linker --spirv-ext=...`. Use `-fno-offload-lto` to generate device
+  code when compiling. Device objects built with and without LTO cannot be
+  linked together.
 
 ### SYCL Support
 
