@@ -9982,10 +9982,19 @@ void LinkerWrapper::ConstructJob(Compilation &C, const JobAction &JA,
           C.getArgsForToolChain(TC, /*BA=*/{}, Kind);
       const bool HasSanitizerRT =
           ToolChainHasSanitizerRT(*TC, ToolChainArgs, Kind);
+      // The non-AMD SPIR-V device linkers do not take -mllvm options. Pass
+      // them to the device link as compiler options; the linker wrapper hands
+      // them to llvm-lto if it links the device code with LTO.
+      const bool IsSPIRVOpenMP =
+          Kind == Action::OFK_OpenMP && TC->getTriple().isSPIRV() &&
+          TC->getTriple().getVendor() != llvm::Triple::VendorType::AMD;
       for (Arg *A : ToolChainArgs) {
         if (A->getOption().matches(OPT_Zlinker_input))
           LinkerArgs.emplace_back(A->getValue());
-        else if (ShouldForward(CompilerOptions, A, *TC, HasSanitizerRT)) {
+        else if (IsSPIRVOpenMP && A->getOption().matches(OPT_mllvm)) {
+          A->claim();
+          A->render(Args, CompilerArgs);
+        } else if (ShouldForward(CompilerOptions, A, *TC, HasSanitizerRT)) {
           A->claim();
           A->render(Args, CompilerArgs);
         } else if (ShouldForward(LinkerOptions, A, *TC, HasSanitizerRT)) {
