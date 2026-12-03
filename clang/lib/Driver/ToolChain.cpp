@@ -2224,6 +2224,7 @@ llvm::opt::DerivedArgList *ToolChain::TranslateXarchArgs(
   for (Arg *A : Args) {
     bool NeedTrans = false;
     bool Skip = false;
+    bool IsBoundArch = false;
     if (A->getOption().matches(options::OPT_Xarch_device)) {
       NeedTrans = IsDevice;
       Skip = !IsDevice;
@@ -2232,8 +2233,10 @@ llvm::opt::DerivedArgList *ToolChain::TranslateXarchArgs(
       Skip = IsDevice;
     } else if (A->getOption().matches(options::OPT_Xarch__)) {
       StringRef Val = A->getValue();
-      NeedTrans = Val == getArchName() || (BA && Val == BA.ArchName) ||
-                  isXArchCompatibleTripleArch(Triple, Val);
+      bool MatchesTarget =
+          Val == getArchName() || isXArchCompatibleTripleArch(Triple, Val);
+      IsBoundArch = !MatchesTarget && BA && Val == BA.ArchName;
+      NeedTrans = MatchesTarget || IsBoundArch;
       Skip = !NeedTrans;
     }
     if (NeedTrans || Skip)
@@ -2241,6 +2244,18 @@ llvm::opt::DerivedArgList *ToolChain::TranslateXarchArgs(
     if (NeedTrans) {
       A->claim();
       TranslateXarchArgs(Args, A, DAL, AllocatedArgs);
+      // The OpenMP device link does not see options for a bound
+      // architecture, so they cannot change the offload LTO mode.
+      const Option &Opt = A->getOption();
+      if (IsBoundArch && OFK == Action::OFK_OpenMP &&
+          (Opt.matches(options::OPT_foffload_lto_EQ) ||
+           Opt.matches(options::OPT_fno_offload_lto) ||
+           Opt.matches(options::OPT_fopenmp_target_jit) ||
+           Opt.matches(options::OPT_fno_openmp_target_jit))) {
+        getDriver().Diag(diag::err_drv_invalid_Xarch_offload_lto)
+            << A->getBaseArg().getAsString(Args);
+        Skip = true;
+      }
     }
     if (!Skip)
       DAL->append(A);
