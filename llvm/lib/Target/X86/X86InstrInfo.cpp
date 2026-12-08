@@ -9146,6 +9146,31 @@ X86InstrInfo::getOpcodeAfterMemoryUnfold(unsigned Opc, bool UnfoldLoad,
   return I->DstOp;
 }
 
+/// Return true if the memory operands of \p N1 and \p N2 differ only in their
+/// constant displacements, which are returned in \p Offset1 and \p Offset2, and
+/// both nodes have the same chain operand at \p ChainOpIdx.
+static bool getSameBaseDisplacements(SDNode *N1, SDNode *N2,
+                                     unsigned ChainOpIdx, int64_t &Offset1,
+                                     int64_t &Offset2) {
+  auto HasSameOp = [&](unsigned I) {
+    return N1->getOperand(I) == N2->getOperand(I);
+  };
+
+  if (!HasSameOp(X86::AddrBaseReg) || !HasSameOp(X86::AddrScaleAmt) ||
+      !HasSameOp(X86::AddrIndexReg) || !HasSameOp(X86::AddrSegmentReg) ||
+      !HasSameOp(ChainOpIdx))
+    return false;
+
+  auto *Disp1 = dyn_cast<ConstantSDNode>(N1->getOperand(X86::AddrDisp));
+  auto *Disp2 = dyn_cast<ConstantSDNode>(N2->getOperand(X86::AddrDisp));
+  if (!Disp1 || !Disp2)
+    return false;
+
+  Offset1 = Disp1->getSExtValue();
+  Offset2 = Disp2->getSExtValue();
+  return true;
+}
+
 bool X86InstrInfo::areLoadsFromSameBasePtr(SDNode *Load1, SDNode *Load2,
                                            int64_t &Offset1,
                                            int64_t &Offset2) const {
@@ -9247,29 +9272,8 @@ bool X86InstrInfo::areLoadsFromSameBasePtr(SDNode *Load1, SDNode *Load2,
       !IsLoadOpcode(Load2->getMachineOpcode()))
     return false;
 
-  // Lambda to check if both the loads have the same value for an operand index.
-  auto HasSameOp = [&](int I) {
-    return Load1->getOperand(I) == Load2->getOperand(I);
-  };
-
-  // All operands except the displacement should match.
-  if (!HasSameOp(X86::AddrBaseReg) || !HasSameOp(X86::AddrScaleAmt) ||
-      !HasSameOp(X86::AddrIndexReg) || !HasSameOp(X86::AddrSegmentReg))
-    return false;
-
-  // Chain Operand must be the same.
-  if (!HasSameOp(5))
-    return false;
-
-  // Now let's examine if the displacements are constants.
-  auto Disp1 = dyn_cast<ConstantSDNode>(Load1->getOperand(X86::AddrDisp));
-  auto Disp2 = dyn_cast<ConstantSDNode>(Load2->getOperand(X86::AddrDisp));
-  if (!Disp1 || !Disp2)
-    return false;
-
-  Offset1 = Disp1->getSExtValue();
-  Offset2 = Disp2->getSExtValue();
-  return true;
+  return getSameBaseDisplacements(Load1, Load2, X86::AddrNumOperands, Offset1,
+                                  Offset2);
 }
 
 bool X86InstrInfo::shouldScheduleLoadsNear(SDNode *Load1, SDNode *Load2,
