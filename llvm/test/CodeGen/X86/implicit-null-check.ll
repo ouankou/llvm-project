@@ -132,8 +132,8 @@ define i256 @imp_null_check_load_i256(ptr %x) {
 ; CHECK-NEXT:    movaps (%rsi), %xmm0 ## on-fault: LBB5_1
 ; CHECK-NEXT:  ## %bb.2: ## %not_null
 ; CHECK-NEXT:    movaps 16(%rsi), %xmm1
-; CHECK-NEXT:    movaps %xmm1, 16(%rax)
 ; CHECK-NEXT:    movaps %xmm0, (%rax)
+; CHECK-NEXT:    movaps %xmm1, 16(%rax)
 ; CHECK-NEXT:    retq
 ; CHECK-NEXT:  LBB5_1: ## %is_null
 ; CHECK-NEXT:    xorps %xmm0, %xmm0

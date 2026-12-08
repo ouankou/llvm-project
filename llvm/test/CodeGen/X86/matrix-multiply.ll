@@ -234,8 +234,8 @@ define <9 x float> @test_mul3x3_f32(<9 x float> %a0, <9 x float> %a1) nounwind {
 ; SSE-NEXT:    movlhps {{.*#+}} xmm8 = xmm8[0],xmm1[0]
 ; SSE-NEXT:    shufps {{.*#+}} xmm4 = xmm4[0,1],xmm8[2,0]
 ; SSE-NEXT:    movss %xmm5, 32(%rdi)
-; SSE-NEXT:    movaps %xmm7, 16(%rdi)
 ; SSE-NEXT:    movaps %xmm4, (%rdi)
+; SSE-NEXT:    movaps %xmm7, 16(%rdi)
 ; SSE-NEXT:    retq
 ;
 ; AVX1-LABEL: test_mul3x3_f32:
@@ -289,8 +289,8 @@ define <9 x float> @test_mul3x3_f32(<9 x float> %a0, <9 x float> %a1) nounwind {
 ; AVX1-NEXT:    vaddss %xmm3, %xmm2, %xmm2
 ; AVX1-NEXT:    vinsertps {{.*#+}} xmm1 = xmm1[0,1,2],xmm7[0]
 ; AVX1-NEXT:    vmovss %xmm2, 32(%rdi)
-; AVX1-NEXT:    vmovaps %xmm0, 16(%rdi)
 ; AVX1-NEXT:    vmovaps %xmm1, (%rdi)
+; AVX1-NEXT:    vmovaps %xmm0, 16(%rdi)
 ; AVX1-NEXT:    retq
 ;
 ; AVX2-LABEL: test_mul3x3_f32:
@@ -604,11 +604,11 @@ define <9 x double> @test_mul3x3_f64(<9 x double> %a0, <9 x double> %a1) nounwin
 ; SSE-NEXT:    addsd %xmm9, %xmm5
 ; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm8[0]
 ; SSE-NEXT:    shufpd {{.*#+}} xmm8 = xmm8[1],xmm12[0]
-; SSE-NEXT:    movsd %xmm5, 64(%rdi)
-; SSE-NEXT:    movapd %xmm3, 48(%rdi)
 ; SSE-NEXT:    movapd %xmm4, (%rdi)
-; SSE-NEXT:    movapd %xmm8, 32(%rdi)
 ; SSE-NEXT:    movapd %xmm1, 16(%rdi)
+; SSE-NEXT:    movsd %xmm5, 64(%rdi)
+; SSE-NEXT:    movapd %xmm8, 32(%rdi)
+; SSE-NEXT:    movapd %xmm3, 48(%rdi)
 ; SSE-NEXT:    retq
 ;
 ; AVX1-LABEL: test_mul3x3_f64:
@@ -664,8 +664,8 @@ define <9 x double> @test_mul3x3_f64(<9 x double> %a0, <9 x double> %a1) nounwin
 ; AVX1-NEXT:    vinsertf128 $1, %xmm1, %ymm9, %ymm1
 ; AVX1-NEXT:    vshufpd {{.*#+}} ymm1 = ymm1[1],ymm3[0],ymm1[2],ymm3[3]
 ; AVX1-NEXT:    vmovsd %xmm2, 64(%rdi)
-; AVX1-NEXT:    vmovapd %ymm1, 32(%rdi)
 ; AVX1-NEXT:    vmovapd %ymm0, (%rdi)
+; AVX1-NEXT:    vmovapd %ymm1, 32(%rdi)
 ; AVX1-NEXT:    vzeroupper
 ; AVX1-NEXT:    retq
 ;
@@ -722,8 +722,8 @@ define <9 x double> @test_mul3x3_f64(<9 x double> %a0, <9 x double> %a1) nounwin
 ; AVX2-NEXT:    vinsertf128 $1, %xmm0, %ymm7, %ymm0
 ; AVX2-NEXT:    vshufpd {{.*#+}} ymm0 = ymm0[1],ymm3[0],ymm0[2],ymm3[3]
 ; AVX2-NEXT:    vmovsd %xmm2, 64(%rdi)
-; AVX2-NEXT:    vmovapd %ymm0, 32(%rdi)
 ; AVX2-NEXT:    vmovapd %ymm1, (%rdi)
+; AVX2-NEXT:    vmovapd %ymm0, 32(%rdi)
 ; AVX2-NEXT:    vzeroupper
 ; AVX2-NEXT:    retq
 ;
@@ -1052,86 +1052,86 @@ entry:
 define <16 x double> @test_mul4x4_f64(<16 x double> %a0, <16 x double> %a1) nounwind {
 ; SSE-LABEL: test_mul4x4_f64:
 ; SSE:       # %bb.0: # %entry
-; SSE-NEXT:    movaps %xmm6, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movaps %xmm7, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movapd %xmm6, %xmm7
 ; SSE-NEXT:    movapd %xmm5, %xmm6
-; SSE-NEXT:    movapd %xmm4, %xmm5
 ; SSE-NEXT:    movq %rdi, %rax
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm11
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm9
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm12
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm8
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm12
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm9
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm10
 ; SSE-NEXT:    movapd %xmm10, %xmm13
 ; SSE-NEXT:    unpcklpd {{.*#+}} xmm13 = xmm13[0],xmm10[0]
-; SSE-NEXT:    movapd %xmm1, %xmm14
+; SSE-NEXT:    movapd %xmm0, %xmm14
 ; SSE-NEXT:    mulpd %xmm13, %xmm14
-; SSE-NEXT:    mulpd %xmm0, %xmm13
+; SSE-NEXT:    mulpd %xmm1, %xmm13
 ; SSE-NEXT:    unpckhpd {{.*#+}} xmm10 = xmm10[1,1]
-; SSE-NEXT:    movapd %xmm3, %xmm15
+; SSE-NEXT:    movapd %xmm2, %xmm15
 ; SSE-NEXT:    mulpd %xmm10, %xmm15
 ; SSE-NEXT:    addpd %xmm14, %xmm15
-; SSE-NEXT:    mulpd %xmm2, %xmm10
+; SSE-NEXT:    mulpd %xmm3, %xmm10
 ; SSE-NEXT:    addpd %xmm13, %xmm10
-; SSE-NEXT:    movapd %xmm8, %xmm13
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm13 = xmm13[0],xmm8[0]
-; SSE-NEXT:    movapd %xmm4, %xmm14
-; SSE-NEXT:    mulpd %xmm13, %xmm14
-; SSE-NEXT:    addpd %xmm10, %xmm14
-; SSE-NEXT:    movapd %xmm6, %xmm4
-; SSE-NEXT:    movapd %xmm6, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    mulpd %xmm6, %xmm13
-; SSE-NEXT:    addpd %xmm15, %xmm13
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm8 = xmm8[1,1]
-; SSE-NEXT:    movapd %xmm7, %xmm10
-; SSE-NEXT:    mulpd %xmm8, %xmm10
-; SSE-NEXT:    addpd %xmm13, %xmm10
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm6 # 16-byte Reload
-; SSE-NEXT:    mulpd %xmm6, %xmm8
-; SSE-NEXT:    addpd %xmm14, %xmm8
-; SSE-NEXT:    movapd %xmm12, %xmm13
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm13 = xmm13[0],xmm12[0]
-; SSE-NEXT:    movapd %xmm1, %xmm14
-; SSE-NEXT:    mulpd %xmm13, %xmm14
-; SSE-NEXT:    mulpd %xmm0, %xmm13
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm12 = xmm12[1,1]
-; SSE-NEXT:    movapd %xmm3, %xmm15
-; SSE-NEXT:    mulpd %xmm12, %xmm15
-; SSE-NEXT:    addpd %xmm14, %xmm15
-; SSE-NEXT:    mulpd %xmm2, %xmm12
-; SSE-NEXT:    addpd %xmm13, %xmm12
 ; SSE-NEXT:    movapd %xmm9, %xmm13
 ; SSE-NEXT:    unpcklpd {{.*#+}} xmm13 = xmm13[0],xmm9[0]
 ; SSE-NEXT:    movapd %xmm5, %xmm14
 ; SSE-NEXT:    mulpd %xmm13, %xmm14
-; SSE-NEXT:    addpd %xmm12, %xmm14
+; SSE-NEXT:    addpd %xmm10, %xmm14
 ; SSE-NEXT:    mulpd %xmm4, %xmm13
+; SSE-NEXT:    movapd %xmm4, %xmm5
+; SSE-NEXT:    movapd %xmm4, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    addpd %xmm15, %xmm13
 ; SSE-NEXT:    unpckhpd {{.*#+}} xmm9 = xmm9[1,1]
-; SSE-NEXT:    movapd %xmm7, %xmm12
-; SSE-NEXT:    mulpd %xmm9, %xmm12
-; SSE-NEXT:    addpd %xmm13, %xmm12
-; SSE-NEXT:    mulpd %xmm6, %xmm9
+; SSE-NEXT:    movapd %xmm7, %xmm10
+; SSE-NEXT:    mulpd %xmm9, %xmm10
+; SSE-NEXT:    addpd %xmm13, %xmm10
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm4 # 16-byte Reload
+; SSE-NEXT:    mulpd %xmm4, %xmm9
 ; SSE-NEXT:    addpd %xmm14, %xmm9
+; SSE-NEXT:    movapd %xmm12, %xmm13
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm13 = xmm13[0],xmm12[0]
+; SSE-NEXT:    movapd %xmm0, %xmm14
+; SSE-NEXT:    mulpd %xmm13, %xmm14
+; SSE-NEXT:    mulpd %xmm1, %xmm13
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm12 = xmm12[1,1]
+; SSE-NEXT:    movapd %xmm2, %xmm15
+; SSE-NEXT:    mulpd %xmm12, %xmm15
+; SSE-NEXT:    addpd %xmm14, %xmm15
+; SSE-NEXT:    mulpd %xmm3, %xmm12
+; SSE-NEXT:    addpd %xmm13, %xmm12
+; SSE-NEXT:    movapd %xmm8, %xmm13
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm13 = xmm13[0],xmm8[0]
+; SSE-NEXT:    movapd %xmm6, %xmm14
+; SSE-NEXT:    mulpd %xmm13, %xmm14
+; SSE-NEXT:    addpd %xmm12, %xmm14
+; SSE-NEXT:    mulpd %xmm5, %xmm13
+; SSE-NEXT:    addpd %xmm15, %xmm13
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm8 = xmm8[1,1]
+; SSE-NEXT:    movapd %xmm7, %xmm12
+; SSE-NEXT:    mulpd %xmm8, %xmm12
+; SSE-NEXT:    addpd %xmm13, %xmm12
+; SSE-NEXT:    mulpd %xmm4, %xmm8
+; SSE-NEXT:    addpd %xmm14, %xmm8
 ; SSE-NEXT:    movapd %xmm11, %xmm14
 ; SSE-NEXT:    unpcklpd {{.*#+}} xmm14 = xmm14[0],xmm11[0]
-; SSE-NEXT:    movapd %xmm1, %xmm13
+; SSE-NEXT:    movapd %xmm0, %xmm13
 ; SSE-NEXT:    mulpd %xmm14, %xmm13
 ; SSE-NEXT:    unpckhpd {{.*#+}} xmm11 = xmm11[1,1]
-; SSE-NEXT:    movapd %xmm3, %xmm15
+; SSE-NEXT:    movapd %xmm2, %xmm15
 ; SSE-NEXT:    mulpd %xmm11, %xmm15
 ; SSE-NEXT:    addpd %xmm13, %xmm15
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm13
-; SSE-NEXT:    mulpd %xmm0, %xmm14
-; SSE-NEXT:    mulpd %xmm2, %xmm11
-; SSE-NEXT:    movapd %xmm2, %xmm6
+; SSE-NEXT:    mulpd %xmm1, %xmm14
+; SSE-NEXT:    mulpd %xmm3, %xmm11
+; SSE-NEXT:    movapd %xmm3, %xmm4
 ; SSE-NEXT:    addpd %xmm14, %xmm11
 ; SSE-NEXT:    movapd %xmm13, %xmm14
 ; SSE-NEXT:    unpcklpd {{.*#+}} xmm14 = xmm14[0],xmm13[0]
-; SSE-NEXT:    movapd %xmm5, %xmm4
-; SSE-NEXT:    mulpd %xmm14, %xmm4
-; SSE-NEXT:    addpd %xmm11, %xmm4
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm2 # 16-byte Reload
-; SSE-NEXT:    mulpd %xmm2, %xmm14
+; SSE-NEXT:    movapd %xmm6, %xmm5
+; SSE-NEXT:    mulpd %xmm14, %xmm5
+; SSE-NEXT:    addpd %xmm11, %xmm5
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm3 # 16-byte Reload
+; SSE-NEXT:    mulpd %xmm3, %xmm14
 ; SSE-NEXT:    addpd %xmm15, %xmm14
 ; SSE-NEXT:    unpckhpd {{.*#+}} xmm13 = xmm13[1,1]
 ; SSE-NEXT:    movapd %xmm7, %xmm11
@@ -1140,36 +1140,36 @@ define <16 x double> @test_mul4x4_f64(<16 x double> %a0, <16 x double> %a1) noun
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm14
 ; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm15 # 16-byte Reload
 ; SSE-NEXT:    mulpd %xmm15, %xmm13
-; SSE-NEXT:    addpd %xmm4, %xmm13
-; SSE-NEXT:    movapd %xmm14, %xmm4
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm4 = xmm4[0],xmm14[0]
-; SSE-NEXT:    mulpd %xmm4, %xmm1
-; SSE-NEXT:    mulpd %xmm0, %xmm4
+; SSE-NEXT:    addpd %xmm5, %xmm13
+; SSE-NEXT:    movapd %xmm14, %xmm5
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm5 = xmm5[0],xmm14[0]
+; SSE-NEXT:    mulpd %xmm5, %xmm0
+; SSE-NEXT:    mulpd %xmm1, %xmm5
 ; SSE-NEXT:    unpckhpd {{.*#+}} xmm14 = xmm14[1,1]
-; SSE-NEXT:    mulpd %xmm14, %xmm3
-; SSE-NEXT:    addpd %xmm1, %xmm3
-; SSE-NEXT:    mulpd %xmm6, %xmm14
+; SSE-NEXT:    mulpd %xmm14, %xmm2
+; SSE-NEXT:    addpd %xmm0, %xmm2
+; SSE-NEXT:    mulpd %xmm4, %xmm14
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    addpd %xmm4, %xmm14
+; SSE-NEXT:    addpd %xmm5, %xmm14
 ; SSE-NEXT:    movapd %xmm0, %xmm1
 ; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm0[0]
-; SSE-NEXT:    mulpd %xmm1, %xmm5
-; SSE-NEXT:    addpd %xmm14, %xmm5
-; SSE-NEXT:    mulpd %xmm2, %xmm1
-; SSE-NEXT:    addpd %xmm3, %xmm1
+; SSE-NEXT:    mulpd %xmm1, %xmm6
+; SSE-NEXT:    addpd %xmm14, %xmm6
+; SSE-NEXT:    mulpd %xmm3, %xmm1
+; SSE-NEXT:    addpd %xmm2, %xmm1
 ; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
 ; SSE-NEXT:    mulpd %xmm0, %xmm7
 ; SSE-NEXT:    addpd %xmm1, %xmm7
 ; SSE-NEXT:    mulpd %xmm15, %xmm0
-; SSE-NEXT:    addpd %xmm5, %xmm0
-; SSE-NEXT:    movapd %xmm7, 112(%rdi)
-; SSE-NEXT:    movapd %xmm0, 96(%rdi)
-; SSE-NEXT:    movapd %xmm11, 80(%rdi)
-; SSE-NEXT:    movapd %xmm13, 64(%rdi)
-; SSE-NEXT:    movapd %xmm12, 48(%rdi)
-; SSE-NEXT:    movapd %xmm9, 32(%rdi)
-; SSE-NEXT:    movapd %xmm10, 16(%rdi)
-; SSE-NEXT:    movapd %xmm8, (%rdi)
+; SSE-NEXT:    addpd %xmm6, %xmm0
+; SSE-NEXT:    movapd %xmm10, (%rdi)
+; SSE-NEXT:    movapd %xmm9, 16(%rdi)
+; SSE-NEXT:    movapd %xmm12, 32(%rdi)
+; SSE-NEXT:    movapd %xmm8, 48(%rdi)
+; SSE-NEXT:    movapd %xmm11, 64(%rdi)
+; SSE-NEXT:    movapd %xmm13, 80(%rdi)
+; SSE-NEXT:    movapd %xmm7, 96(%rdi)
+; SSE-NEXT:    movapd %xmm0, 112(%rdi)
 ; SSE-NEXT:    retq
 ;
 ; AVX1-LABEL: test_mul4x4_f64:
@@ -1374,223 +1374,226 @@ define <64 x float> @test_mul8x8_f32(<64 x float> %a0, <64 x float> %a1) nounwin
 ; SSE-LABEL: test_mul8x8_f32:
 ; SSE:       # %bb.0: # %entry
 ; SSE-NEXT:    subq $88, %rsp
+; SSE-NEXT:    movaps %xmm7, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movaps %xmm6, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movaps %xmm4, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    movaps %xmm3, %xmm12
-; SSE-NEXT:    movaps %xmm2, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    movaps %xmm1, %xmm8
-; SSE-NEXT:    movaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movaps %xmm3, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movaps %xmm2, %xmm14
+; SSE-NEXT:    movaps %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movaps %xmm0, %xmm12
 ; SSE-NEXT:    movq %rdi, %rax
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm9
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm10
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    movaps %xmm14, %xmm15
-; SSE-NEXT:    shufps {{.*#+}} xmm15 = xmm15[0,0],xmm14[0,0]
-; SSE-NEXT:    movaps %xmm1, %xmm11
-; SSE-NEXT:    mulps %xmm15, %xmm11
-; SSE-NEXT:    mulps %xmm0, %xmm15
-; SSE-NEXT:    movaps %xmm14, %xmm3
-; SSE-NEXT:    shufps {{.*#+}} xmm3 = xmm3[1,1],xmm14[1,1]
-; SSE-NEXT:    movaps %xmm12, %xmm13
-; SSE-NEXT:    mulps %xmm3, %xmm13
-; SSE-NEXT:    addps %xmm11, %xmm13
-; SSE-NEXT:    mulps %xmm2, %xmm3
-; SSE-NEXT:    addps %xmm15, %xmm3
-; SSE-NEXT:    movaps %xmm14, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm14[2,2]
-; SSE-NEXT:    movaps %xmm4, %xmm2
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm9
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm15
+; SSE-NEXT:    movaps %xmm15, %xmm13
+; SSE-NEXT:    shufps {{.*#+}} xmm13 = xmm13[0,0],xmm15[0,0]
+; SSE-NEXT:    movaps %xmm0, %xmm2
+; SSE-NEXT:    mulps %xmm13, %xmm2
+; SSE-NEXT:    mulps %xmm1, %xmm13
+; SSE-NEXT:    movaps %xmm15, %xmm8
+; SSE-NEXT:    shufps {{.*#+}} xmm8 = xmm8[1,1],xmm15[1,1]
+; SSE-NEXT:    movaps %xmm14, %xmm11
+; SSE-NEXT:    mulps %xmm8, %xmm11
+; SSE-NEXT:    addps %xmm2, %xmm11
+; SSE-NEXT:    mulps %xmm3, %xmm8
+; SSE-NEXT:    addps %xmm13, %xmm8
+; SSE-NEXT:    movaps %xmm15, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm15[2,2]
+; SSE-NEXT:    movaps %xmm5, %xmm2
+; SSE-NEXT:    movaps %xmm5, %xmm13
 ; SSE-NEXT:    mulps %xmm1, %xmm2
-; SSE-NEXT:    addps %xmm3, %xmm2
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm11
-; SSE-NEXT:    mulps %xmm5, %xmm1
-; SSE-NEXT:    addps %xmm13, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm14 = xmm14[3,3,3,3]
-; SSE-NEXT:    movaps %xmm7, %xmm3
-; SSE-NEXT:    movaps %xmm7, %xmm13
-; SSE-NEXT:    mulps %xmm14, %xmm3
+; SSE-NEXT:    addps %xmm8, %xmm2
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm8
+; SSE-NEXT:    mulps %xmm4, %xmm1
+; SSE-NEXT:    addps %xmm11, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm15 = xmm15[3,3,3,3]
+; SSE-NEXT:    movaps %xmm6, %xmm3
+; SSE-NEXT:    mulps %xmm15, %xmm3
 ; SSE-NEXT:    addps %xmm1, %xmm3
-; SSE-NEXT:    mulps %xmm6, %xmm14
-; SSE-NEXT:    movaps %xmm6, %xmm15
-; SSE-NEXT:    addps %xmm2, %xmm14
-; SSE-NEXT:    movaps %xmm11, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[0,0],xmm11[0,0]
-; SSE-NEXT:    movaps %xmm10, %xmm2
+; SSE-NEXT:    mulps %xmm7, %xmm15
+; SSE-NEXT:    addps %xmm2, %xmm15
+; SSE-NEXT:    movaps %xmm8, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[0,0],xmm8[0,0]
+; SSE-NEXT:    movaps %xmm9, %xmm2
 ; SSE-NEXT:    mulps %xmm1, %xmm2
-; SSE-NEXT:    addps %xmm14, %xmm2
-; SSE-NEXT:    mulps %xmm9, %xmm1
-; SSE-NEXT:    movaps %xmm9, %xmm10
+; SSE-NEXT:    addps %xmm15, %xmm2
+; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm1
 ; SSE-NEXT:    addps %xmm3, %xmm1
-; SSE-NEXT:    movaps %xmm11, %xmm0
-; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[1,1],xmm11[1,1]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    movaps %xmm8, %xmm0
+; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[1,1],xmm8[1,1]
+; SSE-NEXT:    movaps %xmm10, %xmm3
 ; SSE-NEXT:    mulps %xmm0, %xmm3
 ; SSE-NEXT:    addps %xmm1, %xmm3
 ; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    addps %xmm2, %xmm0
-; SSE-NEXT:    movaps %xmm11, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm11[2,2]
+; SSE-NEXT:    movaps %xmm8, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm8[2,2]
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm2
 ; SSE-NEXT:    mulps %xmm1, %xmm2
 ; SSE-NEXT:    addps %xmm0, %xmm2
 ; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm1
 ; SSE-NEXT:    addps %xmm3, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm11 = xmm11[3,3,3,3]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    mulps %xmm11, %xmm3
-; SSE-NEXT:    addps %xmm1, %xmm3
-; SSE-NEXT:    movaps %xmm3, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm9
-; SSE-NEXT:    mulps %xmm9, %xmm11
-; SSE-NEXT:    addps %xmm2, %xmm11
-; SSE-NEXT:    movaps %xmm11, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    shufps {{.*#+}} xmm8 = xmm8[3,3,3,3]
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm11
+; SSE-NEXT:    movaps %xmm11, %xmm0
+; SSE-NEXT:    mulps %xmm8, %xmm0
+; SSE-NEXT:    addps %xmm1, %xmm0
+; SSE-NEXT:    movaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm10
+; SSE-NEXT:    mulps %xmm10, %xmm8
+; SSE-NEXT:    addps %xmm2, %xmm8
+; SSE-NEXT:    movaps %xmm8, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    movaps %xmm0, %xmm1
 ; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[0,0],xmm0[0,0]
-; SSE-NEXT:    movaps %xmm8, %xmm2
+; SSE-NEXT:    movaps %xmm12, %xmm2
 ; SSE-NEXT:    mulps %xmm1, %xmm2
 ; SSE-NEXT:    movaps %xmm0, %xmm3
 ; SSE-NEXT:    shufps {{.*#+}} xmm3 = xmm3[1,1],xmm0[1,1]
-; SSE-NEXT:    movaps %xmm12, %xmm4
+; SSE-NEXT:    movaps %xmm14, %xmm4
 ; SSE-NEXT:    mulps %xmm3, %xmm4
 ; SSE-NEXT:    addps %xmm2, %xmm4
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm9 # 16-byte Reload
+; SSE-NEXT:    mulps %xmm9, %xmm1
 ; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm6 # 16-byte Reload
-; SSE-NEXT:    mulps %xmm6, %xmm1
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm7 # 16-byte Reload
-; SSE-NEXT:    mulps %xmm7, %xmm3
+; SSE-NEXT:    mulps %xmm6, %xmm3
 ; SSE-NEXT:    addps %xmm1, %xmm3
 ; SSE-NEXT:    movaps %xmm0, %xmm1
 ; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm0[2,2]
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm11 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm11, %xmm2
+; SSE-NEXT:    movaps %xmm5, %xmm2
 ; SSE-NEXT:    mulps %xmm1, %xmm2
 ; SSE-NEXT:    addps %xmm3, %xmm2
-; SSE-NEXT:    mulps %xmm5, %xmm1
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm7 # 16-byte Reload
+; SSE-NEXT:    mulps %xmm7, %xmm1
 ; SSE-NEXT:    addps %xmm4, %xmm1
 ; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[3,3,3,3]
-; SSE-NEXT:    movaps %xmm13, %xmm3
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm8 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm8, %xmm3
 ; SSE-NEXT:    mulps %xmm0, %xmm3
 ; SSE-NEXT:    addps %xmm1, %xmm3
-; SSE-NEXT:    movaps %xmm15, %xmm14
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm15 # 16-byte Reload
 ; SSE-NEXT:    mulps %xmm15, %xmm0
 ; SSE-NEXT:    addps %xmm2, %xmm0
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm4
-; SSE-NEXT:    movaps %xmm4, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[0,0],xmm4[0,0]
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    movaps %xmm5, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[0,0],xmm5[0,0]
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm2
 ; SSE-NEXT:    mulps %xmm1, %xmm2
 ; SSE-NEXT:    addps %xmm0, %xmm2
-; SSE-NEXT:    mulps %xmm10, %xmm1
+; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm1
 ; SSE-NEXT:    addps %xmm3, %xmm1
-; SSE-NEXT:    movaps %xmm4, %xmm0
-; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[1,1],xmm4[1,1]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm10
-; SSE-NEXT:    movaps %xmm10, %xmm3
+; SSE-NEXT:    movaps %xmm5, %xmm0
+; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[1,1],xmm5[1,1]
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm3
 ; SSE-NEXT:    mulps %xmm0, %xmm3
 ; SSE-NEXT:    addps %xmm1, %xmm3
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulps %xmm1, %xmm0
+; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    addps %xmm2, %xmm0
-; SSE-NEXT:    movaps %xmm4, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm4[2,2]
+; SSE-NEXT:    movaps %xmm5, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm5[2,2]
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulps %xmm1, %xmm2
+; SSE-NEXT:    addps %xmm0, %xmm2
+; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    addps %xmm3, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm5 = xmm5[3,3,3,3]
+; SSE-NEXT:    mulps %xmm5, %xmm11
+; SSE-NEXT:    addps %xmm1, %xmm11
+; SSE-NEXT:    movaps %xmm11, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    mulps %xmm10, %xmm5
+; SSE-NEXT:    addps %xmm2, %xmm5
+; SSE-NEXT:    movaps %xmm5, (%rsp) # 16-byte Spill
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    movaps %xmm0, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[0,0],xmm0[0,0]
+; SSE-NEXT:    movaps %xmm12, %xmm2
+; SSE-NEXT:    mulps %xmm1, %xmm2
+; SSE-NEXT:    movaps %xmm0, %xmm3
+; SSE-NEXT:    shufps {{.*#+}} xmm3 = xmm3[1,1],xmm0[1,1]
+; SSE-NEXT:    movaps %xmm14, %xmm4
+; SSE-NEXT:    mulps %xmm3, %xmm4
+; SSE-NEXT:    addps %xmm2, %xmm4
+; SSE-NEXT:    mulps %xmm9, %xmm1
+; SSE-NEXT:    movaps %xmm9, %xmm10
+; SSE-NEXT:    mulps %xmm6, %xmm3
+; SSE-NEXT:    movaps %xmm6, %xmm5
+; SSE-NEXT:    addps %xmm1, %xmm3
+; SSE-NEXT:    movaps %xmm0, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm0[2,2]
+; SSE-NEXT:    movaps %xmm13, %xmm2
+; SSE-NEXT:    movaps %xmm13, %xmm9
+; SSE-NEXT:    mulps %xmm1, %xmm2
+; SSE-NEXT:    addps %xmm3, %xmm2
+; SSE-NEXT:    mulps %xmm7, %xmm1
+; SSE-NEXT:    addps %xmm4, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[3,3,3,3]
+; SSE-NEXT:    movaps %xmm8, %xmm3
+; SSE-NEXT:    mulps %xmm0, %xmm3
+; SSE-NEXT:    addps %xmm1, %xmm3
+; SSE-NEXT:    mulps %xmm15, %xmm0
+; SSE-NEXT:    addps %xmm2, %xmm0
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm11
+; SSE-NEXT:    movaps %xmm11, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[0,0],xmm11[0,0]
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm2
 ; SSE-NEXT:    mulps %xmm1, %xmm2
 ; SSE-NEXT:    addps %xmm0, %xmm2
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    mulps %xmm0, %xmm1
 ; SSE-NEXT:    addps %xmm3, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm4 = xmm4[3,3,3,3]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulps %xmm4, %xmm0
-; SSE-NEXT:    addps %xmm1, %xmm0
-; SSE-NEXT:    movaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    mulps %xmm9, %xmm4
-; SSE-NEXT:    addps %xmm2, %xmm4
-; SSE-NEXT:    movaps %xmm4, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    movaps %xmm0, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[0,0],xmm0[0,0]
-; SSE-NEXT:    movaps %xmm8, %xmm2
-; SSE-NEXT:    movaps %xmm8, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    mulps %xmm1, %xmm2
-; SSE-NEXT:    movaps %xmm0, %xmm3
-; SSE-NEXT:    shufps {{.*#+}} xmm3 = xmm3[1,1],xmm0[1,1]
-; SSE-NEXT:    movaps %xmm12, %xmm4
-; SSE-NEXT:    mulps %xmm3, %xmm4
-; SSE-NEXT:    addps %xmm2, %xmm4
-; SSE-NEXT:    mulps %xmm6, %xmm1
-; SSE-NEXT:    mulps %xmm7, %xmm3
-; SSE-NEXT:    addps %xmm1, %xmm3
-; SSE-NEXT:    movaps %xmm0, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm0[2,2]
-; SSE-NEXT:    movaps %xmm11, %xmm15
-; SSE-NEXT:    movaps %xmm11, %xmm2
-; SSE-NEXT:    mulps %xmm1, %xmm2
-; SSE-NEXT:    addps %xmm3, %xmm2
-; SSE-NEXT:    mulps %xmm5, %xmm1
-; SSE-NEXT:    addps %xmm4, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[3,3,3,3]
-; SSE-NEXT:    movaps %xmm13, %xmm3
+; SSE-NEXT:    movaps %xmm11, %xmm0
+; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[1,1],xmm11[1,1]
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm3
 ; SSE-NEXT:    mulps %xmm0, %xmm3
 ; SSE-NEXT:    addps %xmm1, %xmm3
-; SSE-NEXT:    mulps %xmm14, %xmm0
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    mulps %xmm1, %xmm0
 ; SSE-NEXT:    addps %xmm2, %xmm0
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm4
-; SSE-NEXT:    movaps %xmm4, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[0,0],xmm4[0,0]
+; SSE-NEXT:    movaps %xmm11, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm11[2,2]
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm2
 ; SSE-NEXT:    mulps %xmm1, %xmm2
 ; SSE-NEXT:    addps %xmm0, %xmm2
-; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    addps %xmm3, %xmm1
-; SSE-NEXT:    movaps %xmm4, %xmm0
-; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[1,1],xmm4[1,1]
-; SSE-NEXT:    mulps %xmm0, %xmm10
-; SSE-NEXT:    addps %xmm1, %xmm10
-; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    addps %xmm2, %xmm0
-; SSE-NEXT:    movaps %xmm4, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm4[2,2]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    mulps %xmm1, %xmm2
-; SSE-NEXT:    addps %xmm0, %xmm2
-; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    addps %xmm10, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm4 = xmm4[3,3,3,3]
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulps %xmm4, %xmm0
+; SSE-NEXT:    mulps %xmm0, %xmm1
+; SSE-NEXT:    addps %xmm3, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm11 = xmm11[3,3,3,3]
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulps %xmm11, %xmm0
 ; SSE-NEXT:    addps %xmm1, %xmm0
 ; SSE-NEXT:    movaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    mulps %xmm9, %xmm4
-; SSE-NEXT:    addps %xmm2, %xmm4
-; SSE-NEXT:    movaps %xmm4, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulps %xmm0, %xmm11
+; SSE-NEXT:    addps %xmm2, %xmm11
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    movaps %xmm0, %xmm1
 ; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[0,0],xmm0[0,0]
-; SSE-NEXT:    mulps %xmm1, %xmm8
+; SSE-NEXT:    movaps %xmm12, %xmm4
+; SSE-NEXT:    movaps %xmm12, %xmm2
+; SSE-NEXT:    mulps %xmm1, %xmm2
 ; SSE-NEXT:    movaps %xmm0, %xmm3
 ; SSE-NEXT:    shufps {{.*#+}} xmm3 = xmm3[1,1],xmm0[1,1]
-; SSE-NEXT:    movaps %xmm12, %xmm6
+; SSE-NEXT:    movaps %xmm14, %xmm6
 ; SSE-NEXT:    mulps %xmm3, %xmm6
-; SSE-NEXT:    addps %xmm8, %xmm6
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm10 # 16-byte Reload
+; SSE-NEXT:    addps %xmm2, %xmm6
 ; SSE-NEXT:    mulps %xmm10, %xmm1
-; SSE-NEXT:    mulps %xmm7, %xmm3
-; SSE-NEXT:    movaps %xmm7, %xmm11
+; SSE-NEXT:    mulps %xmm5, %xmm3
+; SSE-NEXT:    movaps %xmm5, %xmm13
 ; SSE-NEXT:    addps %xmm1, %xmm3
 ; SSE-NEXT:    movaps %xmm0, %xmm1
 ; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm0[2,2]
-; SSE-NEXT:    movaps %xmm15, %xmm2
-; SSE-NEXT:    movaps %xmm15, %xmm4
+; SSE-NEXT:    movaps %xmm9, %xmm5
+; SSE-NEXT:    movaps %xmm9, %xmm2
 ; SSE-NEXT:    mulps %xmm1, %xmm2
 ; SSE-NEXT:    addps %xmm3, %xmm2
-; SSE-NEXT:    movaps %xmm5, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    mulps %xmm5, %xmm1
+; SSE-NEXT:    mulps %xmm7, %xmm1
 ; SSE-NEXT:    addps %xmm6, %xmm1
 ; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[3,3,3,3]
-; SSE-NEXT:    movaps %xmm13, %xmm6
+; SSE-NEXT:    movaps %xmm8, %xmm3
+; SSE-NEXT:    movaps %xmm8, %xmm6
 ; SSE-NEXT:    mulps %xmm0, %xmm6
 ; SSE-NEXT:    addps %xmm1, %xmm6
-; SSE-NEXT:    movaps %xmm14, %xmm8
-; SSE-NEXT:    mulps %xmm14, %xmm0
+; SSE-NEXT:    mulps %xmm15, %xmm0
 ; SSE-NEXT:    addps %xmm2, %xmm0
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm9
 ; SSE-NEXT:    movaps %xmm9, %xmm1
@@ -1598,13 +1601,12 @@ define <64 x float> @test_mul8x8_f32(<64 x float> %a0, <64 x float> %a1) nounwin
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm2
 ; SSE-NEXT:    mulps %xmm1, %xmm2
 ; SSE-NEXT:    addps %xmm0, %xmm2
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulps %xmm0, %xmm1
+; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm1
 ; SSE-NEXT:    addps %xmm6, %xmm1
 ; SSE-NEXT:    movaps %xmm9, %xmm0
 ; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[1,1],xmm9[1,1]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm7
-; SSE-NEXT:    movaps %xmm7, %xmm6
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm8
+; SSE-NEXT:    movaps %xmm8, %xmm6
 ; SSE-NEXT:    mulps %xmm0, %xmm6
 ; SSE-NEXT:    addps %xmm1, %xmm6
 ; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm0
@@ -1617,169 +1619,168 @@ define <64 x float> @test_mul8x8_f32(<64 x float> %a0, <64 x float> %a1) nounwin
 ; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm1
 ; SSE-NEXT:    addps %xmm6, %xmm1
 ; SSE-NEXT:    shufps {{.*#+}} xmm9 = xmm9[3,3,3,3]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    movaps %xmm3, %xmm0
-; SSE-NEXT:    movaps %xmm3, %xmm15
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    mulps %xmm9, %xmm0
 ; SSE-NEXT:    addps %xmm1, %xmm0
-; SSE-NEXT:    movaps %xmm0, (%rsp) # 16-byte Spill
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulps %xmm0, %xmm9
+; SSE-NEXT:    movaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm9
 ; SSE-NEXT:    addps %xmm2, %xmm9
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    movaps %xmm0, %xmm1
 ; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[0,0],xmm0[0,0]
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm3 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm3, %xmm2
+; SSE-NEXT:    movaps %xmm12, %xmm2
 ; SSE-NEXT:    mulps %xmm1, %xmm2
 ; SSE-NEXT:    movaps %xmm0, %xmm6
 ; SSE-NEXT:    shufps {{.*#+}} xmm6 = xmm6[1,1],xmm0[1,1]
-; SSE-NEXT:    movaps %xmm12, %xmm14
-; SSE-NEXT:    mulps %xmm6, %xmm14
-; SSE-NEXT:    addps %xmm2, %xmm14
+; SSE-NEXT:    movaps %xmm14, %xmm12
+; SSE-NEXT:    mulps %xmm6, %xmm12
+; SSE-NEXT:    addps %xmm2, %xmm12
 ; SSE-NEXT:    mulps %xmm10, %xmm1
-; SSE-NEXT:    mulps %xmm11, %xmm6
+; SSE-NEXT:    movaps %xmm13, %xmm7
+; SSE-NEXT:    mulps %xmm13, %xmm6
 ; SSE-NEXT:    addps %xmm1, %xmm6
 ; SSE-NEXT:    movaps %xmm0, %xmm1
 ; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm0[2,2]
-; SSE-NEXT:    movaps %xmm4, %xmm2
+; SSE-NEXT:    movaps %xmm5, %xmm2
+; SSE-NEXT:    movaps %xmm5, %xmm13
 ; SSE-NEXT:    mulps %xmm1, %xmm2
 ; SSE-NEXT:    addps %xmm6, %xmm2
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
 ; SSE-NEXT:    mulps %xmm5, %xmm1
-; SSE-NEXT:    addps %xmm14, %xmm1
+; SSE-NEXT:    addps %xmm12, %xmm1
 ; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[3,3,3,3]
-; SSE-NEXT:    movaps %xmm13, %xmm6
-; SSE-NEXT:    movaps %xmm13, %xmm5
+; SSE-NEXT:    movaps %xmm3, %xmm6
 ; SSE-NEXT:    mulps %xmm0, %xmm6
 ; SSE-NEXT:    addps %xmm1, %xmm6
-; SSE-NEXT:    mulps %xmm8, %xmm0
-; SSE-NEXT:    movaps %xmm8, %xmm13
+; SSE-NEXT:    mulps %xmm15, %xmm0
+; SSE-NEXT:    movaps %xmm15, %xmm10
 ; SSE-NEXT:    addps %xmm2, %xmm0
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    movaps %xmm2, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[0,0],xmm2[0,0]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    mulps %xmm1, %xmm14
-; SSE-NEXT:    addps %xmm0, %xmm14
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    movaps %xmm3, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[0,0],xmm3[0,0]
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm12
+; SSE-NEXT:    mulps %xmm1, %xmm12
+; SSE-NEXT:    addps %xmm0, %xmm12
 ; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm1
 ; SSE-NEXT:    addps %xmm6, %xmm1
-; SSE-NEXT:    movaps %xmm2, %xmm0
-; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[1,1],xmm2[1,1]
-; SSE-NEXT:    movaps %xmm7, %xmm6
-; SSE-NEXT:    mulps %xmm0, %xmm6
-; SSE-NEXT:    addps %xmm1, %xmm6
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulps %xmm1, %xmm0
-; SSE-NEXT:    addps %xmm14, %xmm0
-; SSE-NEXT:    movaps %xmm2, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm2[2,2]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    mulps %xmm1, %xmm14
-; SSE-NEXT:    addps %xmm0, %xmm14
+; SSE-NEXT:    movaps %xmm3, %xmm0
+; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[1,1],xmm3[1,1]
+; SSE-NEXT:    mulps %xmm0, %xmm8
+; SSE-NEXT:    addps %xmm1, %xmm8
+; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    addps %xmm12, %xmm0
+; SSE-NEXT:    movaps %xmm3, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm3[2,2]
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm12
+; SSE-NEXT:    mulps %xmm1, %xmm12
+; SSE-NEXT:    addps %xmm0, %xmm12
 ; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    addps %xmm6, %xmm1
-; SSE-NEXT:    shufps {{.*#+}} xmm2 = xmm2[3,3,3,3]
-; SSE-NEXT:    movaps %xmm15, %xmm6
-; SSE-NEXT:    mulps %xmm2, %xmm6
-; SSE-NEXT:    addps %xmm1, %xmm6
-; SSE-NEXT:    movaps %xmm6, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    addps %xmm14, %xmm2
+; SSE-NEXT:    addps %xmm8, %xmm1
+; SSE-NEXT:    shufps {{.*#+}} xmm3 = xmm3[3,3,3,3]
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulps %xmm3, %xmm0
+; SSE-NEXT:    addps %xmm1, %xmm0
+; SSE-NEXT:    movaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulps %xmm0, %xmm3
+; SSE-NEXT:    addps %xmm12, %xmm3
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    movaps %xmm0, %xmm1
 ; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[0,0],xmm0[0,0]
-; SSE-NEXT:    movaps %xmm3, %xmm14
-; SSE-NEXT:    movaps %xmm3, %xmm11
-; SSE-NEXT:    mulps %xmm1, %xmm14
+; SSE-NEXT:    movaps %xmm4, %xmm2
+; SSE-NEXT:    movaps %xmm4, %xmm12
+; SSE-NEXT:    mulps %xmm1, %xmm12
 ; SSE-NEXT:    movaps %xmm0, %xmm15
 ; SSE-NEXT:    shufps {{.*#+}} xmm15 = xmm15[1,1],xmm0[1,1]
-; SSE-NEXT:    movaps %xmm12, %xmm8
+; SSE-NEXT:    movaps %xmm14, %xmm8
 ; SSE-NEXT:    mulps %xmm15, %xmm8
-; SSE-NEXT:    addps %xmm14, %xmm8
-; SSE-NEXT:    movaps %xmm10, %xmm7
-; SSE-NEXT:    mulps %xmm10, %xmm1
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm3 # 16-byte Reload
-; SSE-NEXT:    mulps %xmm3, %xmm15
+; SSE-NEXT:    addps %xmm12, %xmm8
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm6 # 16-byte Reload
+; SSE-NEXT:    mulps %xmm6, %xmm1
+; SSE-NEXT:    mulps %xmm7, %xmm15
 ; SSE-NEXT:    addps %xmm1, %xmm15
 ; SSE-NEXT:    movaps %xmm0, %xmm1
 ; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[2,2],xmm0[2,2]
-; SSE-NEXT:    movaps %xmm4, %xmm14
-; SSE-NEXT:    mulps %xmm1, %xmm14
-; SSE-NEXT:    addps %xmm15, %xmm14
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm4 # 16-byte Reload
-; SSE-NEXT:    mulps %xmm4, %xmm1
+; SSE-NEXT:    movaps %xmm13, %xmm4
+; SSE-NEXT:    movaps %xmm13, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movaps %xmm13, %xmm12
+; SSE-NEXT:    mulps %xmm1, %xmm12
+; SSE-NEXT:    addps %xmm15, %xmm12
+; SSE-NEXT:    mulps %xmm5, %xmm1
 ; SSE-NEXT:    addps %xmm8, %xmm1
 ; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[3,3,3,3]
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
 ; SSE-NEXT:    movaps %xmm5, %xmm8
 ; SSE-NEXT:    mulps %xmm0, %xmm8
 ; SSE-NEXT:    addps %xmm1, %xmm8
-; SSE-NEXT:    movaps %xmm13, %xmm6
-; SSE-NEXT:    mulps %xmm13, %xmm0
-; SSE-NEXT:    addps %xmm14, %xmm0
+; SSE-NEXT:    movaps %xmm10, %xmm7
+; SSE-NEXT:    mulps %xmm10, %xmm0
+; SSE-NEXT:    addps %xmm12, %xmm0
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    movaps %xmm1, %xmm14
-; SSE-NEXT:    shufps {{.*#+}} xmm14 = xmm14[0,0],xmm1[0,0]
+; SSE-NEXT:    movaps %xmm1, %xmm12
+; SSE-NEXT:    shufps {{.*#+}} xmm12 = xmm12[0,0],xmm1[0,0]
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm15
-; SSE-NEXT:    mulps %xmm14, %xmm15
+; SSE-NEXT:    mulps %xmm12, %xmm15
 ; SSE-NEXT:    addps %xmm0, %xmm15
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulps %xmm0, %xmm14
-; SSE-NEXT:    addps %xmm8, %xmm14
+; SSE-NEXT:    mulps %xmm0, %xmm12
+; SSE-NEXT:    addps %xmm8, %xmm12
 ; SSE-NEXT:    movaps %xmm1, %xmm0
 ; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[1,1],xmm1[1,1]
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm8
 ; SSE-NEXT:    mulps %xmm0, %xmm8
-; SSE-NEXT:    addps %xmm14, %xmm8
+; SSE-NEXT:    addps %xmm12, %xmm8
 ; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    addps %xmm15, %xmm0
-; SSE-NEXT:    movaps %xmm1, %xmm14
-; SSE-NEXT:    shufps {{.*#+}} xmm14 = xmm14[2,2],xmm1[2,2]
+; SSE-NEXT:    movaps %xmm1, %xmm15
+; SSE-NEXT:    shufps {{.*#+}} xmm15 = xmm15[2,2],xmm1[2,2]
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm13
-; SSE-NEXT:    mulps %xmm14, %xmm13
+; SSE-NEXT:    mulps %xmm15, %xmm13
 ; SSE-NEXT:    addps %xmm0, %xmm13
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulps %xmm0, %xmm14
-; SSE-NEXT:    addps %xmm8, %xmm14
+; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm15
+; SSE-NEXT:    addps %xmm8, %xmm15
 ; SSE-NEXT:    shufps {{.*#+}} xmm1 = xmm1[3,3,3,3]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm15
-; SSE-NEXT:    mulps %xmm1, %xmm15
-; SSE-NEXT:    addps %xmm14, %xmm15
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm12
+; SSE-NEXT:    mulps %xmm1, %xmm12
+; SSE-NEXT:    addps %xmm15, %xmm12
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    mulps %xmm0, %xmm1
 ; SSE-NEXT:    addps %xmm13, %xmm1
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm8
 ; SSE-NEXT:    movaps %xmm8, %xmm0
 ; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[0,0],xmm8[0,0]
-; SSE-NEXT:    mulps %xmm0, %xmm11
-; SSE-NEXT:    movaps %xmm8, %xmm14
-; SSE-NEXT:    shufps {{.*#+}} xmm14 = xmm14[1,1],xmm8[1,1]
-; SSE-NEXT:    movaps %xmm12, %xmm10
-; SSE-NEXT:    mulps %xmm14, %xmm10
-; SSE-NEXT:    addps %xmm11, %xmm10
-; SSE-NEXT:    mulps %xmm7, %xmm0
-; SSE-NEXT:    mulps %xmm3, %xmm14
-; SSE-NEXT:    movaps %xmm3, %xmm11
-; SSE-NEXT:    addps %xmm0, %xmm14
+; SSE-NEXT:    movaps %xmm2, %xmm13
+; SSE-NEXT:    mulps %xmm0, %xmm13
+; SSE-NEXT:    movaps %xmm8, %xmm15
+; SSE-NEXT:    shufps {{.*#+}} xmm15 = xmm15[1,1],xmm8[1,1]
+; SSE-NEXT:    movaps %xmm14, %xmm10
+; SSE-NEXT:    mulps %xmm15, %xmm10
+; SSE-NEXT:    addps %xmm13, %xmm10
+; SSE-NEXT:    mulps %xmm6, %xmm0
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm6 # 16-byte Reload
+; SSE-NEXT:    mulps %xmm6, %xmm15
+; SSE-NEXT:    addps %xmm0, %xmm15
 ; SSE-NEXT:    movaps %xmm8, %xmm0
 ; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[2,2],xmm8[2,2]
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm3 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm3, %xmm13
+; SSE-NEXT:    movaps %xmm4, %xmm13
 ; SSE-NEXT:    mulps %xmm0, %xmm13
-; SSE-NEXT:    addps %xmm14, %xmm13
+; SSE-NEXT:    addps %xmm15, %xmm13
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm4 # 16-byte Reload
 ; SSE-NEXT:    mulps %xmm4, %xmm0
 ; SSE-NEXT:    addps %xmm10, %xmm0
 ; SSE-NEXT:    shufps {{.*#+}} xmm8 = xmm8[3,3,3,3]
 ; SSE-NEXT:    movaps %xmm5, %xmm10
 ; SSE-NEXT:    mulps %xmm8, %xmm10
 ; SSE-NEXT:    addps %xmm0, %xmm10
-; SSE-NEXT:    mulps %xmm6, %xmm8
+; SSE-NEXT:    mulps %xmm7, %xmm8
+; SSE-NEXT:    movaps %xmm7, %xmm5
 ; SSE-NEXT:    addps %xmm13, %xmm8
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    movaps %xmm0, %xmm13
 ; SSE-NEXT:    shufps {{.*#+}} xmm13 = xmm13[0,0],xmm0[0,0]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    mulps %xmm13, %xmm14
-; SSE-NEXT:    addps %xmm8, %xmm14
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm15
+; SSE-NEXT:    mulps %xmm13, %xmm15
+; SSE-NEXT:    addps %xmm8, %xmm15
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm7
 ; SSE-NEXT:    mulps %xmm7, %xmm13
 ; SSE-NEXT:    addps %xmm10, %xmm13
@@ -1789,97 +1790,97 @@ define <64 x float> @test_mul8x8_f32(<64 x float> %a0, <64 x float> %a1) nounwin
 ; SSE-NEXT:    mulps %xmm8, %xmm10
 ; SSE-NEXT:    addps %xmm13, %xmm10
 ; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm8
-; SSE-NEXT:    addps %xmm14, %xmm8
+; SSE-NEXT:    addps %xmm15, %xmm8
 ; SSE-NEXT:    movaps %xmm0, %xmm13
 ; SSE-NEXT:    shufps {{.*#+}} xmm13 = xmm13[2,2],xmm0[2,2]
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm7
 ; SSE-NEXT:    mulps %xmm13, %xmm7
 ; SSE-NEXT:    addps %xmm8, %xmm7
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm8
-; SSE-NEXT:    mulps %xmm8, %xmm13
+; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm13
 ; SSE-NEXT:    addps %xmm10, %xmm13
 ; SSE-NEXT:    shufps {{.*#+}} xmm0 = xmm0[3,3,3,3]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    mulps %xmm0, %xmm14
-; SSE-NEXT:    addps %xmm13, %xmm14
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm15
+; SSE-NEXT:    mulps %xmm0, %xmm15
+; SSE-NEXT:    addps %xmm13, %xmm15
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm8
 ; SSE-NEXT:    mulps %xmm8, %xmm0
 ; SSE-NEXT:    addps %xmm7, %xmm0
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm7
 ; SSE-NEXT:    movaps %xmm7, %xmm8
 ; SSE-NEXT:    shufps {{.*#+}} xmm8 = xmm8[0,0],xmm7[0,0]
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm13 # 16-byte Reload
-; SSE-NEXT:    mulps %xmm8, %xmm13
+; SSE-NEXT:    mulps %xmm8, %xmm2
 ; SSE-NEXT:    mulps {{[-0-9]+}}(%r{{[sb]}}p), %xmm8 # 16-byte Folded Reload
 ; SSE-NEXT:    movaps %xmm7, %xmm10
 ; SSE-NEXT:    shufps {{.*#+}} xmm10 = xmm10[1,1],xmm7[1,1]
-; SSE-NEXT:    mulps %xmm10, %xmm12
-; SSE-NEXT:    addps %xmm13, %xmm12
-; SSE-NEXT:    mulps %xmm11, %xmm10
+; SSE-NEXT:    mulps %xmm10, %xmm14
+; SSE-NEXT:    addps %xmm2, %xmm14
+; SSE-NEXT:    mulps %xmm6, %xmm10
 ; SSE-NEXT:    addps %xmm8, %xmm10
 ; SSE-NEXT:    movaps %xmm7, %xmm8
 ; SSE-NEXT:    shufps {{.*#+}} xmm8 = xmm8[2,2],xmm7[2,2]
-; SSE-NEXT:    mulps %xmm8, %xmm3
-; SSE-NEXT:    addps %xmm10, %xmm3
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm13 # 16-byte Reload
+; SSE-NEXT:    mulps %xmm8, %xmm13
+; SSE-NEXT:    addps %xmm10, %xmm13
 ; SSE-NEXT:    mulps %xmm4, %xmm8
-; SSE-NEXT:    addps %xmm12, %xmm8
+; SSE-NEXT:    addps %xmm14, %xmm8
 ; SSE-NEXT:    shufps {{.*#+}} xmm7 = xmm7[3,3,3,3]
-; SSE-NEXT:    mulps %xmm7, %xmm5
-; SSE-NEXT:    addps %xmm8, %xmm5
-; SSE-NEXT:    mulps %xmm6, %xmm7
-; SSE-NEXT:    addps %xmm3, %xmm7
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm2 # 16-byte Reload
+; SSE-NEXT:    mulps %xmm7, %xmm2
+; SSE-NEXT:    addps %xmm8, %xmm2
+; SSE-NEXT:    mulps %xmm5, %xmm7
+; SSE-NEXT:    addps %xmm13, %xmm7
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm8
 ; SSE-NEXT:    movaps %xmm8, %xmm10
 ; SSE-NEXT:    shufps {{.*#+}} xmm10 = xmm10[0,0],xmm8[0,0]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm13
-; SSE-NEXT:    mulps %xmm10, %xmm13
-; SSE-NEXT:    addps %xmm7, %xmm13
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm14
+; SSE-NEXT:    mulps %xmm10, %xmm14
+; SSE-NEXT:    addps %xmm7, %xmm14
 ; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm10
-; SSE-NEXT:    addps %xmm5, %xmm10
+; SSE-NEXT:    addps %xmm2, %xmm10
 ; SSE-NEXT:    movaps %xmm8, %xmm7
 ; SSE-NEXT:    shufps {{.*#+}} xmm7 = xmm7[1,1],xmm8[1,1]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm12
-; SSE-NEXT:    mulps %xmm7, %xmm12
-; SSE-NEXT:    addps %xmm10, %xmm12
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm13
+; SSE-NEXT:    mulps %xmm7, %xmm13
+; SSE-NEXT:    addps %xmm10, %xmm13
 ; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm7
-; SSE-NEXT:    addps %xmm13, %xmm7
+; SSE-NEXT:    addps %xmm14, %xmm7
 ; SSE-NEXT:    movaps %xmm8, %xmm10
 ; SSE-NEXT:    shufps {{.*#+}} xmm10 = xmm10[2,2],xmm8[2,2]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    mulps %xmm10, %xmm3
-; SSE-NEXT:    addps %xmm7, %xmm3
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulps %xmm10, %xmm2
+; SSE-NEXT:    addps %xmm7, %xmm2
+; SSE-NEXT:    movaps %xmm2, %xmm4
 ; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm10
-; SSE-NEXT:    addps %xmm12, %xmm10
+; SSE-NEXT:    addps %xmm13, %xmm10
 ; SSE-NEXT:    shufps {{.*#+}} xmm8 = xmm8[3,3,3,3]
-; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm4
-; SSE-NEXT:    mulps %xmm8, %xmm4
-; SSE-NEXT:    addps %xmm10, %xmm4
+; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulps %xmm8, %xmm2
+; SSE-NEXT:    addps %xmm10, %xmm2
 ; SSE-NEXT:    mulps {{[0-9]+}}(%rsp), %xmm8
-; SSE-NEXT:    addps %xmm3, %xmm8
-; SSE-NEXT:    movaps %xmm4, 240(%rdi)
-; SSE-NEXT:    movaps %xmm8, 224(%rdi)
-; SSE-NEXT:    movaps %xmm14, 208(%rdi)
-; SSE-NEXT:    movaps %xmm0, 192(%rdi)
-; SSE-NEXT:    movaps %xmm15, 176(%rdi)
-; SSE-NEXT:    movaps %xmm1, 160(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 144(%rdi)
-; SSE-NEXT:    movaps %xmm2, 128(%rdi)
-; SSE-NEXT:    movaps (%rsp), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 112(%rdi)
-; SSE-NEXT:    movaps %xmm9, 96(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 80(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 64(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 48(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 32(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 16(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, (%rdi)
+; SSE-NEXT:    addps %xmm4, %xmm8
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm7 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm7, (%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm7 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm7, 16(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm7 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm7, 32(%rdi)
+; SSE-NEXT:    movaps (%rsp), %xmm4 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm4, 48(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm4 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm4, 64(%rdi)
+; SSE-NEXT:    movaps %xmm11, 80(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm4 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm4, 96(%rdi)
+; SSE-NEXT:    movaps %xmm9, 112(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm4 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm4, 128(%rdi)
+; SSE-NEXT:    movaps %xmm3, 144(%rdi)
+; SSE-NEXT:    movaps %xmm12, 160(%rdi)
+; SSE-NEXT:    movaps %xmm1, 176(%rdi)
+; SSE-NEXT:    movaps %xmm15, 192(%rdi)
+; SSE-NEXT:    movaps %xmm0, 208(%rdi)
+; SSE-NEXT:    movaps %xmm2, 224(%rdi)
+; SSE-NEXT:    movaps %xmm8, 240(%rdi)
 ; SSE-NEXT:    addq $88, %rsp
 ; SSE-NEXT:    retq
 ;
@@ -2074,14 +2075,14 @@ define <64 x float> @test_mul8x8_f32(<64 x float> %a0, <64 x float> %a1) nounwin
 ; AVX1OR2-NEXT:    vbroadcastss 268(%rbp), %ymm1
 ; AVX1OR2-NEXT:    vmulps %ymm1, %ymm7, %ymm1
 ; AVX1OR2-NEXT:    vaddps %ymm1, %ymm0, %ymm0
-; AVX1OR2-NEXT:    vmovaps %ymm0, 224(%rdi)
-; AVX1OR2-NEXT:    vmovaps %ymm14, 192(%rdi)
-; AVX1OR2-NEXT:    vmovaps %ymm13, 160(%rdi)
-; AVX1OR2-NEXT:    vmovaps %ymm12, 128(%rdi)
-; AVX1OR2-NEXT:    vmovaps %ymm11, 96(%rdi)
-; AVX1OR2-NEXT:    vmovaps %ymm10, 64(%rdi)
-; AVX1OR2-NEXT:    vmovaps %ymm9, 32(%rdi)
 ; AVX1OR2-NEXT:    vmovaps %ymm8, (%rdi)
+; AVX1OR2-NEXT:    vmovaps %ymm9, 32(%rdi)
+; AVX1OR2-NEXT:    vmovaps %ymm10, 64(%rdi)
+; AVX1OR2-NEXT:    vmovaps %ymm11, 96(%rdi)
+; AVX1OR2-NEXT:    vmovaps %ymm12, 128(%rdi)
+; AVX1OR2-NEXT:    vmovaps %ymm13, 160(%rdi)
+; AVX1OR2-NEXT:    vmovaps %ymm14, 192(%rdi)
+; AVX1OR2-NEXT:    vmovaps %ymm0, 224(%rdi)
 ; AVX1OR2-NEXT:    movq %rbp, %rsp
 ; AVX1OR2-NEXT:    popq %rbp
 ; AVX1OR2-NEXT:    vzeroupper
@@ -2414,69 +2415,69 @@ define <64 x double> @test_mul8x8_f64(<64 x double> %a0, <64 x double> %a1) noun
 ; SSE:       # %bb.0: # %entry
 ; SSE-NEXT:    subq $328, %rsp # imm = 0x148
 ; SSE-NEXT:    movapd %xmm7, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    movapd %xmm5, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    movapd %xmm4, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movapd %xmm4, %xmm15
 ; SSE-NEXT:    movapd %xmm3, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movapd %xmm2, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movapd %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movapd %xmm0, %xmm12
 ; SSE-NEXT:    movapd %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movq %rdi, %rax
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm9
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm15
-; SSE-NEXT:    movapd %xmm15, %xmm12
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm12 = xmm12[0],xmm15[0]
-; SSE-NEXT:    movapd %xmm3, %xmm13
-; SSE-NEXT:    mulpd %xmm12, %xmm13
-; SSE-NEXT:    movapd %xmm2, %xmm11
-; SSE-NEXT:    mulpd %xmm12, %xmm11
-; SSE-NEXT:    movapd %xmm1, %xmm8
-; SSE-NEXT:    mulpd %xmm12, %xmm8
-; SSE-NEXT:    mulpd %xmm0, %xmm12
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm15 = xmm15[1,1]
-; SSE-NEXT:    movapd %xmm7, %xmm10
-; SSE-NEXT:    mulpd %xmm15, %xmm10
-; SSE-NEXT:    addpd %xmm13, %xmm10
-; SSE-NEXT:    movapd %xmm6, %xmm3
-; SSE-NEXT:    movapd %xmm6, %xmm13
-; SSE-NEXT:    mulpd %xmm15, %xmm3
+; SSE-NEXT:    movapd %xmm14, %xmm13
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm13 = xmm13[0],xmm14[0]
+; SSE-NEXT:    mulpd %xmm13, %xmm12
+; SSE-NEXT:    movapd %xmm1, %xmm11
+; SSE-NEXT:    mulpd %xmm13, %xmm11
+; SSE-NEXT:    movapd %xmm2, %xmm10
+; SSE-NEXT:    mulpd %xmm13, %xmm10
+; SSE-NEXT:    mulpd %xmm3, %xmm13
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm14 = xmm14[1,1]
+; SSE-NEXT:    movapd %xmm4, %xmm8
+; SSE-NEXT:    mulpd %xmm14, %xmm8
+; SSE-NEXT:    addpd %xmm12, %xmm8
+; SSE-NEXT:    movapd %xmm5, %xmm3
+; SSE-NEXT:    movapd %xmm5, %xmm12
+; SSE-NEXT:    mulpd %xmm14, %xmm3
 ; SSE-NEXT:    addpd %xmm11, %xmm3
-; SSE-NEXT:    movapd %xmm5, %xmm7
-; SSE-NEXT:    mulpd %xmm15, %xmm7
-; SSE-NEXT:    addpd %xmm8, %xmm7
-; SSE-NEXT:    mulpd %xmm4, %xmm15
-; SSE-NEXT:    addpd %xmm12, %xmm15
-; SSE-NEXT:    movapd %xmm14, %xmm2
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm2 = xmm2[0],xmm14[0]
+; SSE-NEXT:    movapd %xmm6, %xmm4
+; SSE-NEXT:    movapd %xmm6, %xmm11
+; SSE-NEXT:    mulpd %xmm14, %xmm4
+; SSE-NEXT:    addpd %xmm10, %xmm4
+; SSE-NEXT:    mulpd %xmm7, %xmm14
+; SSE-NEXT:    addpd %xmm13, %xmm14
+; SSE-NEXT:    movapd %xmm0, %xmm2
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm2 = xmm2[0],xmm0[0]
 ; SSE-NEXT:    movapd %xmm9, %xmm5
 ; SSE-NEXT:    mulpd %xmm2, %xmm5
-; SSE-NEXT:    addpd %xmm15, %xmm5
+; SSE-NEXT:    addpd %xmm14, %xmm5
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
 ; SSE-NEXT:    mulpd %xmm2, %xmm1
-; SSE-NEXT:    addpd %xmm7, %xmm1
+; SSE-NEXT:    addpd %xmm4, %xmm1
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
 ; SSE-NEXT:    mulpd %xmm2, %xmm4
 ; SSE-NEXT:    addpd %xmm3, %xmm4
 ; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    addpd %xmm10, %xmm2
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm14 = xmm14[1,1]
+; SSE-NEXT:    addpd %xmm8, %xmm2
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    mulpd %xmm14, %xmm3
+; SSE-NEXT:    mulpd %xmm0, %xmm3
 ; SSE-NEXT:    addpd %xmm2, %xmm3
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    mulpd %xmm14, %xmm2
+; SSE-NEXT:    mulpd %xmm0, %xmm2
 ; SSE-NEXT:    addpd %xmm4, %xmm2
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
-; SSE-NEXT:    mulpd %xmm14, %xmm4
+; SSE-NEXT:    mulpd %xmm0, %xmm4
 ; SSE-NEXT:    addpd %xmm1, %xmm4
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    addpd %xmm5, %xmm14
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    addpd %xmm5, %xmm0
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
 ; SSE-NEXT:    movapd %xmm1, %xmm5
 ; SSE-NEXT:    unpcklpd {{.*#+}} xmm5 = xmm5[0],xmm1[0]
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
 ; SSE-NEXT:    mulpd %xmm5, %xmm6
-; SSE-NEXT:    addpd %xmm14, %xmm6
+; SSE-NEXT:    addpd %xmm0, %xmm6
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    mulpd %xmm5, %xmm0
 ; SSE-NEXT:    addpd %xmm4, %xmm0
@@ -2530,38 +2531,37 @@ define <64 x double> @test_mul8x8_f64(<64 x double> %a0, <64 x double> %a1) noun
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    movapd %xmm0, %xmm1
 ; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm0[0]
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm7 # 16-byte Reload
-; SSE-NEXT:    movapd %xmm7, %xmm2
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm10 # 16-byte Reload
+; SSE-NEXT:    movapd %xmm10, %xmm2
 ; SSE-NEXT:    mulpd %xmm1, %xmm2
 ; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm11 # 16-byte Reload
-; SSE-NEXT:    movapd %xmm11, %xmm3
+; SSE-NEXT:    movapd %xmm15, %xmm9
+; SSE-NEXT:    movapd %xmm15, %xmm3
 ; SSE-NEXT:    mulpd %xmm0, %xmm3
 ; SSE-NEXT:    addpd %xmm2, %xmm3
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm8 # 16-byte Reload
-; SSE-NEXT:    movapd %xmm8, %xmm2
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm15 # 16-byte Reload
+; SSE-NEXT:    movapd %xmm15, %xmm2
 ; SSE-NEXT:    mulpd %xmm1, %xmm2
-; SSE-NEXT:    movapd %xmm13, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    movapd %xmm13, %xmm4
+; SSE-NEXT:    movapd %xmm12, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movapd %xmm12, %xmm4
 ; SSE-NEXT:    mulpd %xmm0, %xmm4
 ; SSE-NEXT:    addpd %xmm2, %xmm4
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm9 # 16-byte Reload
-; SSE-NEXT:    movapd %xmm9, %xmm2
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm13 # 16-byte Reload
+; SSE-NEXT:    movapd %xmm13, %xmm2
 ; SSE-NEXT:    mulpd %xmm1, %xmm2
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm12 # 16-byte Reload
-; SSE-NEXT:    movapd %xmm12, %xmm5
+; SSE-NEXT:    movapd %xmm11, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movapd %xmm11, %xmm5
 ; SSE-NEXT:    mulpd %xmm0, %xmm5
 ; SSE-NEXT:    addpd %xmm2, %xmm5
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm10 # 16-byte Reload
-; SSE-NEXT:    mulpd %xmm10, %xmm1
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm15 # 16-byte Reload
-; SSE-NEXT:    mulpd %xmm15, %xmm0
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm8 # 16-byte Reload
+; SSE-NEXT:    mulpd %xmm8, %xmm1
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm14 # 16-byte Reload
+; SSE-NEXT:    mulpd %xmm14, %xmm0
 ; SSE-NEXT:    addpd %xmm1, %xmm0
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
 ; SSE-NEXT:    movapd %xmm1, %xmm2
 ; SSE-NEXT:    unpcklpd {{.*#+}} xmm2 = xmm2[0],xmm1[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    movapd %xmm14, %xmm6
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
 ; SSE-NEXT:    mulpd %xmm2, %xmm6
 ; SSE-NEXT:    addpd %xmm0, %xmm6
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
@@ -2610,9 +2610,9 @@ define <64 x double> @test_mul8x8_f64(<64 x double> %a0, <64 x double> %a1) noun
 ; SSE-NEXT:    addpd %xmm1, %xmm4
 ; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    addpd %xmm6, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
-; SSE-NEXT:    movapd %xmm6, %xmm1
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm6[0]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm7
+; SSE-NEXT:    movapd %xmm7, %xmm1
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm7[0]
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
 ; SSE-NEXT:    mulpd %xmm1, %xmm5
 ; SSE-NEXT:    addpd %xmm0, %xmm5
@@ -2624,48 +2624,49 @@ define <64 x double> @test_mul8x8_f64(<64 x double> %a0, <64 x double> %a1) noun
 ; SSE-NEXT:    addpd %xmm3, %xmm4
 ; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm1
 ; SSE-NEXT:    addpd %xmm2, %xmm1
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm6 = xmm6[1,1]
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm7 = xmm7[1,1]
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    mulpd %xmm6, %xmm2
+; SSE-NEXT:    mulpd %xmm7, %xmm2
 ; SSE-NEXT:    addpd %xmm1, %xmm2
 ; SSE-NEXT:    movapd %xmm2, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm6, %xmm1
+; SSE-NEXT:    mulpd %xmm7, %xmm1
 ; SSE-NEXT:    addpd %xmm4, %xmm1
 ; SSE-NEXT:    movapd %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm6, %xmm1
+; SSE-NEXT:    mulpd %xmm7, %xmm1
 ; SSE-NEXT:    addpd %xmm0, %xmm1
 ; SSE-NEXT:    movapd %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm6
-; SSE-NEXT:    addpd %xmm5, %xmm6
-; SSE-NEXT:    movapd %xmm6, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm7
+; SSE-NEXT:    addpd %xmm5, %xmm7
+; SSE-NEXT:    movapd %xmm7, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    movapd %xmm0, %xmm1
 ; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm0[0]
-; SSE-NEXT:    movapd %xmm7, %xmm2
-; SSE-NEXT:    mulpd %xmm1, %xmm2
+; SSE-NEXT:    mulpd %xmm1, %xmm10
 ; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
-; SSE-NEXT:    movapd %xmm11, %xmm3
+; SSE-NEXT:    movapd %xmm9, %xmm3
 ; SSE-NEXT:    mulpd %xmm0, %xmm3
-; SSE-NEXT:    addpd %xmm2, %xmm3
-; SSE-NEXT:    movapd %xmm8, %xmm2
+; SSE-NEXT:    addpd %xmm10, %xmm3
+; SSE-NEXT:    movapd %xmm15, %xmm2
+; SSE-NEXT:    movapd %xmm15, %xmm10
 ; SSE-NEXT:    mulpd %xmm1, %xmm2
-; SSE-NEXT:    movapd %xmm13, %xmm4
+; SSE-NEXT:    movapd %xmm12, %xmm4
 ; SSE-NEXT:    mulpd %xmm0, %xmm4
 ; SSE-NEXT:    addpd %xmm2, %xmm4
-; SSE-NEXT:    movapd %xmm9, %xmm2
+; SSE-NEXT:    movapd %xmm13, %xmm2
 ; SSE-NEXT:    mulpd %xmm1, %xmm2
-; SSE-NEXT:    movapd %xmm12, %xmm5
+; SSE-NEXT:    movapd %xmm11, %xmm5
 ; SSE-NEXT:    mulpd %xmm0, %xmm5
 ; SSE-NEXT:    addpd %xmm2, %xmm5
-; SSE-NEXT:    mulpd %xmm10, %xmm1
-; SSE-NEXT:    mulpd %xmm15, %xmm0
+; SSE-NEXT:    mulpd %xmm8, %xmm1
+; SSE-NEXT:    mulpd %xmm14, %xmm0
+; SSE-NEXT:    movapd %xmm14, %xmm11
 ; SSE-NEXT:    addpd %xmm1, %xmm0
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
 ; SSE-NEXT:    movapd %xmm1, %xmm2
 ; SSE-NEXT:    unpcklpd {{.*#+}} xmm2 = xmm2[0],xmm1[0]
-; SSE-NEXT:    movapd %xmm14, %xmm6
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
 ; SSE-NEXT:    mulpd %xmm2, %xmm6
 ; SSE-NEXT:    addpd %xmm0, %xmm6
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
@@ -2687,8 +2688,8 @@ define <64 x double> @test_mul8x8_f64(<64 x double> %a0, <64 x double> %a1) noun
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
 ; SSE-NEXT:    mulpd %xmm1, %xmm4
 ; SSE-NEXT:    addpd %xmm0, %xmm4
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    mulpd %xmm14, %xmm1
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm0, %xmm1
 ; SSE-NEXT:    addpd %xmm6, %xmm1
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    movapd %xmm0, %xmm5
@@ -2712,81 +2713,83 @@ define <64 x double> @test_mul8x8_f64(<64 x double> %a0, <64 x double> %a1) noun
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
 ; SSE-NEXT:    mulpd %xmm0, %xmm3
 ; SSE-NEXT:    addpd %xmm4, %xmm3
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
-; SSE-NEXT:    mulpd %xmm0, %xmm5
-; SSE-NEXT:    addpd %xmm1, %xmm5
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm0, %xmm4
+; SSE-NEXT:    addpd %xmm1, %xmm4
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
 ; SSE-NEXT:    mulpd %xmm1, %xmm0
 ; SSE-NEXT:    addpd %xmm6, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
-; SSE-NEXT:    movapd %xmm4, %xmm1
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm4[0]
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
-; SSE-NEXT:    mulpd %xmm1, %xmm6
-; SSE-NEXT:    addpd %xmm0, %xmm6
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulpd %xmm1, %xmm0
-; SSE-NEXT:    addpd %xmm5, %xmm0
+; SSE-NEXT:    movapd %xmm6, %xmm1
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm6[0]
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
 ; SSE-NEXT:    mulpd %xmm1, %xmm5
-; SSE-NEXT:    addpd %xmm3, %xmm5
+; SSE-NEXT:    addpd %xmm0, %xmm5
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm1, %xmm0
+; SSE-NEXT:    addpd %xmm4, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm1, %xmm4
+; SSE-NEXT:    addpd %xmm3, %xmm4
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
 ; SSE-NEXT:    mulpd %xmm3, %xmm1
 ; SSE-NEXT:    addpd %xmm2, %xmm1
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm4 = xmm4[1,1]
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm6 = xmm6[1,1]
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    mulpd %xmm4, %xmm2
+; SSE-NEXT:    mulpd %xmm6, %xmm2
 ; SSE-NEXT:    addpd %xmm1, %xmm2
 ; SSE-NEXT:    movapd %xmm2, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm4, %xmm1
-; SSE-NEXT:    addpd %xmm5, %xmm1
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm14
+; SSE-NEXT:    movapd %xmm14, %xmm1
+; SSE-NEXT:    mulpd %xmm6, %xmm1
+; SSE-NEXT:    addpd %xmm4, %xmm1
 ; SSE-NEXT:    movapd %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm4, %xmm1
+; SSE-NEXT:    mulpd %xmm6, %xmm1
 ; SSE-NEXT:    addpd %xmm0, %xmm1
 ; SSE-NEXT:    movapd %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulpd %xmm0, %xmm4
-; SSE-NEXT:    addpd %xmm6, %xmm4
-; SSE-NEXT:    movapd %xmm4, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    mulpd %xmm0, %xmm6
+; SSE-NEXT:    addpd %xmm5, %xmm6
+; SSE-NEXT:    movapd %xmm6, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    movapd %xmm0, %xmm1
 ; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm0[0]
-; SSE-NEXT:    movapd %xmm7, %xmm2
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm15 # 16-byte Reload
+; SSE-NEXT:    movapd %xmm15, %xmm2
 ; SSE-NEXT:    mulpd %xmm1, %xmm2
 ; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
-; SSE-NEXT:    movapd %xmm11, %xmm3
+; SSE-NEXT:    movapd %xmm9, %xmm7
+; SSE-NEXT:    movapd %xmm9, %xmm3
 ; SSE-NEXT:    mulpd %xmm0, %xmm3
 ; SSE-NEXT:    addpd %xmm2, %xmm3
-; SSE-NEXT:    movapd %xmm8, %xmm2
-; SSE-NEXT:    movapd %xmm8, %xmm14
+; SSE-NEXT:    movapd %xmm10, %xmm9
+; SSE-NEXT:    movapd %xmm10, %xmm2
 ; SSE-NEXT:    mulpd %xmm1, %xmm2
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm10 # 16-byte Reload
+; SSE-NEXT:    movapd %xmm10, %xmm4
+; SSE-NEXT:    mulpd %xmm0, %xmm4
+; SSE-NEXT:    addpd %xmm2, %xmm4
+; SSE-NEXT:    mulpd %xmm1, %xmm13
 ; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm12 # 16-byte Reload
 ; SSE-NEXT:    movapd %xmm12, %xmm5
 ; SSE-NEXT:    mulpd %xmm0, %xmm5
-; SSE-NEXT:    addpd %xmm2, %xmm5
-; SSE-NEXT:    movapd %xmm9, %xmm2
-; SSE-NEXT:    mulpd %xmm1, %xmm2
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm13 # 16-byte Reload
-; SSE-NEXT:    movapd %xmm13, %xmm6
-; SSE-NEXT:    mulpd %xmm0, %xmm6
-; SSE-NEXT:    addpd %xmm2, %xmm6
-; SSE-NEXT:    mulpd %xmm10, %xmm1
-; SSE-NEXT:    mulpd %xmm15, %xmm0
+; SSE-NEXT:    addpd %xmm13, %xmm5
+; SSE-NEXT:    mulpd %xmm8, %xmm1
+; SSE-NEXT:    mulpd %xmm11, %xmm0
 ; SSE-NEXT:    addpd %xmm1, %xmm0
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
 ; SSE-NEXT:    movapd %xmm1, %xmm2
 ; SSE-NEXT:    unpcklpd {{.*#+}} xmm2 = xmm2[0],xmm1[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm8
-; SSE-NEXT:    mulpd %xmm2, %xmm8
-; SSE-NEXT:    addpd %xmm0, %xmm8
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulpd %xmm2, %xmm0
-; SSE-NEXT:    addpd %xmm6, %xmm0
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
 ; SSE-NEXT:    mulpd %xmm2, %xmm6
-; SSE-NEXT:    addpd %xmm5, %xmm6
+; SSE-NEXT:    addpd %xmm0, %xmm6
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm2, %xmm0
+; SSE-NEXT:    addpd %xmm5, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    mulpd %xmm2, %xmm5
+; SSE-NEXT:    addpd %xmm4, %xmm5
 ; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm2
 ; SSE-NEXT:    addpd %xmm3, %xmm2
 ; SSE-NEXT:    unpckhpd {{.*#+}} xmm1 = xmm1[1,1]
@@ -2795,553 +2798,539 @@ define <64 x double> @test_mul8x8_f64(<64 x double> %a0, <64 x double> %a1) noun
 ; SSE-NEXT:    addpd %xmm2, %xmm3
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
 ; SSE-NEXT:    mulpd %xmm1, %xmm2
-; SSE-NEXT:    addpd %xmm6, %xmm2
+; SSE-NEXT:    addpd %xmm5, %xmm2
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm1, %xmm4
+; SSE-NEXT:    addpd %xmm0, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    addpd %xmm6, %xmm1
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    movapd %xmm0, %xmm5
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm5 = xmm5[0],xmm0[0]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
+; SSE-NEXT:    mulpd %xmm5, %xmm6
+; SSE-NEXT:    addpd %xmm1, %xmm6
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    mulpd %xmm5, %xmm1
+; SSE-NEXT:    addpd %xmm4, %xmm1
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm5, %xmm4
+; SSE-NEXT:    addpd %xmm2, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    addpd %xmm3, %xmm5
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm0, %xmm2
+; SSE-NEXT:    addpd %xmm5, %xmm2
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    mulpd %xmm0, %xmm3
+; SSE-NEXT:    addpd %xmm4, %xmm3
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm0, %xmm4
+; SSE-NEXT:    addpd %xmm1, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    addpd %xmm6, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm13
+; SSE-NEXT:    movapd %xmm13, %xmm1
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm13[0]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    mulpd %xmm1, %xmm5
+; SSE-NEXT:    addpd %xmm0, %xmm5
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm1, %xmm0
+; SSE-NEXT:    addpd %xmm4, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm1, %xmm4
+; SSE-NEXT:    addpd %xmm3, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    addpd %xmm2, %xmm1
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm13 = xmm13[1,1]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm13, %xmm2
+; SSE-NEXT:    addpd %xmm1, %xmm2
+; SSE-NEXT:    movapd %xmm2, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    mulpd %xmm13, %xmm14
+; SSE-NEXT:    addpd %xmm4, %xmm14
+; SSE-NEXT:    movapd %xmm14, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    mulpd %xmm13, %xmm1
+; SSE-NEXT:    addpd %xmm0, %xmm1
+; SSE-NEXT:    movapd %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm13
+; SSE-NEXT:    addpd %xmm5, %xmm13
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    movapd %xmm0, %xmm1
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm0[0]
+; SSE-NEXT:    movapd %xmm15, %xmm2
+; SSE-NEXT:    mulpd %xmm1, %xmm2
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
+; SSE-NEXT:    movapd %xmm7, %xmm3
+; SSE-NEXT:    movapd %xmm7, %xmm11
+; SSE-NEXT:    mulpd %xmm0, %xmm3
+; SSE-NEXT:    addpd %xmm2, %xmm3
+; SSE-NEXT:    movapd %xmm9, %xmm2
+; SSE-NEXT:    movapd %xmm9, %xmm15
+; SSE-NEXT:    mulpd %xmm1, %xmm2
+; SSE-NEXT:    movapd %xmm10, %xmm14
+; SSE-NEXT:    movapd %xmm10, %xmm4
+; SSE-NEXT:    mulpd %xmm0, %xmm4
+; SSE-NEXT:    addpd %xmm2, %xmm4
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm10 # 16-byte Reload
+; SSE-NEXT:    movapd %xmm10, %xmm2
+; SSE-NEXT:    mulpd %xmm1, %xmm2
+; SSE-NEXT:    movapd %xmm12, %xmm7
+; SSE-NEXT:    movapd %xmm12, %xmm5
+; SSE-NEXT:    mulpd %xmm0, %xmm5
+; SSE-NEXT:    addpd %xmm2, %xmm5
+; SSE-NEXT:    mulpd %xmm8, %xmm1
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm9 # 16-byte Reload
+; SSE-NEXT:    mulpd %xmm9, %xmm0
+; SSE-NEXT:    addpd %xmm1, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    movapd %xmm1, %xmm2
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm2 = xmm2[0],xmm1[0]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
+; SSE-NEXT:    mulpd %xmm2, %xmm6
+; SSE-NEXT:    addpd %xmm0, %xmm6
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm2, %xmm0
+; SSE-NEXT:    addpd %xmm5, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    mulpd %xmm2, %xmm5
+; SSE-NEXT:    addpd %xmm4, %xmm5
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    addpd %xmm3, %xmm2
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm1 = xmm1[1,1]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    mulpd %xmm1, %xmm3
+; SSE-NEXT:    addpd %xmm2, %xmm3
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm1, %xmm2
+; SSE-NEXT:    addpd %xmm5, %xmm2
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm1, %xmm4
+; SSE-NEXT:    addpd %xmm0, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    addpd %xmm6, %xmm1
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    movapd %xmm0, %xmm5
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm5 = xmm5[0],xmm0[0]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
+; SSE-NEXT:    mulpd %xmm5, %xmm6
+; SSE-NEXT:    addpd %xmm1, %xmm6
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    mulpd %xmm5, %xmm1
+; SSE-NEXT:    addpd %xmm4, %xmm1
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm5, %xmm4
+; SSE-NEXT:    addpd %xmm2, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    addpd %xmm3, %xmm5
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm0, %xmm2
+; SSE-NEXT:    addpd %xmm5, %xmm2
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    mulpd %xmm0, %xmm3
+; SSE-NEXT:    addpd %xmm4, %xmm3
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm0, %xmm4
+; SSE-NEXT:    addpd %xmm1, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    addpd %xmm6, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm12
+; SSE-NEXT:    movapd %xmm12, %xmm1
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm12[0]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    mulpd %xmm1, %xmm5
+; SSE-NEXT:    addpd %xmm0, %xmm5
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm1, %xmm0
+; SSE-NEXT:    addpd %xmm4, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm1, %xmm4
+; SSE-NEXT:    addpd %xmm3, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    addpd %xmm2, %xmm1
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm12 = xmm12[1,1]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm12, %xmm2
+; SSE-NEXT:    addpd %xmm1, %xmm2
+; SSE-NEXT:    movapd %xmm2, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    mulpd %xmm12, %xmm1
+; SSE-NEXT:    addpd %xmm4, %xmm1
+; SSE-NEXT:    movapd %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    mulpd %xmm12, %xmm1
+; SSE-NEXT:    addpd %xmm0, %xmm1
+; SSE-NEXT:    movapd %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm0, %xmm12
+; SSE-NEXT:    addpd %xmm5, %xmm12
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    movapd %xmm0, %xmm1
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm0[0]
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm6 # 16-byte Reload
+; SSE-NEXT:    movapd %xmm6, %xmm2
+; SSE-NEXT:    mulpd %xmm1, %xmm2
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
+; SSE-NEXT:    movapd %xmm11, %xmm3
+; SSE-NEXT:    movapd %xmm11, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    mulpd %xmm0, %xmm3
+; SSE-NEXT:    addpd %xmm2, %xmm3
+; SSE-NEXT:    movapd %xmm15, %xmm2
+; SSE-NEXT:    mulpd %xmm1, %xmm2
+; SSE-NEXT:    mulpd %xmm0, %xmm14
+; SSE-NEXT:    addpd %xmm2, %xmm14
+; SSE-NEXT:    mulpd %xmm1, %xmm10
+; SSE-NEXT:    mulpd %xmm0, %xmm7
+; SSE-NEXT:    addpd %xmm10, %xmm7
+; SSE-NEXT:    movapd %xmm8, %xmm10
+; SSE-NEXT:    mulpd %xmm8, %xmm1
+; SSE-NEXT:    mulpd %xmm9, %xmm0
+; SSE-NEXT:    addpd %xmm1, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    movapd %xmm1, %xmm2
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm2 = xmm2[0],xmm1[0]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm9
+; SSE-NEXT:    movapd %xmm9, %xmm8
+; SSE-NEXT:    mulpd %xmm2, %xmm8
+; SSE-NEXT:    addpd %xmm0, %xmm8
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm2, %xmm0
+; SSE-NEXT:    addpd %xmm7, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    mulpd %xmm2, %xmm5
+; SSE-NEXT:    addpd %xmm14, %xmm5
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    addpd %xmm3, %xmm2
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm1 = xmm1[1,1]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    mulpd %xmm1, %xmm3
+; SSE-NEXT:    addpd %xmm2, %xmm3
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm1, %xmm2
+; SSE-NEXT:    addpd %xmm5, %xmm2
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm1, %xmm4
+; SSE-NEXT:    addpd %xmm0, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    addpd %xmm8, %xmm1
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    movapd %xmm0, %xmm5
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm5 = xmm5[0],xmm0[0]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm8
+; SSE-NEXT:    mulpd %xmm5, %xmm8
+; SSE-NEXT:    addpd %xmm1, %xmm8
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    mulpd %xmm5, %xmm1
+; SSE-NEXT:    addpd %xmm4, %xmm1
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm5, %xmm4
+; SSE-NEXT:    addpd %xmm2, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    addpd %xmm3, %xmm5
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    mulpd %xmm0, %xmm3
+; SSE-NEXT:    addpd %xmm5, %xmm3
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    mulpd %xmm0, %xmm5
+; SSE-NEXT:    addpd %xmm4, %xmm5
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm0, %xmm4
+; SSE-NEXT:    addpd %xmm1, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    addpd %xmm8, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm8
+; SSE-NEXT:    movapd %xmm8, %xmm1
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm8[0]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm1, %xmm2
+; SSE-NEXT:    addpd %xmm0, %xmm2
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm1, %xmm0
+; SSE-NEXT:    addpd %xmm4, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm1, %xmm4
+; SSE-NEXT:    addpd %xmm5, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    addpd %xmm3, %xmm1
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm8 = xmm8[1,1]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    mulpd %xmm8, %xmm3
+; SSE-NEXT:    addpd %xmm1, %xmm3
+; SSE-NEXT:    movapd %xmm3, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    mulpd %xmm8, %xmm1
+; SSE-NEXT:    addpd %xmm4, %xmm1
+; SSE-NEXT:    movapd %xmm1, (%rsp) # 16-byte Spill
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm14
+; SSE-NEXT:    mulpd %xmm8, %xmm14
+; SSE-NEXT:    addpd %xmm0, %xmm14
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm8
+; SSE-NEXT:    addpd %xmm2, %xmm8
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    movapd %xmm0, %xmm1
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm0[0]
+; SSE-NEXT:    mulpd %xmm1, %xmm6
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
+; SSE-NEXT:    mulpd %xmm0, %xmm11
+; SSE-NEXT:    addpd %xmm6, %xmm11
+; SSE-NEXT:    movapd %xmm15, %xmm2
+; SSE-NEXT:    mulpd %xmm1, %xmm2
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm4 # 16-byte Reload
+; SSE-NEXT:    mulpd %xmm0, %xmm4
+; SSE-NEXT:    addpd %xmm2, %xmm4
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm7 # 16-byte Reload
+; SSE-NEXT:    movapd %xmm7, %xmm2
+; SSE-NEXT:    mulpd %xmm1, %xmm2
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    mulpd %xmm0, %xmm5
+; SSE-NEXT:    addpd %xmm2, %xmm5
+; SSE-NEXT:    mulpd %xmm10, %xmm1
+; SSE-NEXT:    mulpd {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Folded Reload
+; SSE-NEXT:    addpd %xmm1, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    movapd %xmm1, %xmm2
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm2 = xmm2[0],xmm1[0]
+; SSE-NEXT:    movapd %xmm9, %xmm3
+; SSE-NEXT:    mulpd %xmm2, %xmm3
+; SSE-NEXT:    addpd %xmm0, %xmm3
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm2, %xmm0
+; SSE-NEXT:    addpd %xmm5, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    mulpd %xmm2, %xmm5
+; SSE-NEXT:    addpd %xmm4, %xmm5
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    addpd %xmm11, %xmm2
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm1 = xmm1[1,1]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm1, %xmm4
+; SSE-NEXT:    addpd %xmm2, %xmm4
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm1, %xmm2
+; SSE-NEXT:    addpd %xmm5, %xmm2
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
 ; SSE-NEXT:    mulpd %xmm1, %xmm5
 ; SSE-NEXT:    addpd %xmm0, %xmm5
 ; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    addpd %xmm8, %xmm1
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    movapd %xmm0, %xmm6
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm6 = xmm6[0],xmm0[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm8
-; SSE-NEXT:    mulpd %xmm6, %xmm8
-; SSE-NEXT:    addpd %xmm1, %xmm8
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm6, %xmm1
-; SSE-NEXT:    addpd %xmm5, %xmm1
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
-; SSE-NEXT:    mulpd %xmm6, %xmm5
-; SSE-NEXT:    addpd %xmm2, %xmm5
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm6
-; SSE-NEXT:    addpd %xmm3, %xmm6
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    mulpd %xmm0, %xmm2
-; SSE-NEXT:    addpd %xmm6, %xmm2
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
-; SSE-NEXT:    mulpd %xmm0, %xmm6
-; SSE-NEXT:    addpd %xmm5, %xmm6
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
-; SSE-NEXT:    mulpd %xmm0, %xmm5
-; SSE-NEXT:    addpd %xmm1, %xmm5
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    addpd %xmm8, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    movapd %xmm3, %xmm1
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm3[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm8
-; SSE-NEXT:    mulpd %xmm1, %xmm8
-; SSE-NEXT:    addpd %xmm0, %xmm8
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulpd %xmm1, %xmm0
-; SSE-NEXT:    addpd %xmm5, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
-; SSE-NEXT:    mulpd %xmm1, %xmm5
-; SSE-NEXT:    addpd %xmm6, %xmm5
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    addpd %xmm2, %xmm1
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm3 = xmm3[1,1]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    mulpd %xmm3, %xmm2
-; SSE-NEXT:    addpd %xmm1, %xmm2
-; SSE-NEXT:    movapd %xmm2, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm3, %xmm1
-; SSE-NEXT:    addpd %xmm5, %xmm1
-; SSE-NEXT:    movapd %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm3, %xmm1
-; SSE-NEXT:    addpd %xmm0, %xmm1
-; SSE-NEXT:    movapd %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    addpd %xmm8, %xmm3
-; SSE-NEXT:    movapd %xmm3, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    movapd %xmm0, %xmm1
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm0[0]
-; SSE-NEXT:    mulpd %xmm1, %xmm7
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
-; SSE-NEXT:    movapd %xmm11, %xmm5
-; SSE-NEXT:    movapd %xmm11, %xmm3
-; SSE-NEXT:    mulpd %xmm0, %xmm5
-; SSE-NEXT:    addpd %xmm7, %xmm5
-; SSE-NEXT:    movapd %xmm14, %xmm2
-; SSE-NEXT:    mulpd %xmm1, %xmm2
-; SSE-NEXT:    movapd %xmm12, %xmm4
-; SSE-NEXT:    movapd %xmm12, %xmm6
-; SSE-NEXT:    mulpd %xmm0, %xmm6
-; SSE-NEXT:    addpd %xmm2, %xmm6
-; SSE-NEXT:    movapd %xmm9, %xmm2
-; SSE-NEXT:    movapd %xmm9, %xmm12
-; SSE-NEXT:    mulpd %xmm1, %xmm2
-; SSE-NEXT:    movapd %xmm13, %xmm7
-; SSE-NEXT:    movapd %xmm13, %xmm8
-; SSE-NEXT:    mulpd %xmm0, %xmm8
-; SSE-NEXT:    addpd %xmm2, %xmm8
-; SSE-NEXT:    mulpd %xmm10, %xmm1
-; SSE-NEXT:    movapd %xmm10, %xmm11
-; SSE-NEXT:    movapd %xmm15, %xmm13
-; SSE-NEXT:    mulpd %xmm15, %xmm0
-; SSE-NEXT:    addpd %xmm1, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    movapd %xmm1, %xmm2
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm2 = xmm2[0],xmm1[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm9
-; SSE-NEXT:    mulpd %xmm2, %xmm9
-; SSE-NEXT:    addpd %xmm0, %xmm9
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulpd %xmm2, %xmm0
-; SSE-NEXT:    addpd %xmm8, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm8
-; SSE-NEXT:    mulpd %xmm2, %xmm8
-; SSE-NEXT:    addpd %xmm6, %xmm8
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    addpd %xmm5, %xmm2
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm1 = xmm1[1,1]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
-; SSE-NEXT:    mulpd %xmm1, %xmm5
-; SSE-NEXT:    addpd %xmm2, %xmm5
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    mulpd %xmm1, %xmm2
-; SSE-NEXT:    addpd %xmm8, %xmm2
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
-; SSE-NEXT:    mulpd %xmm1, %xmm6
-; SSE-NEXT:    addpd %xmm0, %xmm6
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    addpd %xmm9, %xmm1
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    movapd %xmm0, %xmm8
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm8 = xmm8[0],xmm0[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm9
-; SSE-NEXT:    mulpd %xmm8, %xmm9
-; SSE-NEXT:    addpd %xmm1, %xmm9
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm8, %xmm1
-; SSE-NEXT:    addpd %xmm6, %xmm1
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
-; SSE-NEXT:    mulpd %xmm8, %xmm6
-; SSE-NEXT:    addpd %xmm2, %xmm6
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm8
-; SSE-NEXT:    addpd %xmm5, %xmm8
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
-; SSE-NEXT:    mulpd %xmm0, %xmm5
-; SSE-NEXT:    addpd %xmm8, %xmm5
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm8
-; SSE-NEXT:    mulpd %xmm0, %xmm8
-; SSE-NEXT:    addpd %xmm6, %xmm8
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
-; SSE-NEXT:    mulpd %xmm0, %xmm6
-; SSE-NEXT:    addpd %xmm1, %xmm6
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    addpd %xmm9, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm15
-; SSE-NEXT:    movapd %xmm15, %xmm1
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm15[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm9
-; SSE-NEXT:    mulpd %xmm1, %xmm9
-; SSE-NEXT:    addpd %xmm0, %xmm9
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulpd %xmm1, %xmm0
-; SSE-NEXT:    addpd %xmm6, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm10
-; SSE-NEXT:    mulpd %xmm1, %xmm10
-; SSE-NEXT:    addpd %xmm8, %xmm10
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    addpd %xmm5, %xmm1
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm15 = xmm15[1,1]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    mulpd %xmm15, %xmm2
-; SSE-NEXT:    addpd %xmm1, %xmm2
-; SSE-NEXT:    movapd %xmm2, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm15, %xmm1
-; SSE-NEXT:    addpd %xmm10, %xmm1
-; SSE-NEXT:    movapd %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm15, %xmm1
-; SSE-NEXT:    addpd %xmm0, %xmm1
-; SSE-NEXT:    movapd %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm15
-; SSE-NEXT:    addpd %xmm9, %xmm15
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    movapd %xmm0, %xmm1
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm0[0]
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
-; SSE-NEXT:    movapd %xmm5, %xmm8
-; SSE-NEXT:    mulpd %xmm1, %xmm8
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
-; SSE-NEXT:    movapd %xmm3, %xmm9
-; SSE-NEXT:    mulpd %xmm0, %xmm9
-; SSE-NEXT:    addpd %xmm8, %xmm9
-; SSE-NEXT:    movapd %xmm14, %xmm2
-; SSE-NEXT:    movapd %xmm14, %xmm8
-; SSE-NEXT:    mulpd %xmm1, %xmm8
-; SSE-NEXT:    movapd %xmm4, %xmm10
-; SSE-NEXT:    mulpd %xmm0, %xmm10
-; SSE-NEXT:    addpd %xmm8, %xmm10
-; SSE-NEXT:    movapd %xmm12, %xmm6
-; SSE-NEXT:    movapd %xmm12, %xmm8
-; SSE-NEXT:    mulpd %xmm1, %xmm8
-; SSE-NEXT:    movapd %xmm7, %xmm12
-; SSE-NEXT:    mulpd %xmm0, %xmm12
-; SSE-NEXT:    addpd %xmm8, %xmm12
-; SSE-NEXT:    mulpd %xmm11, %xmm1
-; SSE-NEXT:    movapd %xmm13, %xmm7
-; SSE-NEXT:    mulpd %xmm13, %xmm0
-; SSE-NEXT:    addpd %xmm1, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    movapd %xmm1, %xmm8
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm8 = xmm8[0],xmm1[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm13
-; SSE-NEXT:    mulpd %xmm8, %xmm13
-; SSE-NEXT:    addpd %xmm0, %xmm13
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulpd %xmm8, %xmm0
-; SSE-NEXT:    addpd %xmm12, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm12
-; SSE-NEXT:    mulpd %xmm8, %xmm12
-; SSE-NEXT:    addpd %xmm10, %xmm12
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
-; SSE-NEXT:    mulpd %xmm4, %xmm8
-; SSE-NEXT:    addpd %xmm9, %xmm8
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm1 = xmm1[1,1]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm9
-; SSE-NEXT:    mulpd %xmm1, %xmm9
-; SSE-NEXT:    addpd %xmm8, %xmm9
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm8
-; SSE-NEXT:    mulpd %xmm1, %xmm8
-; SSE-NEXT:    addpd %xmm12, %xmm8
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm10
-; SSE-NEXT:    mulpd %xmm1, %xmm10
-; SSE-NEXT:    addpd %xmm0, %xmm10
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulpd %xmm0, %xmm1
-; SSE-NEXT:    addpd %xmm13, %xmm1
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    movapd %xmm0, %xmm12
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm12 = xmm12[0],xmm0[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm13
-; SSE-NEXT:    mulpd %xmm12, %xmm13
-; SSE-NEXT:    addpd %xmm1, %xmm13
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm12, %xmm1
-; SSE-NEXT:    addpd %xmm10, %xmm1
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm10
-; SSE-NEXT:    mulpd %xmm12, %xmm10
-; SSE-NEXT:    addpd %xmm8, %xmm10
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
-; SSE-NEXT:    mulpd %xmm4, %xmm12
-; SSE-NEXT:    addpd %xmm9, %xmm12
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm8
-; SSE-NEXT:    mulpd %xmm0, %xmm8
-; SSE-NEXT:    addpd %xmm12, %xmm8
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm9
-; SSE-NEXT:    mulpd %xmm0, %xmm9
-; SSE-NEXT:    addpd %xmm10, %xmm9
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm10
-; SSE-NEXT:    mulpd %xmm0, %xmm10
-; SSE-NEXT:    addpd %xmm1, %xmm10
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm1, %xmm0
-; SSE-NEXT:    addpd %xmm13, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm11
-; SSE-NEXT:    movapd %xmm11, %xmm12
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm12 = xmm12[0],xmm11[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm13
-; SSE-NEXT:    mulpd %xmm12, %xmm13
-; SSE-NEXT:    addpd %xmm0, %xmm13
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulpd %xmm12, %xmm0
-; SSE-NEXT:    addpd %xmm10, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    mulpd %xmm12, %xmm14
-; SSE-NEXT:    addpd %xmm9, %xmm14
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm12
-; SSE-NEXT:    addpd %xmm8, %xmm12
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm11 = xmm11[1,1]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm11, %xmm1
-; SSE-NEXT:    addpd %xmm12, %xmm1
-; SSE-NEXT:    movapd %xmm1, (%rsp) # 16-byte Spill
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm10
-; SSE-NEXT:    mulpd %xmm11, %xmm10
-; SSE-NEXT:    addpd %xmm14, %xmm10
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm9
-; SSE-NEXT:    mulpd %xmm11, %xmm9
-; SSE-NEXT:    addpd %xmm0, %xmm9
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulpd %xmm0, %xmm11
-; SSE-NEXT:    addpd %xmm13, %xmm11
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    movapd %xmm0, %xmm12
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm12 = xmm12[0],xmm0[0]
-; SSE-NEXT:    mulpd %xmm12, %xmm5
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
-; SSE-NEXT:    movapd %xmm3, %xmm14
-; SSE-NEXT:    mulpd %xmm0, %xmm14
-; SSE-NEXT:    addpd %xmm5, %xmm14
-; SSE-NEXT:    movapd %xmm2, %xmm13
-; SSE-NEXT:    movapd %xmm2, %xmm4
-; SSE-NEXT:    mulpd %xmm12, %xmm13
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm2 # 16-byte Reload
-; SSE-NEXT:    mulpd %xmm0, %xmm2
-; SSE-NEXT:    addpd %xmm13, %xmm2
-; SSE-NEXT:    movapd %xmm6, %xmm13
-; SSE-NEXT:    movapd %xmm6, %xmm8
-; SSE-NEXT:    mulpd %xmm12, %xmm13
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm1 # 16-byte Reload
-; SSE-NEXT:    mulpd %xmm0, %xmm1
-; SSE-NEXT:    addpd %xmm13, %xmm1
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
-; SSE-NEXT:    mulpd %xmm5, %xmm12
-; SSE-NEXT:    mulpd %xmm7, %xmm0
-; SSE-NEXT:    addpd %xmm12, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm12
-; SSE-NEXT:    movapd %xmm12, %xmm13
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm13 = xmm13[0],xmm12[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    mulpd %xmm13, %xmm3
-; SSE-NEXT:    addpd %xmm0, %xmm3
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulpd %xmm13, %xmm0
-; SSE-NEXT:    addpd %xmm1, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm13, %xmm1
-; SSE-NEXT:    addpd %xmm2, %xmm1
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    mulpd %xmm2, %xmm13
-; SSE-NEXT:    addpd %xmm14, %xmm13
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm12 = xmm12[1,1]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    mulpd %xmm12, %xmm2
-; SSE-NEXT:    addpd %xmm13, %xmm2
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm13
-; SSE-NEXT:    mulpd %xmm12, %xmm13
-; SSE-NEXT:    addpd %xmm1, %xmm13
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm12, %xmm1
-; SSE-NEXT:    addpd %xmm0, %xmm1
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulpd %xmm0, %xmm12
-; SSE-NEXT:    addpd %xmm3, %xmm12
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    movapd %xmm3, %xmm0
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm0 = xmm0[0],xmm3[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    mulpd %xmm0, %xmm14
-; SSE-NEXT:    addpd %xmm12, %xmm14
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm12
-; SSE-NEXT:    mulpd %xmm0, %xmm12
-; SSE-NEXT:    addpd %xmm1, %xmm12
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm0, %xmm1
-; SSE-NEXT:    addpd %xmm13, %xmm1
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
-; SSE-NEXT:    mulpd %xmm6, %xmm0
-; SSE-NEXT:    addpd %xmm2, %xmm0
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm3 = xmm3[1,1]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    mulpd %xmm3, %xmm2
-; SSE-NEXT:    addpd %xmm0, %xmm2
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm13
-; SSE-NEXT:    mulpd %xmm3, %xmm13
-; SSE-NEXT:    addpd %xmm1, %xmm13
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm3, %xmm1
-; SSE-NEXT:    addpd %xmm12, %xmm1
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    mulpd %xmm0, %xmm3
-; SSE-NEXT:    addpd %xmm14, %xmm3
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    movapd %xmm0, %xmm12
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm12 = xmm12[0],xmm0[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    mulpd %xmm12, %xmm14
-; SSE-NEXT:    addpd %xmm3, %xmm14
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    mulpd %xmm12, %xmm3
-; SSE-NEXT:    addpd %xmm1, %xmm3
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm12, %xmm1
-; SSE-NEXT:    addpd %xmm13, %xmm1
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm12
-; SSE-NEXT:    addpd %xmm2, %xmm12
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm7
-; SSE-NEXT:    mulpd %xmm0, %xmm7
-; SSE-NEXT:    addpd %xmm12, %xmm7
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm13
-; SSE-NEXT:    mulpd %xmm0, %xmm13
-; SSE-NEXT:    addpd %xmm1, %xmm13
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm12
-; SSE-NEXT:    mulpd %xmm0, %xmm12
-; SSE-NEXT:    addpd %xmm3, %xmm12
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm1, %xmm0
-; SSE-NEXT:    addpd %xmm14, %xmm0
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    movapd %xmm1, %xmm3
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm3 = xmm3[0],xmm1[0]
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm6 # 16-byte Reload
-; SSE-NEXT:    mulpd %xmm3, %xmm6
-; SSE-NEXT:    mulpd %xmm3, %xmm4
-; SSE-NEXT:    movapd %xmm8, %xmm2
-; SSE-NEXT:    mulpd %xmm3, %xmm2
-; SSE-NEXT:    mulpd %xmm5, %xmm3
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm1 = xmm1[1,1]
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm8 # 16-byte Reload
-; SSE-NEXT:    mulpd %xmm1, %xmm8
-; SSE-NEXT:    addpd %xmm6, %xmm8
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
-; SSE-NEXT:    mulpd %xmm1, %xmm5
-; SSE-NEXT:    addpd %xmm4, %xmm5
-; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm6 # 16-byte Reload
-; SSE-NEXT:    mulpd %xmm1, %xmm6
-; SSE-NEXT:    addpd %xmm2, %xmm6
-; SSE-NEXT:    movapd %xmm6, %xmm2
-; SSE-NEXT:    mulpd {{[-0-9]+}}(%r{{[sb]}}p), %xmm1 # 16-byte Folded Reload
 ; SSE-NEXT:    addpd %xmm3, %xmm1
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    movapd %xmm3, %xmm14
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm14 = xmm14[0],xmm3[0]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    movapd %xmm0, %xmm3
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm3 = xmm3[0],xmm0[0]
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
-; SSE-NEXT:    mulpd %xmm14, %xmm6
+; SSE-NEXT:    mulpd %xmm3, %xmm6
 ; SSE-NEXT:    addpd %xmm1, %xmm6
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
-; SSE-NEXT:    mulpd %xmm14, %xmm4
-; SSE-NEXT:    addpd %xmm2, %xmm4
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    mulpd %xmm14, %xmm2
-; SSE-NEXT:    addpd %xmm5, %xmm2
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    addpd %xmm8, %xmm14
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm3 = xmm3[1,1]
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
 ; SSE-NEXT:    mulpd %xmm3, %xmm1
-; SSE-NEXT:    addpd %xmm14, %xmm1
-; SSE-NEXT:    movapd %xmm1, %xmm5
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm3, %xmm1
-; SSE-NEXT:    addpd %xmm2, %xmm1
-; SSE-NEXT:    movapd %xmm1, %xmm8
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm3, %xmm1
-; SSE-NEXT:    addpd %xmm4, %xmm1
-; SSE-NEXT:    movapd %xmm1, %xmm4
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    addpd %xmm6, %xmm3
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    movapd %xmm1, %xmm14
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm14 = xmm14[0],xmm1[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    mulpd %xmm14, %xmm2
-; SSE-NEXT:    addpd %xmm3, %xmm2
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    mulpd %xmm14, %xmm3
-; SSE-NEXT:    addpd %xmm4, %xmm3
-; SSE-NEXT:    movapd %xmm3, %xmm6
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    mulpd %xmm14, %xmm3
-; SSE-NEXT:    addpd %xmm8, %xmm3
-; SSE-NEXT:    movapd %xmm3, %xmm8
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    addpd %xmm5, %xmm14
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm1 = xmm1[1,1]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    mulpd %xmm1, %xmm3
-; SSE-NEXT:    addpd %xmm14, %xmm3
-; SSE-NEXT:    movapd %xmm3, %xmm4
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    mulpd %xmm1, %xmm3
-; SSE-NEXT:    addpd %xmm8, %xmm3
-; SSE-NEXT:    movapd %xmm3, %xmm5
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    mulpd %xmm1, %xmm3
-; SSE-NEXT:    addpd %xmm6, %xmm3
-; SSE-NEXT:    movapd %xmm3, %xmm6
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    addpd %xmm2, %xmm1
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    movapd %xmm3, %xmm14
-; SSE-NEXT:    unpcklpd {{.*#+}} xmm14 = xmm14[0],xmm3[0]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    mulpd %xmm14, %xmm2
-; SSE-NEXT:    addpd %xmm1, %xmm2
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    mulpd %xmm14, %xmm1
-; SSE-NEXT:    addpd %xmm6, %xmm1
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
-; SSE-NEXT:    mulpd %xmm14, %xmm6
-; SSE-NEXT:    addpd %xmm5, %xmm6
-; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm14
-; SSE-NEXT:    addpd %xmm4, %xmm14
-; SSE-NEXT:    unpckhpd {{.*#+}} xmm3 = xmm3[1,1]
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
-; SSE-NEXT:    mulpd %xmm3, %xmm4
-; SSE-NEXT:    addpd %xmm14, %xmm4
+; SSE-NEXT:    addpd %xmm5, %xmm1
 ; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
 ; SSE-NEXT:    mulpd %xmm3, %xmm5
-; SSE-NEXT:    addpd %xmm6, %xmm5
-; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm6
-; SSE-NEXT:    mulpd %xmm3, %xmm6
-; SSE-NEXT:    addpd %xmm1, %xmm6
+; SSE-NEXT:    addpd %xmm2, %xmm5
 ; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    addpd %xmm4, %xmm3
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm0, %xmm2
+; SSE-NEXT:    addpd %xmm3, %xmm2
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    mulpd %xmm0, %xmm3
+; SSE-NEXT:    addpd %xmm5, %xmm3
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm0, %xmm4
+; SSE-NEXT:    addpd %xmm1, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    addpd %xmm6, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    movapd %xmm1, %xmm6
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm6 = xmm6[0],xmm1[0]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    mulpd %xmm6, %xmm5
+; SSE-NEXT:    addpd %xmm0, %xmm5
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm6, %xmm0
+; SSE-NEXT:    addpd %xmm4, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm6, %xmm4
+; SSE-NEXT:    addpd %xmm3, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm6
+; SSE-NEXT:    addpd %xmm2, %xmm6
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm1 = xmm1[1,1]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm11
+; SSE-NEXT:    mulpd %xmm1, %xmm11
+; SSE-NEXT:    addpd %xmm6, %xmm11
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm10
+; SSE-NEXT:    mulpd %xmm1, %xmm10
+; SSE-NEXT:    addpd %xmm4, %xmm10
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm9
+; SSE-NEXT:    mulpd %xmm1, %xmm9
+; SSE-NEXT:    addpd %xmm0, %xmm9
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    addpd %xmm5, %xmm1
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    movapd %xmm0, %xmm4
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm4 = xmm4[0],xmm0[0]
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    mulpd %xmm4, %xmm5
+; SSE-NEXT:    mulpd %xmm4, %xmm15
+; SSE-NEXT:    movapd %xmm7, %xmm2
+; SSE-NEXT:    mulpd %xmm4, %xmm2
+; SSE-NEXT:    mulpd {{[-0-9]+}}(%r{{[sb]}}p), %xmm4 # 16-byte Folded Reload
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm7 # 16-byte Reload
+; SSE-NEXT:    mulpd %xmm0, %xmm7
+; SSE-NEXT:    addpd %xmm5, %xmm7
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm6 # 16-byte Reload
+; SSE-NEXT:    mulpd %xmm0, %xmm6
+; SSE-NEXT:    addpd %xmm15, %xmm6
+; SSE-NEXT:    movapd {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    mulpd %xmm0, %xmm5
+; SSE-NEXT:    addpd %xmm2, %xmm5
+; SSE-NEXT:    movapd %xmm5, %xmm2
+; SSE-NEXT:    mulpd {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Folded Reload
+; SSE-NEXT:    addpd %xmm4, %xmm0
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    movapd %xmm4, %xmm5
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm5 = xmm5[0],xmm4[0]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm15
+; SSE-NEXT:    mulpd %xmm5, %xmm15
+; SSE-NEXT:    addpd %xmm0, %xmm15
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    mulpd %xmm5, %xmm3
 ; SSE-NEXT:    addpd %xmm2, %xmm3
-; SSE-NEXT:    movapd %xmm4, 496(%rdi)
-; SSE-NEXT:    movapd %xmm5, 480(%rdi)
-; SSE-NEXT:    movapd %xmm6, 464(%rdi)
-; SSE-NEXT:    movapd %xmm3, 448(%rdi)
-; SSE-NEXT:    movapd %xmm7, 432(%rdi)
-; SSE-NEXT:    movapd %xmm13, 416(%rdi)
-; SSE-NEXT:    movapd %xmm12, 400(%rdi)
-; SSE-NEXT:    movapd %xmm0, 384(%rdi)
-; SSE-NEXT:    movaps (%rsp), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 368(%rdi)
-; SSE-NEXT:    movapd %xmm10, 352(%rdi)
-; SSE-NEXT:    movapd %xmm9, 336(%rdi)
-; SSE-NEXT:    movapd %xmm11, 320(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 304(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 288(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 272(%rdi)
-; SSE-NEXT:    movapd %xmm15, 256(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 240(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 224(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 208(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 192(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 176(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 160(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 144(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 128(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 112(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 96(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 80(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 64(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 48(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 32(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, 16(%rdi)
-; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    movaps %xmm0, (%rdi)
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm5, %xmm2
+; SSE-NEXT:    addpd %xmm6, %xmm2
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    addpd %xmm7, %xmm5
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm4 = xmm4[1,1]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm4, %xmm0
+; SSE-NEXT:    addpd %xmm5, %xmm0
+; SSE-NEXT:    movapd %xmm0, %xmm7
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm4, %xmm0
+; SSE-NEXT:    addpd %xmm2, %xmm0
+; SSE-NEXT:    movapd %xmm0, %xmm6
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm4, %xmm0
+; SSE-NEXT:    addpd %xmm3, %xmm0
+; SSE-NEXT:    movapd %xmm0, %xmm3
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    addpd %xmm15, %xmm4
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    movapd %xmm5, %xmm0
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm0 = xmm0[0],xmm5[0]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm0, %xmm2
+; SSE-NEXT:    addpd %xmm4, %xmm2
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm0, %xmm4
+; SSE-NEXT:    addpd %xmm3, %xmm4
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    mulpd %xmm0, %xmm3
+; SSE-NEXT:    addpd %xmm6, %xmm3
+; SSE-NEXT:    movapd %xmm3, %xmm6
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    addpd %xmm7, %xmm0
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm5 = xmm5[1,1]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    mulpd %xmm5, %xmm3
+; SSE-NEXT:    addpd %xmm0, %xmm3
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm5, %xmm0
+; SSE-NEXT:    addpd %xmm6, %xmm0
+; SSE-NEXT:    movapd %xmm0, %xmm6
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    mulpd %xmm5, %xmm0
+; SSE-NEXT:    addpd %xmm4, %xmm0
+; SSE-NEXT:    movapd %xmm0, %xmm7
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    addpd %xmm2, %xmm5
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    movapd %xmm0, %xmm4
+; SSE-NEXT:    unpcklpd {{.*#+}} xmm4 = xmm4[0],xmm0[0]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm4, %xmm2
+; SSE-NEXT:    addpd %xmm5, %xmm2
+; SSE-NEXT:    movapd %xmm2, %xmm5
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm4, %xmm2
+; SSE-NEXT:    addpd %xmm7, %xmm2
+; SSE-NEXT:    movapd %xmm2, %xmm7
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm4, %xmm2
+; SSE-NEXT:    addpd %xmm6, %xmm2
+; SSE-NEXT:    movapd %xmm2, %xmm6
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    addpd %xmm3, %xmm4
+; SSE-NEXT:    unpckhpd {{.*#+}} xmm0 = xmm0[1,1]
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    mulpd %xmm0, %xmm2
+; SSE-NEXT:    addpd %xmm4, %xmm2
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    mulpd %xmm0, %xmm3
+; SSE-NEXT:    addpd %xmm6, %xmm3
+; SSE-NEXT:    movapd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    mulpd %xmm0, %xmm4
+; SSE-NEXT:    addpd %xmm7, %xmm4
+; SSE-NEXT:    mulpd {{[0-9]+}}(%rsp), %xmm0
+; SSE-NEXT:    addpd %xmm5, %xmm0
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, (%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 16(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 32(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 48(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 64(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 80(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 96(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 112(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 128(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 144(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 160(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 176(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 192(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 208(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 224(%rdi)
+; SSE-NEXT:    movapd %xmm13, 240(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 256(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 272(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 288(%rdi)
+; SSE-NEXT:    movapd %xmm12, 304(%rdi)
+; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 320(%rdi)
+; SSE-NEXT:    movaps (%rsp), %xmm5 # 16-byte Reload
+; SSE-NEXT:    movaps %xmm5, 336(%rdi)
+; SSE-NEXT:    movapd %xmm14, 352(%rdi)
+; SSE-NEXT:    movapd %xmm8, 368(%rdi)
+; SSE-NEXT:    movapd %xmm11, 384(%rdi)
+; SSE-NEXT:    movapd %xmm10, 400(%rdi)
+; SSE-NEXT:    movapd %xmm9, 416(%rdi)
+; SSE-NEXT:    movapd %xmm1, 432(%rdi)
+; SSE-NEXT:    movapd %xmm2, 448(%rdi)
+; SSE-NEXT:    movapd %xmm3, 464(%rdi)
+; SSE-NEXT:    movapd %xmm4, 480(%rdi)
+; SSE-NEXT:    movapd %xmm0, 496(%rdi)
 ; SSE-NEXT:    addq $328, %rsp # imm = 0x148
 ; SSE-NEXT:    retq
 ;
@@ -3351,405 +3340,388 @@ define <64 x double> @test_mul8x8_f64(<64 x double> %a0, <64 x double> %a1) noun
 ; AVX1OR2-NEXT:    movq %rsp, %rbp
 ; AVX1OR2-NEXT:    andq $-32, %rsp
 ; AVX1OR2-NEXT:    subq $384, %rsp # imm = 0x180
-; AVX1OR2-NEXT:    vmovapd %ymm5, %ymm14
-; AVX1OR2-NEXT:    vmovapd %ymm2, %ymm12
+; AVX1OR2-NEXT:    vmovapd %ymm0, %ymm13
 ; AVX1OR2-NEXT:    movq %rdi, %rax
-; AVX1OR2-NEXT:    vmovapd 144(%rbp), %ymm15
+; AVX1OR2-NEXT:    vmovapd 176(%rbp), %ymm15
+; AVX1OR2-NEXT:    vmovapd 80(%rbp), %ymm14
 ; AVX1OR2-NEXT:    vbroadcastsd 272(%rbp), %ymm8
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm8, %ymm5
-; AVX1OR2-NEXT:    vmovapd %ymm1, %ymm13
 ; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm8, %ymm9
-; AVX1OR2-NEXT:    vmovapd %ymm0, %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm8, %ymm8
 ; AVX1OR2-NEXT:    vbroadcastsd 280(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vmovapd %ymm3, %ymm1
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm2
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
 ; AVX1OR2-NEXT:    vbroadcastsd 288(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm4, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmovapd %ymm14, %ymm3
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm14, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
+; AVX1OR2-NEXT:    vmulpd %ymm5, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm4, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
 ; AVX1OR2-NEXT:    vbroadcastsd 296(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm7, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmulpd %ymm6, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
+; AVX1OR2-NEXT:    vmulpd %ymm6, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmulpd %ymm7, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
 ; AVX1OR2-NEXT:    vbroadcastsd 304(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd 16(%rbp), %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmulpd 48(%rbp), %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
+; AVX1OR2-NEXT:    vmulpd 48(%rbp), %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd 16(%rbp), %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
 ; AVX1OR2-NEXT:    vbroadcastsd 312(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmovapd 112(%rbp), %ymm14
 ; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm14, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmulpd 80(%rbp), %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmulpd 112(%rbp), %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
 ; AVX1OR2-NEXT:    vbroadcastsd 320(%rbp), %ymm10
 ; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm15, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmulpd 176(%rbp), %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd 144(%rbp), %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
 ; AVX1OR2-NEXT:    vbroadcastsd 328(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd 240(%rbp), %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm0
+; AVX1OR2-NEXT:    vmulpd 208(%rbp), %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm0
 ; AVX1OR2-NEXT:    vmovapd %ymm0, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
-; AVX1OR2-NEXT:    vmulpd 208(%rbp), %ymm10, %ymm5
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm2, %ymm0
+; AVX1OR2-NEXT:    vmulpd 240(%rbp), %ymm10, %ymm9
+; AVX1OR2-NEXT:    vaddpd %ymm9, %ymm8, %ymm0
 ; AVX1OR2-NEXT:    vmovapd %ymm0, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
-; AVX1OR2-NEXT:    vbroadcastsd 336(%rbp), %ymm2
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm13, %ymm5
-; AVX1OR2-NEXT:    vmovapd %ymm13, %ymm0
+; AVX1OR2-NEXT:    vbroadcastsd 336(%rbp), %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm8, %ymm13, %ymm9
 ; AVX1OR2-NEXT:    vbroadcastsd 344(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmovapd %ymm1, %ymm9
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm8, %ymm2
-; AVX1OR2-NEXT:    vmovapd %ymm12, %ymm13
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm12, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
-; AVX1OR2-NEXT:    vbroadcastsd 352(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm4, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm8, %ymm8
 ; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
+; AVX1OR2-NEXT:    vmovapd %ymm3, %ymm0
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vbroadcastsd 352(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmulpd %ymm5, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm4, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
 ; AVX1OR2-NEXT:    vbroadcastsd 360(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm7, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmulpd %ymm6, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vmovapd %ymm6, %ymm12
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
+; AVX1OR2-NEXT:    vmulpd %ymm6, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmulpd %ymm7, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vmovapd %ymm7, %ymm12
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
 ; AVX1OR2-NEXT:    vbroadcastsd 368(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmovapd 16(%rbp), %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmovapd 48(%rbp), %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
+; AVX1OR2-NEXT:    vmovapd 48(%rbp), %ymm3
+; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmovapd 16(%rbp), %ymm3
+; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
 ; AVX1OR2-NEXT:    vbroadcastsd 376(%rbp), %ymm10
 ; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm14, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmovapd 80(%rbp), %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmovapd 112(%rbp), %ymm3
+; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
 ; AVX1OR2-NEXT:    vbroadcastsd 384(%rbp), %ymm10
 ; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm15, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmovapd 176(%rbp), %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
-; AVX1OR2-NEXT:    vbroadcastsd 392(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmovapd 240(%rbp), %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmovapd %ymm5, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
-; AVX1OR2-NEXT:    vmulpd 208(%rbp), %ymm10, %ymm5
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm2, %ymm2
-; AVX1OR2-NEXT:    vmovapd %ymm2, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
-; AVX1OR2-NEXT:    vbroadcastsd 400(%rbp), %ymm2
-; AVX1OR2-NEXT:    vmovapd %ymm0, %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm0, %ymm5
-; AVX1OR2-NEXT:    vbroadcastsd 408(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm9, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm8, %ymm2
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm13, %ymm10
-; AVX1OR2-NEXT:    vmovapd %ymm13, %ymm6
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
-; AVX1OR2-NEXT:    vbroadcastsd 416(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm4, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmovapd 144(%rbp), %ymm3
 ; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vbroadcastsd 392(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmovapd 208(%rbp), %ymm3
+; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm3
+; AVX1OR2-NEXT:    vmovapd %ymm3, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
+; AVX1OR2-NEXT:    vmovapd 240(%rbp), %ymm15
+; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm15, %ymm9
+; AVX1OR2-NEXT:    vaddpd %ymm9, %ymm8, %ymm3
+; AVX1OR2-NEXT:    vmovapd %ymm3, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
+; AVX1OR2-NEXT:    vbroadcastsd 400(%rbp), %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm8, %ymm13, %ymm9
+; AVX1OR2-NEXT:    vbroadcastsd 408(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmovapd %ymm2, %ymm3
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmovapd %ymm1, %ymm2
+; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vmovapd %ymm0, %ymm1
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vbroadcastsd 416(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmulpd %ymm5, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm4, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
 ; AVX1OR2-NEXT:    vbroadcastsd 424(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm7, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm12, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
+; AVX1OR2-NEXT:    vmulpd %ymm6, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmulpd %ymm7, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
 ; AVX1OR2-NEXT:    vbroadcastsd 432(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd 16(%rbp), %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmulpd 48(%rbp), %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
+; AVX1OR2-NEXT:    vmulpd 48(%rbp), %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd 16(%rbp), %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
 ; AVX1OR2-NEXT:    vbroadcastsd 440(%rbp), %ymm10
 ; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm14, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmulpd 80(%rbp), %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmulpd 112(%rbp), %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
 ; AVX1OR2-NEXT:    vbroadcastsd 448(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm15, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmulpd 176(%rbp), %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
+; AVX1OR2-NEXT:    vmulpd 176(%rbp), %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmovapd 144(%rbp), %ymm7
+; AVX1OR2-NEXT:    vmulpd %ymm7, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
 ; AVX1OR2-NEXT:    vbroadcastsd 456(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd 240(%rbp), %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm0
+; AVX1OR2-NEXT:    vmulpd 208(%rbp), %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm0
 ; AVX1OR2-NEXT:    vmovapd %ymm0, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
-; AVX1OR2-NEXT:    vmovapd 208(%rbp), %ymm15
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm15, %ymm5
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm2, %ymm0
+; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm15, %ymm9
+; AVX1OR2-NEXT:    vaddpd %ymm9, %ymm8, %ymm0
 ; AVX1OR2-NEXT:    vmovapd %ymm0, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
-; AVX1OR2-NEXT:    vbroadcastsd 464(%rbp), %ymm2
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm1, %ymm5
-; AVX1OR2-NEXT:    vmovapd %ymm1, %ymm13
+; AVX1OR2-NEXT:    vbroadcastsd 464(%rbp), %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm8, %ymm13, %ymm9
 ; AVX1OR2-NEXT:    vbroadcastsd 472(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm9, %ymm11
-; AVX1OR2-NEXT:    vmovapd %ymm9, %ymm14
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm8, %ymm2
-; AVX1OR2-NEXT:    vmovapd %ymm8, %ymm9
-; AVX1OR2-NEXT:    vmovapd %ymm6, %ymm8
-; AVX1OR2-NEXT:    vmulpd %ymm6, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
+; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmovapd %ymm1, %ymm0
+; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
 ; AVX1OR2-NEXT:    vbroadcastsd 480(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm4, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vmovapd %ymm4, %ymm0
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vmovapd %ymm3, %ymm6
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
+; AVX1OR2-NEXT:    vmulpd %ymm5, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm4, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
 ; AVX1OR2-NEXT:    vbroadcastsd 488(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm7, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
+; AVX1OR2-NEXT:    vmulpd %ymm6, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vmovapd %ymm6, %ymm1
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
 ; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm12, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
 ; AVX1OR2-NEXT:    vbroadcastsd 496(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmovapd 16(%rbp), %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmovapd 48(%rbp), %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
+; AVX1OR2-NEXT:    vmulpd 48(%rbp), %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmovapd 16(%rbp), %ymm6
+; AVX1OR2-NEXT:    vmulpd %ymm6, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
 ; AVX1OR2-NEXT:    vbroadcastsd 504(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmovapd 112(%rbp), %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmovapd 80(%rbp), %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
-; AVX1OR2-NEXT:    vbroadcastsd 512(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmovapd 144(%rbp), %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmulpd 176(%rbp), %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
-; AVX1OR2-NEXT:    vbroadcastsd 520(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmovapd 240(%rbp), %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm4
-; AVX1OR2-NEXT:    vmovapd %ymm4, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm15, %ymm5
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm2, %ymm1
-; AVX1OR2-NEXT:    vmovapd %ymm1, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
-; AVX1OR2-NEXT:    vbroadcastsd 528(%rbp), %ymm2
-; AVX1OR2-NEXT:    vmovapd %ymm13, %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm13, %ymm5
-; AVX1OR2-NEXT:    vbroadcastsd 536(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmovapd %ymm14, %ymm4
 ; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm14, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmovapd %ymm9, %ymm3
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm9, %ymm2
-; AVX1OR2-NEXT:    vmovapd %ymm8, %ymm9
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm8, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
-; AVX1OR2-NEXT:    vbroadcastsd 544(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmovapd %ymm0, %ymm8
-; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmulpd %ymm6, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
-; AVX1OR2-NEXT:    vbroadcastsd 552(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm7, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm12, %ymm10
-; AVX1OR2-NEXT:    vmovapd %ymm12, %ymm13
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
-; AVX1OR2-NEXT:    vbroadcastsd 560(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd 16(%rbp), %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmulpd 48(%rbp), %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
-; AVX1OR2-NEXT:    vbroadcastsd 568(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmovapd 112(%rbp), %ymm14
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm14, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmulpd 80(%rbp), %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
-; AVX1OR2-NEXT:    vbroadcastsd 576(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd 144(%rbp), %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmulpd 176(%rbp), %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
-; AVX1OR2-NEXT:    vbroadcastsd 584(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd 240(%rbp), %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm0
-; AVX1OR2-NEXT:    vmovapd %ymm0, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm15, %ymm5
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm2, %ymm0
-; AVX1OR2-NEXT:    vmovapd %ymm0, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
-; AVX1OR2-NEXT:    vbroadcastsd 592(%rbp), %ymm2
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm1, %ymm5
-; AVX1OR2-NEXT:    vbroadcastsd 600(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm4, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm3, %ymm2
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm9, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
-; AVX1OR2-NEXT:    vbroadcastsd 608(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm8, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmulpd %ymm6, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
-; AVX1OR2-NEXT:    vbroadcastsd 616(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm7, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vmovapd %ymm7, %ymm12
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmovapd %ymm13, %ymm7
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm13, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
-; AVX1OR2-NEXT:    vbroadcastsd 624(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmovapd 16(%rbp), %ymm0
-; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmovapd 48(%rbp), %ymm0
-; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
-; AVX1OR2-NEXT:    vbroadcastsd 632(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm14, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm5
-; AVX1OR2-NEXT:    vmovapd 80(%rbp), %ymm0
-; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm10, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm10, %ymm2
-; AVX1OR2-NEXT:    vbroadcastsd 640(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmulpd 144(%rbp), %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm11, %ymm2
-; AVX1OR2-NEXT:    vmovapd 176(%rbp), %ymm13
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm13, %ymm10
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm10, %ymm5
-; AVX1OR2-NEXT:    vbroadcastsd 648(%rbp), %ymm10
-; AVX1OR2-NEXT:    vmovapd 240(%rbp), %ymm0
-; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm10, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm11, %ymm0
-; AVX1OR2-NEXT:    vmovapd %ymm0, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
-; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm15, %ymm5
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm2, %ymm0
-; AVX1OR2-NEXT:    vmovapd %ymm0, (%rsp) # 32-byte Spill
-; AVX1OR2-NEXT:    vbroadcastsd 656(%rbp), %ymm2
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm1, %ymm5
-; AVX1OR2-NEXT:    vmovapd %ymm1, %ymm15
-; AVX1OR2-NEXT:    vbroadcastsd 664(%rbp), %ymm0
-; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm4, %ymm14
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm14, %ymm5
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm3, %ymm2
-; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm9, %ymm0
-; AVX1OR2-NEXT:    vmovapd %ymm9, %ymm11
-; AVX1OR2-NEXT:    vaddpd %ymm0, %ymm2, %ymm0
-; AVX1OR2-NEXT:    vbroadcastsd 672(%rbp), %ymm2
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm8, %ymm14
-; AVX1OR2-NEXT:    vaddpd %ymm0, %ymm14, %ymm0
-; AVX1OR2-NEXT:    vmovapd %ymm6, %ymm9
-; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm6, %ymm2
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm5, %ymm2
-; AVX1OR2-NEXT:    vbroadcastsd 680(%rbp), %ymm5
-; AVX1OR2-NEXT:    vmovapd %ymm12, %ymm10
-; AVX1OR2-NEXT:    vmulpd %ymm5, %ymm12, %ymm14
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm14, %ymm2
-; AVX1OR2-NEXT:    vmulpd %ymm5, %ymm7, %ymm5
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm0, %ymm0
-; AVX1OR2-NEXT:    vbroadcastsd 688(%rbp), %ymm5
-; AVX1OR2-NEXT:    vmulpd 16(%rbp), %ymm5, %ymm14
-; AVX1OR2-NEXT:    vaddpd %ymm0, %ymm14, %ymm0
-; AVX1OR2-NEXT:    vmulpd 48(%rbp), %ymm5, %ymm5
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm2, %ymm2
-; AVX1OR2-NEXT:    vbroadcastsd 696(%rbp), %ymm5
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
 ; AVX1OR2-NEXT:    vmovapd 112(%rbp), %ymm6
-; AVX1OR2-NEXT:    vmulpd %ymm5, %ymm6, %ymm14
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm14, %ymm2
-; AVX1OR2-NEXT:    vmulpd 80(%rbp), %ymm5, %ymm5
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm0, %ymm0
-; AVX1OR2-NEXT:    vbroadcastsd 704(%rbp), %ymm5
-; AVX1OR2-NEXT:    vmovapd 144(%rbp), %ymm12
-; AVX1OR2-NEXT:    vmulpd %ymm5, %ymm12, %ymm14
+; AVX1OR2-NEXT:    vmulpd %ymm6, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vbroadcastsd 512(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmovapd 176(%rbp), %ymm6
+; AVX1OR2-NEXT:    vmulpd %ymm6, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm7, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vbroadcastsd 520(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmovapd 208(%rbp), %ymm6
+; AVX1OR2-NEXT:    vmulpd %ymm6, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm6
+; AVX1OR2-NEXT:    vmovapd %ymm6, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
+; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm15, %ymm9
+; AVX1OR2-NEXT:    vaddpd %ymm9, %ymm8, %ymm7
+; AVX1OR2-NEXT:    vmovapd %ymm7, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
+; AVX1OR2-NEXT:    vbroadcastsd 528(%rbp), %ymm8
+; AVX1OR2-NEXT:    vmovapd %ymm13, %ymm6
+; AVX1OR2-NEXT:    vmulpd %ymm8, %ymm13, %ymm9
+; AVX1OR2-NEXT:    vbroadcastsd 536(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vmovapd %ymm0, %ymm7
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vbroadcastsd 544(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmulpd %ymm5, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm4, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vbroadcastsd 552(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmovapd %ymm1, %ymm0
+; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm12, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vbroadcastsd 560(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmulpd 48(%rbp), %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd 16(%rbp), %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vbroadcastsd 568(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm14, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmulpd 112(%rbp), %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vbroadcastsd 576(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmulpd 176(%rbp), %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmovapd 144(%rbp), %ymm14
+; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm14, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vbroadcastsd 584(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmulpd 208(%rbp), %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm1
+; AVX1OR2-NEXT:    vmovapd %ymm1, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
+; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm15, %ymm9
+; AVX1OR2-NEXT:    vaddpd %ymm9, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmovapd %ymm8, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
+; AVX1OR2-NEXT:    vbroadcastsd 592(%rbp), %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm8, %ymm13, %ymm9
+; AVX1OR2-NEXT:    vbroadcastsd 600(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm7, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vbroadcastsd 608(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmulpd %ymm5, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm4, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vbroadcastsd 616(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vmovapd %ymm0, %ymm1
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmovapd %ymm12, %ymm13
+; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm12, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vbroadcastsd 624(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmulpd 48(%rbp), %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmovapd 16(%rbp), %ymm0
+; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm10, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vbroadcastsd 632(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmovapd 80(%rbp), %ymm0
+; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmovapd 112(%rbp), %ymm15
+; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm15, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vbroadcastsd 640(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmovapd 176(%rbp), %ymm0
+; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm14, %ymm10
+; AVX1OR2-NEXT:    vaddpd %ymm10, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vbroadcastsd 648(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmovapd 208(%rbp), %ymm0
+; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm10, %ymm11
+; AVX1OR2-NEXT:    vaddpd %ymm11, %ymm9, %ymm0
+; AVX1OR2-NEXT:    vmovapd %ymm0, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
+; AVX1OR2-NEXT:    vmovapd 240(%rbp), %ymm11
+; AVX1OR2-NEXT:    vmulpd %ymm10, %ymm11, %ymm9
+; AVX1OR2-NEXT:    vaddpd %ymm9, %ymm8, %ymm0
+; AVX1OR2-NEXT:    vmovapd %ymm0, (%rsp) # 32-byte Spill
+; AVX1OR2-NEXT:    vbroadcastsd 656(%rbp), %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm6, %ymm8, %ymm9
+; AVX1OR2-NEXT:    vbroadcastsd 664(%rbp), %ymm0
+; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm3, %ymm14
+; AVX1OR2-NEXT:    vaddpd %ymm14, %ymm9, %ymm9
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm7, %ymm0
+; AVX1OR2-NEXT:    vaddpd %ymm0, %ymm8, %ymm0
+; AVX1OR2-NEXT:    vbroadcastsd 672(%rbp), %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm5, %ymm8, %ymm14
+; AVX1OR2-NEXT:    vmovapd %ymm5, %ymm12
 ; AVX1OR2-NEXT:    vaddpd %ymm0, %ymm14, %ymm0
-; AVX1OR2-NEXT:    vmulpd %ymm5, %ymm13, %ymm5
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm2, %ymm2
-; AVX1OR2-NEXT:    vbroadcastsd 712(%rbp), %ymm1
-; AVX1OR2-NEXT:    vmovapd 240(%rbp), %ymm13
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm13, %ymm5
-; AVX1OR2-NEXT:    vaddpd %ymm5, %ymm2, %ymm5
-; AVX1OR2-NEXT:    vmovapd 208(%rbp), %ymm14
-; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm14, %ymm2
-; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm0, %ymm2
+; AVX1OR2-NEXT:    vmulpd %ymm4, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vaddpd %ymm8, %ymm9, %ymm8
+; AVX1OR2-NEXT:    vbroadcastsd 680(%rbp), %ymm9
+; AVX1OR2-NEXT:    vmovapd %ymm1, %ymm5
+; AVX1OR2-NEXT:    vmulpd %ymm1, %ymm9, %ymm14
+; AVX1OR2-NEXT:    vaddpd %ymm14, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm9, %ymm13, %ymm9
+; AVX1OR2-NEXT:    vaddpd %ymm0, %ymm9, %ymm0
+; AVX1OR2-NEXT:    vbroadcastsd 688(%rbp), %ymm9
+; AVX1OR2-NEXT:    vmovapd 48(%rbp), %ymm10
+; AVX1OR2-NEXT:    vmulpd %ymm9, %ymm10, %ymm14
+; AVX1OR2-NEXT:    vaddpd %ymm0, %ymm14, %ymm0
+; AVX1OR2-NEXT:    vmulpd 16(%rbp), %ymm9, %ymm9
+; AVX1OR2-NEXT:    vaddpd %ymm9, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vbroadcastsd 696(%rbp), %ymm9
+; AVX1OR2-NEXT:    vmulpd 80(%rbp), %ymm9, %ymm14
+; AVX1OR2-NEXT:    vaddpd %ymm14, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vmulpd %ymm9, %ymm15, %ymm9
+; AVX1OR2-NEXT:    vaddpd %ymm0, %ymm9, %ymm0
+; AVX1OR2-NEXT:    vbroadcastsd 704(%rbp), %ymm9
+; AVX1OR2-NEXT:    vmulpd 176(%rbp), %ymm9, %ymm14
+; AVX1OR2-NEXT:    vaddpd %ymm0, %ymm14, %ymm0
+; AVX1OR2-NEXT:    vmovapd 144(%rbp), %ymm15
+; AVX1OR2-NEXT:    vmulpd %ymm9, %ymm15, %ymm9
+; AVX1OR2-NEXT:    vaddpd %ymm9, %ymm8, %ymm8
+; AVX1OR2-NEXT:    vbroadcastsd 712(%rbp), %ymm14
+; AVX1OR2-NEXT:    vmulpd 208(%rbp), %ymm14, %ymm9
+; AVX1OR2-NEXT:    vaddpd %ymm9, %ymm8, %ymm9
+; AVX1OR2-NEXT:    vmulpd %ymm14, %ymm11, %ymm8
+; AVX1OR2-NEXT:    vaddpd %ymm0, %ymm8, %ymm8
 ; AVX1OR2-NEXT:    vbroadcastsd 720(%rbp), %ymm0
-; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm15, %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm3, %ymm0
-; AVX1OR2-NEXT:    vbroadcastsd 728(%rbp), %ymm3
-; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm4, %ymm4
-; AVX1OR2-NEXT:    vaddpd %ymm4, %ymm1, %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm11, %ymm3
-; AVX1OR2-NEXT:    vaddpd %ymm3, %ymm0, %ymm0
-; AVX1OR2-NEXT:    vbroadcastsd 736(%rbp), %ymm3
-; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm8, %ymm4
-; AVX1OR2-NEXT:    vaddpd %ymm4, %ymm0, %ymm0
-; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm9, %ymm3
+; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm6, %ymm1
+; AVX1OR2-NEXT:    vmulpd %ymm0, %ymm2, %ymm0
+; AVX1OR2-NEXT:    vbroadcastsd 728(%rbp), %ymm2
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm3, %ymm3
 ; AVX1OR2-NEXT:    vaddpd %ymm3, %ymm1, %ymm1
-; AVX1OR2-NEXT:    vbroadcastsd 744(%rbp), %ymm3
-; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm10, %ymm4
-; AVX1OR2-NEXT:    vaddpd %ymm4, %ymm1, %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm7, %ymm3
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm7, %ymm2
+; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm0, %ymm0
+; AVX1OR2-NEXT:    vbroadcastsd 736(%rbp), %ymm2
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm12, %ymm3
 ; AVX1OR2-NEXT:    vaddpd %ymm3, %ymm0, %ymm0
-; AVX1OR2-NEXT:    vbroadcastsd 752(%rbp), %ymm3
-; AVX1OR2-NEXT:    vmulpd 16(%rbp), %ymm3, %ymm4
-; AVX1OR2-NEXT:    vaddpd %ymm4, %ymm0, %ymm0
-; AVX1OR2-NEXT:    vmulpd 48(%rbp), %ymm3, %ymm3
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm4, %ymm2
+; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm1, %ymm1
+; AVX1OR2-NEXT:    vbroadcastsd 744(%rbp), %ymm2
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm5, %ymm3
 ; AVX1OR2-NEXT:    vaddpd %ymm3, %ymm1, %ymm1
-; AVX1OR2-NEXT:    vbroadcastsd 760(%rbp), %ymm3
-; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm6, %ymm4
-; AVX1OR2-NEXT:    vaddpd %ymm4, %ymm1, %ymm1
-; AVX1OR2-NEXT:    vmulpd 80(%rbp), %ymm3, %ymm3
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm13, %ymm2
+; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm0, %ymm0
+; AVX1OR2-NEXT:    vbroadcastsd 752(%rbp), %ymm2
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm10, %ymm3
 ; AVX1OR2-NEXT:    vaddpd %ymm3, %ymm0, %ymm0
-; AVX1OR2-NEXT:    vbroadcastsd 768(%rbp), %ymm3
-; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm12, %ymm4
-; AVX1OR2-NEXT:    vaddpd %ymm4, %ymm0, %ymm0
-; AVX1OR2-NEXT:    vmulpd 176(%rbp), %ymm3, %ymm3
+; AVX1OR2-NEXT:    vmulpd 16(%rbp), %ymm2, %ymm2
+; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm1, %ymm1
+; AVX1OR2-NEXT:    vbroadcastsd 760(%rbp), %ymm2
+; AVX1OR2-NEXT:    vmulpd 80(%rbp), %ymm2, %ymm3
 ; AVX1OR2-NEXT:    vaddpd %ymm3, %ymm1, %ymm1
-; AVX1OR2-NEXT:    vbroadcastsd 776(%rbp), %ymm3
-; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm13, %ymm4
-; AVX1OR2-NEXT:    vaddpd %ymm4, %ymm1, %ymm1
-; AVX1OR2-NEXT:    vmulpd %ymm3, %ymm14, %ymm3
+; AVX1OR2-NEXT:    vmulpd 112(%rbp), %ymm2, %ymm2
+; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm0, %ymm0
+; AVX1OR2-NEXT:    vbroadcastsd 768(%rbp), %ymm2
+; AVX1OR2-NEXT:    vmulpd 176(%rbp), %ymm2, %ymm3
 ; AVX1OR2-NEXT:    vaddpd %ymm3, %ymm0, %ymm0
-; AVX1OR2-NEXT:    vmovapd %ymm1, 480(%rdi)
-; AVX1OR2-NEXT:    vmovapd %ymm0, 448(%rdi)
-; AVX1OR2-NEXT:    vmovapd %ymm5, 416(%rdi)
-; AVX1OR2-NEXT:    vmovapd %ymm2, 384(%rdi)
-; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm0 # 32-byte Reload
-; AVX1OR2-NEXT:    vmovaps %ymm0, 352(%rdi)
-; AVX1OR2-NEXT:    vmovaps (%rsp), %ymm0 # 32-byte Reload
-; AVX1OR2-NEXT:    vmovaps %ymm0, 320(%rdi)
-; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm0 # 32-byte Reload
-; AVX1OR2-NEXT:    vmovaps %ymm0, 288(%rdi)
-; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm0 # 32-byte Reload
-; AVX1OR2-NEXT:    vmovaps %ymm0, 256(%rdi)
-; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm0 # 32-byte Reload
-; AVX1OR2-NEXT:    vmovaps %ymm0, 224(%rdi)
-; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm0 # 32-byte Reload
-; AVX1OR2-NEXT:    vmovaps %ymm0, 192(%rdi)
-; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm0 # 32-byte Reload
-; AVX1OR2-NEXT:    vmovaps %ymm0, 160(%rdi)
-; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm0 # 32-byte Reload
-; AVX1OR2-NEXT:    vmovaps %ymm0, 128(%rdi)
-; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm0 # 32-byte Reload
-; AVX1OR2-NEXT:    vmovaps %ymm0, 96(%rdi)
-; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm0 # 32-byte Reload
-; AVX1OR2-NEXT:    vmovaps %ymm0, 64(%rdi)
-; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm0 # 32-byte Reload
-; AVX1OR2-NEXT:    vmovaps %ymm0, 32(%rdi)
-; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm0 # 32-byte Reload
-; AVX1OR2-NEXT:    vmovaps %ymm0, (%rdi)
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm15, %ymm2
+; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm1, %ymm1
+; AVX1OR2-NEXT:    vbroadcastsd 776(%rbp), %ymm2
+; AVX1OR2-NEXT:    vmulpd 208(%rbp), %ymm2, %ymm3
+; AVX1OR2-NEXT:    vaddpd %ymm3, %ymm1, %ymm1
+; AVX1OR2-NEXT:    vmulpd %ymm2, %ymm11, %ymm2
+; AVX1OR2-NEXT:    vaddpd %ymm2, %ymm0, %ymm0
+; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm2 # 32-byte Reload
+; AVX1OR2-NEXT:    vmovaps %ymm2, (%rdi)
+; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm2 # 32-byte Reload
+; AVX1OR2-NEXT:    vmovaps %ymm2, 32(%rdi)
+; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm2 # 32-byte Reload
+; AVX1OR2-NEXT:    vmovaps %ymm2, 64(%rdi)
+; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm2 # 32-byte Reload
+; AVX1OR2-NEXT:    vmovaps %ymm2, 96(%rdi)
+; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm2 # 32-byte Reload
+; AVX1OR2-NEXT:    vmovaps %ymm2, 128(%rdi)
+; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm2 # 32-byte Reload
+; AVX1OR2-NEXT:    vmovaps %ymm2, 160(%rdi)
+; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm2 # 32-byte Reload
+; AVX1OR2-NEXT:    vmovaps %ymm2, 192(%rdi)
+; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm2 # 32-byte Reload
+; AVX1OR2-NEXT:    vmovaps %ymm2, 224(%rdi)
+; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm2 # 32-byte Reload
+; AVX1OR2-NEXT:    vmovaps %ymm2, 256(%rdi)
+; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm2 # 32-byte Reload
+; AVX1OR2-NEXT:    vmovaps %ymm2, 288(%rdi)
+; AVX1OR2-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %ymm2 # 32-byte Reload
+; AVX1OR2-NEXT:    vmovaps %ymm2, 320(%rdi)
+; AVX1OR2-NEXT:    vmovaps (%rsp), %ymm2 # 32-byte Reload
+; AVX1OR2-NEXT:    vmovaps %ymm2, 352(%rdi)
+; AVX1OR2-NEXT:    vmovapd %ymm9, 384(%rdi)
+; AVX1OR2-NEXT:    vmovapd %ymm8, 416(%rdi)
+; AVX1OR2-NEXT:    vmovapd %ymm1, 448(%rdi)
+; AVX1OR2-NEXT:    vmovapd %ymm0, 480(%rdi)
 ; AVX1OR2-NEXT:    movq %rbp, %rsp
 ; AVX1OR2-NEXT:    popq %rbp
 ; AVX1OR2-NEXT:    vzeroupper
@@ -3882,14 +3854,14 @@ define <64 x double> @test_mul8x8_f64(<64 x double> %a0, <64 x double> %a1) noun
 ; AVX512-NEXT:    vaddpd %zmm1, %zmm0, %zmm0
 ; AVX512-NEXT:    vmulpd 520(%rbp){1to8}, %zmm7, %zmm1
 ; AVX512-NEXT:    vaddpd %zmm1, %zmm0, %zmm0
-; AVX512-NEXT:    vmovapd %zmm0, 448(%rdi)
-; AVX512-NEXT:    vmovapd %zmm14, 384(%rdi)
-; AVX512-NEXT:    vmovapd %zmm13, 320(%rdi)
-; AVX512-NEXT:    vmovapd %zmm12, 256(%rdi)
-; AVX512-NEXT:    vmovapd %zmm11, 192(%rdi)
-; AVX512-NEXT:    vmovapd %zmm10, 128(%rdi)
-; AVX512-NEXT:    vmovapd %zmm9, 64(%rdi)
 ; AVX512-NEXT:    vmovapd %zmm8, (%rdi)
+; AVX512-NEXT:    vmovapd %zmm9, 64(%rdi)
+; AVX512-NEXT:    vmovapd %zmm10, 128(%rdi)
+; AVX512-NEXT:    vmovapd %zmm11, 192(%rdi)
+; AVX512-NEXT:    vmovapd %zmm12, 256(%rdi)
+; AVX512-NEXT:    vmovapd %zmm13, 320(%rdi)
+; AVX512-NEXT:    vmovapd %zmm14, 384(%rdi)
+; AVX512-NEXT:    vmovapd %zmm0, 448(%rdi)
 ; AVX512-NEXT:    movq %rbp, %rsp
 ; AVX512-NEXT:    popq %rbp
 ; AVX512-NEXT:    vzeroupper

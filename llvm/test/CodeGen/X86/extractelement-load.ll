@@ -435,8 +435,8 @@ define i32 @main() nounwind {
 ; X86-SSE2-NEXT:    movaps %xmm1, zero
 ; X86-SSE2-NEXT:    movaps %xmm0, zero+16
 ; X86-SSE2-NEXT:    movaps {{.*#+}} xmm0 = [2,2,2,2]
-; X86-SSE2-NEXT:    movaps %xmm0, {{[0-9]+}}(%esp)
 ; X86-SSE2-NEXT:    movaps %xmm0, (%esp)
+; X86-SSE2-NEXT:    movaps %xmm0, {{[0-9]+}}(%esp)
 ; X86-SSE2-NEXT:    movdqa (%esp), %xmm0
 ; X86-SSE2-NEXT:    movaps {{[0-9]+}}(%esp), %xmm1
 ; X86-SSE2-NEXT:    pshufd {{.*#+}} xmm1 = xmm0[2,3,2,3]
@@ -470,8 +470,8 @@ define i32 @main() nounwind {
 ; X64-SSSE3-NEXT:    movaps %xmm0, zero(%rip)
 ; X64-SSSE3-NEXT:    movaps %xmm1, zero+16(%rip)
 ; X64-SSSE3-NEXT:    movaps {{.*#+}} xmm0 = [2,2,2,2]
-; X64-SSSE3-NEXT:    movaps %xmm0, {{[0-9]+}}(%rsp)
 ; X64-SSSE3-NEXT:    movaps %xmm0, (%rsp)
+; X64-SSSE3-NEXT:    movaps %xmm0, {{[0-9]+}}(%rsp)
 ; X64-SSSE3-NEXT:    movdqa (%rsp), %xmm0
 ; X64-SSSE3-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm1
 ; X64-SSSE3-NEXT:    pshufd {{.*#+}} xmm1 = xmm0[2,3,2,3]

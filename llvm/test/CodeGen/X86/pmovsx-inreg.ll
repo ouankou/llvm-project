@@ -43,22 +43,22 @@ define void @test1(ptr %in, ptr %out) nounwind {
 define void @test2(ptr %in, ptr %out) nounwind {
 ; SSE41-LABEL: test2:
 ; SSE41:       # %bb.0:
-; SSE41-NEXT:    pmovsxbq (%rdi), %xmm0
-; SSE41-NEXT:    pmovsxbq 2(%rdi), %xmm1
+; SSE41-NEXT:    pmovsxbq 2(%rdi), %xmm0
+; SSE41-NEXT:    pmovsxbq (%rdi), %xmm1
 ; SSE41-NEXT:    xorps %xmm2, %xmm2
 ; SSE41-NEXT:    movups %xmm2, (%rax)
-; SSE41-NEXT:    movdqu %xmm1, 16(%rsi)
-; SSE41-NEXT:    movdqu %xmm0, (%rsi)
+; SSE41-NEXT:    movdqu %xmm1, (%rsi)
+; SSE41-NEXT:    movdqu %xmm0, 16(%rsi)
 ; SSE41-NEXT:    retq
 ;
 ; AVX1-LABEL: test2:
 ; AVX1:       # %bb.0:
-; AVX1-NEXT:    vpmovsxbq (%rdi), %xmm0
-; AVX1-NEXT:    vpmovsxbq 2(%rdi), %xmm1
+; AVX1-NEXT:    vpmovsxbq 2(%rdi), %xmm0
+; AVX1-NEXT:    vpmovsxbq (%rdi), %xmm1
 ; AVX1-NEXT:    vxorps %xmm2, %xmm2, %xmm2
 ; AVX1-NEXT:    vmovups %ymm2, (%rax)
-; AVX1-NEXT:    vmovdqu %xmm1, 16(%rsi)
-; AVX1-NEXT:    vmovdqu %xmm0, (%rsi)
+; AVX1-NEXT:    vmovdqu %xmm1, (%rsi)
+; AVX1-NEXT:    vmovdqu %xmm0, 16(%rsi)
 ; AVX1-NEXT:    vzeroupper
 ; AVX1-NEXT:    retq
 ;
@@ -124,22 +124,22 @@ define void @test3(ptr %in, ptr %out) nounwind {
 define void @test4(ptr %in, ptr %out) nounwind {
 ; SSE41-LABEL: test4:
 ; SSE41:       # %bb.0:
-; SSE41-NEXT:    pmovsxbd (%rdi), %xmm0
-; SSE41-NEXT:    pmovsxbd 4(%rdi), %xmm1
+; SSE41-NEXT:    pmovsxbd 4(%rdi), %xmm0
+; SSE41-NEXT:    pmovsxbd (%rdi), %xmm1
 ; SSE41-NEXT:    xorps %xmm2, %xmm2
 ; SSE41-NEXT:    movups %xmm2, (%rax)
-; SSE41-NEXT:    movdqu %xmm1, 16(%rsi)
-; SSE41-NEXT:    movdqu %xmm0, (%rsi)
+; SSE41-NEXT:    movdqu %xmm1, (%rsi)
+; SSE41-NEXT:    movdqu %xmm0, 16(%rsi)
 ; SSE41-NEXT:    retq
 ;
 ; AVX1-LABEL: test4:
 ; AVX1:       # %bb.0:
-; AVX1-NEXT:    vpmovsxbd (%rdi), %xmm0
-; AVX1-NEXT:    vpmovsxbd 4(%rdi), %xmm1
+; AVX1-NEXT:    vpmovsxbd 4(%rdi), %xmm0
+; AVX1-NEXT:    vpmovsxbd (%rdi), %xmm1
 ; AVX1-NEXT:    vxorps %xmm2, %xmm2, %xmm2
 ; AVX1-NEXT:    vmovups %ymm2, (%rax)
-; AVX1-NEXT:    vmovdqu %xmm1, 16(%rsi)
-; AVX1-NEXT:    vmovdqu %xmm0, (%rsi)
+; AVX1-NEXT:    vmovdqu %xmm1, (%rsi)
+; AVX1-NEXT:    vmovdqu %xmm0, 16(%rsi)
 ; AVX1-NEXT:    vzeroupper
 ; AVX1-NEXT:    retq
 ;
@@ -205,22 +205,22 @@ define void @test5(ptr %in, ptr %out) nounwind {
 define void @test6(ptr %in, ptr %out) nounwind {
 ; SSE41-LABEL: test6:
 ; SSE41:       # %bb.0:
-; SSE41-NEXT:    pmovsxbw (%rdi), %xmm0
-; SSE41-NEXT:    pmovsxbw 8(%rdi), %xmm1
+; SSE41-NEXT:    pmovsxbw 8(%rdi), %xmm0
+; SSE41-NEXT:    pmovsxbw (%rdi), %xmm1
 ; SSE41-NEXT:    xorps %xmm2, %xmm2
 ; SSE41-NEXT:    movups %xmm2, (%rax)
-; SSE41-NEXT:    movdqu %xmm1, 16(%rsi)
-; SSE41-NEXT:    movdqu %xmm0, (%rsi)
+; SSE41-NEXT:    movdqu %xmm1, (%rsi)
+; SSE41-NEXT:    movdqu %xmm0, 16(%rsi)
 ; SSE41-NEXT:    retq
 ;
 ; AVX1-LABEL: test6:
 ; AVX1:       # %bb.0:
-; AVX1-NEXT:    vpmovsxbw (%rdi), %xmm0
-; AVX1-NEXT:    vpmovsxbw 8(%rdi), %xmm1
+; AVX1-NEXT:    vpmovsxbw 8(%rdi), %xmm0
+; AVX1-NEXT:    vpmovsxbw (%rdi), %xmm1
 ; AVX1-NEXT:    vxorps %xmm2, %xmm2, %xmm2
 ; AVX1-NEXT:    vmovups %ymm2, (%rax)
-; AVX1-NEXT:    vmovdqu %xmm1, 16(%rsi)
-; AVX1-NEXT:    vmovdqu %xmm0, (%rsi)
+; AVX1-NEXT:    vmovdqu %xmm1, (%rsi)
+; AVX1-NEXT:    vmovdqu %xmm0, 16(%rsi)
 ; AVX1-NEXT:    vzeroupper
 ; AVX1-NEXT:    retq
 ;
@@ -286,22 +286,22 @@ define void @test7(ptr %in, ptr %out) nounwind {
 define void @test8(ptr %in, ptr %out) nounwind {
 ; SSE41-LABEL: test8:
 ; SSE41:       # %bb.0:
-; SSE41-NEXT:    pmovsxwq (%rdi), %xmm0
-; SSE41-NEXT:    pmovsxwq 4(%rdi), %xmm1
+; SSE41-NEXT:    pmovsxwq 4(%rdi), %xmm0
+; SSE41-NEXT:    pmovsxwq (%rdi), %xmm1
 ; SSE41-NEXT:    xorps %xmm2, %xmm2
 ; SSE41-NEXT:    movups %xmm2, (%rax)
-; SSE41-NEXT:    movdqu %xmm1, 16(%rsi)
-; SSE41-NEXT:    movdqu %xmm0, (%rsi)
+; SSE41-NEXT:    movdqu %xmm1, (%rsi)
+; SSE41-NEXT:    movdqu %xmm0, 16(%rsi)
 ; SSE41-NEXT:    retq
 ;
 ; AVX1-LABEL: test8:
 ; AVX1:       # %bb.0:
-; AVX1-NEXT:    vpmovsxwq (%rdi), %xmm0
-; AVX1-NEXT:    vpmovsxwq 4(%rdi), %xmm1
+; AVX1-NEXT:    vpmovsxwq 4(%rdi), %xmm0
+; AVX1-NEXT:    vpmovsxwq (%rdi), %xmm1
 ; AVX1-NEXT:    vxorps %xmm2, %xmm2, %xmm2
 ; AVX1-NEXT:    vmovups %ymm2, (%rax)
-; AVX1-NEXT:    vmovdqu %xmm1, 16(%rsi)
-; AVX1-NEXT:    vmovdqu %xmm0, (%rsi)
+; AVX1-NEXT:    vmovdqu %xmm1, (%rsi)
+; AVX1-NEXT:    vmovdqu %xmm0, 16(%rsi)
 ; AVX1-NEXT:    vzeroupper
 ; AVX1-NEXT:    retq
 ;
@@ -367,22 +367,22 @@ define void @test9(ptr %in, ptr %out) nounwind {
 define void @test10(ptr %in, ptr %out) nounwind {
 ; SSE41-LABEL: test10:
 ; SSE41:       # %bb.0:
-; SSE41-NEXT:    pmovsxwd (%rdi), %xmm0
-; SSE41-NEXT:    pmovsxwd 8(%rdi), %xmm1
+; SSE41-NEXT:    pmovsxwd 8(%rdi), %xmm0
+; SSE41-NEXT:    pmovsxwd (%rdi), %xmm1
 ; SSE41-NEXT:    xorps %xmm2, %xmm2
 ; SSE41-NEXT:    movups %xmm2, (%rax)
-; SSE41-NEXT:    movdqu %xmm1, 16(%rsi)
-; SSE41-NEXT:    movdqu %xmm0, (%rsi)
+; SSE41-NEXT:    movdqu %xmm1, (%rsi)
+; SSE41-NEXT:    movdqu %xmm0, 16(%rsi)
 ; SSE41-NEXT:    retq
 ;
 ; AVX1-LABEL: test10:
 ; AVX1:       # %bb.0:
-; AVX1-NEXT:    vpmovsxwd (%rdi), %xmm0
-; AVX1-NEXT:    vpmovsxwd 8(%rdi), %xmm1
+; AVX1-NEXT:    vpmovsxwd 8(%rdi), %xmm0
+; AVX1-NEXT:    vpmovsxwd (%rdi), %xmm1
 ; AVX1-NEXT:    vxorps %xmm2, %xmm2, %xmm2
 ; AVX1-NEXT:    vmovups %ymm2, (%rax)
-; AVX1-NEXT:    vmovdqu %xmm1, 16(%rsi)
-; AVX1-NEXT:    vmovdqu %xmm0, (%rsi)
+; AVX1-NEXT:    vmovdqu %xmm1, (%rsi)
+; AVX1-NEXT:    vmovdqu %xmm0, 16(%rsi)
 ; AVX1-NEXT:    vzeroupper
 ; AVX1-NEXT:    retq
 ;
@@ -448,22 +448,22 @@ define void @test11(ptr %in, ptr %out) nounwind {
 define void @test12(ptr %in, ptr %out) nounwind {
 ; SSE41-LABEL: test12:
 ; SSE41:       # %bb.0:
-; SSE41-NEXT:    pmovsxdq (%rdi), %xmm0
-; SSE41-NEXT:    pmovsxdq 8(%rdi), %xmm1
+; SSE41-NEXT:    pmovsxdq 8(%rdi), %xmm0
+; SSE41-NEXT:    pmovsxdq (%rdi), %xmm1
 ; SSE41-NEXT:    xorps %xmm2, %xmm2
 ; SSE41-NEXT:    movups %xmm2, (%rax)
-; SSE41-NEXT:    movdqu %xmm1, 16(%rsi)
-; SSE41-NEXT:    movdqu %xmm0, (%rsi)
+; SSE41-NEXT:    movdqu %xmm1, (%rsi)
+; SSE41-NEXT:    movdqu %xmm0, 16(%rsi)
 ; SSE41-NEXT:    retq
 ;
 ; AVX1-LABEL: test12:
 ; AVX1:       # %bb.0:
-; AVX1-NEXT:    vpmovsxdq (%rdi), %xmm0
-; AVX1-NEXT:    vpmovsxdq 8(%rdi), %xmm1
+; AVX1-NEXT:    vpmovsxdq 8(%rdi), %xmm0
+; AVX1-NEXT:    vpmovsxdq (%rdi), %xmm1
 ; AVX1-NEXT:    vxorps %xmm2, %xmm2, %xmm2
 ; AVX1-NEXT:    vmovups %ymm2, (%rax)
-; AVX1-NEXT:    vmovdqu %xmm1, 16(%rsi)
-; AVX1-NEXT:    vmovdqu %xmm0, (%rsi)
+; AVX1-NEXT:    vmovdqu %xmm1, (%rsi)
+; AVX1-NEXT:    vmovdqu %xmm0, 16(%rsi)
 ; AVX1-NEXT:    vzeroupper
 ; AVX1-NEXT:    retq
 ;

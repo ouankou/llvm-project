@@ -2453,22 +2453,22 @@ define <32 x i32> @jumbled_indices32(<64 x i16> %A, <64 x i16> %B) {
 ; SSE-LABEL: jumbled_indices32:
 ; SSE:       # %bb.0:
 ; SSE-NEXT:    movq %rdi, %rax
-; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm0
-; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm1
-; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm2
-; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm3
-; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm4
-; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm5
-; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm6
 ; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm7
-; SSE-NEXT:    movdqa %xmm7, 112(%rdi)
-; SSE-NEXT:    movdqa %xmm6, 96(%rdi)
-; SSE-NEXT:    movdqa %xmm5, 80(%rdi)
-; SSE-NEXT:    movdqa %xmm4, 64(%rdi)
-; SSE-NEXT:    movdqa %xmm3, 48(%rdi)
-; SSE-NEXT:    movdqa %xmm2, 32(%rdi)
-; SSE-NEXT:    movdqa %xmm1, 16(%rdi)
+; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm6
+; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm5
+; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm4
+; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm3
+; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm2
+; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm1
+; SSE-NEXT:    pmaddwd {{[0-9]+}}(%rsp), %xmm0
 ; SSE-NEXT:    movdqa %xmm0, (%rdi)
+; SSE-NEXT:    movdqa %xmm1, 16(%rdi)
+; SSE-NEXT:    movdqa %xmm2, 32(%rdi)
+; SSE-NEXT:    movdqa %xmm3, 48(%rdi)
+; SSE-NEXT:    movdqa %xmm4, 64(%rdi)
+; SSE-NEXT:    movdqa %xmm5, 80(%rdi)
+; SSE-NEXT:    movdqa %xmm6, 96(%rdi)
+; SSE-NEXT:    movdqa %xmm7, 112(%rdi)
 ; SSE-NEXT:    retq
 ;
 ; AVX1-LABEL: jumbled_indices32:
@@ -2669,30 +2669,30 @@ define <32 x i32> @pmaddwd_1024(ptr %Aptr, ptr %Bptr) {
 ; SSE-LABEL: pmaddwd_1024:
 ; SSE:       # %bb.0:
 ; SSE-NEXT:    movq %rdi, %rax
-; SSE-NEXT:    movdqa (%rsi), %xmm0
-; SSE-NEXT:    movdqa 16(%rsi), %xmm1
-; SSE-NEXT:    movdqa 32(%rsi), %xmm2
-; SSE-NEXT:    movdqa 48(%rsi), %xmm3
-; SSE-NEXT:    pmaddwd (%rdx), %xmm0
-; SSE-NEXT:    pmaddwd 16(%rdx), %xmm1
-; SSE-NEXT:    pmaddwd 32(%rdx), %xmm2
-; SSE-NEXT:    pmaddwd 48(%rdx), %xmm3
-; SSE-NEXT:    movdqa 64(%rsi), %xmm4
-; SSE-NEXT:    pmaddwd 64(%rdx), %xmm4
-; SSE-NEXT:    movdqa 80(%rsi), %xmm5
-; SSE-NEXT:    pmaddwd 80(%rdx), %xmm5
-; SSE-NEXT:    movdqa 96(%rsi), %xmm6
-; SSE-NEXT:    pmaddwd 96(%rdx), %xmm6
-; SSE-NEXT:    movdqa 112(%rsi), %xmm7
-; SSE-NEXT:    pmaddwd 112(%rdx), %xmm7
-; SSE-NEXT:    movdqa %xmm7, 112(%rdi)
-; SSE-NEXT:    movdqa %xmm6, 96(%rdi)
-; SSE-NEXT:    movdqa %xmm5, 80(%rdi)
-; SSE-NEXT:    movdqa %xmm4, 64(%rdi)
-; SSE-NEXT:    movdqa %xmm3, 48(%rdi)
-; SSE-NEXT:    movdqa %xmm2, 32(%rdi)
-; SSE-NEXT:    movdqa %xmm1, 16(%rdi)
-; SSE-NEXT:    movdqa %xmm0, (%rdi)
+; SSE-NEXT:    movdqa 112(%rsi), %xmm0
+; SSE-NEXT:    pmaddwd 112(%rdx), %xmm0
+; SSE-NEXT:    movdqa 96(%rsi), %xmm1
+; SSE-NEXT:    pmaddwd 96(%rdx), %xmm1
+; SSE-NEXT:    movdqa 80(%rsi), %xmm2
+; SSE-NEXT:    pmaddwd 80(%rdx), %xmm2
+; SSE-NEXT:    movdqa 64(%rsi), %xmm3
+; SSE-NEXT:    pmaddwd 64(%rdx), %xmm3
+; SSE-NEXT:    movdqa (%rsi), %xmm4
+; SSE-NEXT:    movdqa 16(%rsi), %xmm5
+; SSE-NEXT:    movdqa 32(%rsi), %xmm6
+; SSE-NEXT:    movdqa 48(%rsi), %xmm7
+; SSE-NEXT:    pmaddwd 48(%rdx), %xmm7
+; SSE-NEXT:    pmaddwd 32(%rdx), %xmm6
+; SSE-NEXT:    pmaddwd 16(%rdx), %xmm5
+; SSE-NEXT:    pmaddwd (%rdx), %xmm4
+; SSE-NEXT:    movdqa %xmm4, (%rdi)
+; SSE-NEXT:    movdqa %xmm5, 16(%rdi)
+; SSE-NEXT:    movdqa %xmm6, 32(%rdi)
+; SSE-NEXT:    movdqa %xmm7, 48(%rdi)
+; SSE-NEXT:    movdqa %xmm3, 64(%rdi)
+; SSE-NEXT:    movdqa %xmm2, 80(%rdi)
+; SSE-NEXT:    movdqa %xmm1, 96(%rdi)
+; SSE-NEXT:    movdqa %xmm0, 112(%rdi)
 ; SSE-NEXT:    retq
 ;
 ; AVX1-LABEL: pmaddwd_1024:

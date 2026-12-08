@@ -720,8 +720,8 @@ define void @test_lshr_v2i128_outofrange_sum(<2 x i128> %x, ptr nocapture %r) no
 ; x86_64-LABEL: test_lshr_v2i128_outofrange_sum:
 ; x86_64:       # %bb.0: # %entry
 ; x86_64-NEXT:    xorps %xmm0, %xmm0
-; x86_64-NEXT:    movaps %xmm0, 16(%r8)
 ; x86_64-NEXT:    movaps %xmm0, (%r8)
+; x86_64-NEXT:    movaps %xmm0, 16(%r8)
 ; x86_64-NEXT:    retq
 entry:
 	%0 = lshr <2 x i128> %x, <i128 -1, i128 -1>
@@ -747,8 +747,8 @@ define void @test_ashr_v2i128_outofrange_sum(<2 x i128> %x, ptr nocapture %r) no
 ; x86_64-LABEL: test_ashr_v2i128_outofrange_sum:
 ; x86_64:       # %bb.0: # %entry
 ; x86_64-NEXT:    xorps %xmm0, %xmm0
-; x86_64-NEXT:    movaps %xmm0, 16(%r8)
 ; x86_64-NEXT:    movaps %xmm0, (%r8)
+; x86_64-NEXT:    movaps %xmm0, 16(%r8)
 ; x86_64-NEXT:    retq
 entry:
 	%0 = ashr <2 x i128> %x, <i128 -1, i128 -1>
@@ -774,8 +774,8 @@ define void @test_shl_v2i128_outofrange_sum(<2 x i128> %x, ptr nocapture %r) nou
 ; x86_64-LABEL: test_shl_v2i128_outofrange_sum:
 ; x86_64:       # %bb.0: # %entry
 ; x86_64-NEXT:    xorps %xmm0, %xmm0
-; x86_64-NEXT:    movaps %xmm0, 16(%r8)
 ; x86_64-NEXT:    movaps %xmm0, (%r8)
+; x86_64-NEXT:    movaps %xmm0, 16(%r8)
 ; x86_64-NEXT:    retq
 entry:
 	%0 = shl <2 x i128> %x, <i128 -1, i128 -1>
@@ -814,10 +814,10 @@ define <2 x i256> @shl_sext_shl_outofrange(<2 x i128> %a0) {
 ; x86_64:       # %bb.0:
 ; x86_64-NEXT:    movq %rdi, %rax
 ; x86_64-NEXT:    xorps %xmm0, %xmm0
-; x86_64-NEXT:    movaps %xmm0, 48(%rdi)
-; x86_64-NEXT:    movaps %xmm0, 32(%rdi)
-; x86_64-NEXT:    movaps %xmm0, 16(%rdi)
 ; x86_64-NEXT:    movaps %xmm0, (%rdi)
+; x86_64-NEXT:    movaps %xmm0, 16(%rdi)
+; x86_64-NEXT:    movaps %xmm0, 32(%rdi)
+; x86_64-NEXT:    movaps %xmm0, 48(%rdi)
 ; x86_64-NEXT:    retq
   %1 = shl <2 x i128> %a0, <i128 -1, i128 -1>
   %2 = sext <2 x i128> %1 to <2 x i256>
@@ -851,10 +851,10 @@ define <2 x i256> @shl_zext_shl_outofrange(<2 x i128> %a0) {
 ; x86_64:       # %bb.0:
 ; x86_64-NEXT:    movq %rdi, %rax
 ; x86_64-NEXT:    xorps %xmm0, %xmm0
-; x86_64-NEXT:    movaps %xmm0, 48(%rdi)
-; x86_64-NEXT:    movaps %xmm0, 32(%rdi)
-; x86_64-NEXT:    movaps %xmm0, 16(%rdi)
 ; x86_64-NEXT:    movaps %xmm0, (%rdi)
+; x86_64-NEXT:    movaps %xmm0, 16(%rdi)
+; x86_64-NEXT:    movaps %xmm0, 32(%rdi)
+; x86_64-NEXT:    movaps %xmm0, 48(%rdi)
 ; x86_64-NEXT:    retq
   %1 = shl <2 x i128> %a0, <i128 -1, i128 -1>
   %2 = zext <2 x i128> %1 to <2 x i256>
@@ -888,10 +888,10 @@ define <2 x i256> @shl_zext_lshr_outofrange(<2 x i128> %a0) {
 ; x86_64:       # %bb.0:
 ; x86_64-NEXT:    movq %rdi, %rax
 ; x86_64-NEXT:    xorps %xmm0, %xmm0
-; x86_64-NEXT:    movaps %xmm0, 48(%rdi)
-; x86_64-NEXT:    movaps %xmm0, 32(%rdi)
-; x86_64-NEXT:    movaps %xmm0, 16(%rdi)
 ; x86_64-NEXT:    movaps %xmm0, (%rdi)
+; x86_64-NEXT:    movaps %xmm0, 16(%rdi)
+; x86_64-NEXT:    movaps %xmm0, 32(%rdi)
+; x86_64-NEXT:    movaps %xmm0, 48(%rdi)
 ; x86_64-NEXT:    retq
   %1 = lshr <2 x i128> %a0, <i128 -1, i128 -1>
   %2 = zext <2 x i128> %1 to <2 x i256>

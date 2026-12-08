@@ -185,6 +185,9 @@ class InstrItineraryData;
     /// BuildSchedUnits, AddSchedEdges - Helper functions for BuildSchedGraph.
     void BuildSchedUnits();
     void AddSchedEdges();
+    /// OrderNeighboringStores - Add edges that order stores to "near"
+    /// addresses by increasing address.
+    void OrderNeighboringStores();
 
     void EmitPhysRegCopy(SUnit *SU,
                          SmallDenseMap<SUnit *, Register, 16> &VRBaseMap,

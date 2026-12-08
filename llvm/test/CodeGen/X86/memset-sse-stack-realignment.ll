@@ -43,8 +43,8 @@ define void @test1(i32 %t) nounwind {
 ; SSE-NEXT:    movl %esp, %esi
 ; SSE-NEXT:    movl 8(%ebp), %eax
 ; SSE-NEXT:    xorps %xmm0, %xmm0
-; SSE-NEXT:    movaps %xmm0, 16(%esi)
 ; SSE-NEXT:    movaps %xmm0, (%esi)
+; SSE-NEXT:    movaps %xmm0, 16(%esi)
 ; SSE-NEXT:    addl $3, %eax
 ; SSE-NEXT:    andl $-4, %eax
 ; SSE-NEXT:    calll __alloca

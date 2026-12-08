@@ -16,8 +16,8 @@ define void @Legalize_SplitVectorResult_insert_i28(i28 %elt, i16 %idx, ptr %p1, 
 ; CHECK-NEXT:    movaps -{{[0-9]+}}(%rsp), %xmm1
 ; CHECK-NEXT:    andps %xmm0, %xmm1
 ; CHECK-NEXT:    andps -{{[0-9]+}}(%rsp), %xmm0
-; CHECK-NEXT:    movaps %xmm0, 16(%rcx)
-; CHECK-NEXT:    movaps %xmm1, (%rcx)
+; CHECK-NEXT:    movaps %xmm0, (%rcx)
+; CHECK-NEXT:    movaps %xmm1, 16(%rcx)
 ; CHECK-NEXT:    retq
   %vec1 = insertelement <8 x i28> zeroinitializer, i28 %elt, i16 %idx
   %vec2 = zext <8 x i28> %vec1 to <8 x i32>
@@ -30,18 +30,18 @@ define void @Legalize_SplitVectorResult_extract_i12(i16 %idx, ptr %p1, ptr %p2) 
 ; CHECK:       # %bb.0:
 ; CHECK-NEXT:    pushq %rax
 ; CHECK-NEXT:    # kill: def $edi killed $edi def $rdi
-; CHECK-NEXT:    movaps (%rsi), %xmm0
-; CHECK-NEXT:    movaps 16(%rsi), %xmm1
-; CHECK-NEXT:    movaps 32(%rsi), %xmm2
-; CHECK-NEXT:    movaps 48(%rsi), %xmm3
-; CHECK-NEXT:    movaps 64(%rsi), %xmm4
-; CHECK-NEXT:    movaps 80(%rsi), %xmm5
-; CHECK-NEXT:    movaps 96(%rsi), %xmm6
-; CHECK-NEXT:    movaps 112(%rsi), %xmm7
-; CHECK-NEXT:    movaps %xmm7, -{{[0-9]+}}(%rsp)
-; CHECK-NEXT:    movaps %xmm6, -{{[0-9]+}}(%rsp)
-; CHECK-NEXT:    movaps %xmm5, -{{[0-9]+}}(%rsp)
+; CHECK-NEXT:    movaps 112(%rsi), %xmm0
+; CHECK-NEXT:    movaps 96(%rsi), %xmm1
+; CHECK-NEXT:    movaps 80(%rsi), %xmm2
+; CHECK-NEXT:    movaps 64(%rsi), %xmm3
+; CHECK-NEXT:    movaps (%rsi), %xmm4
+; CHECK-NEXT:    movaps 16(%rsi), %xmm5
+; CHECK-NEXT:    movaps 32(%rsi), %xmm6
+; CHECK-NEXT:    movaps 48(%rsi), %xmm7
 ; CHECK-NEXT:    movaps %xmm4, -{{[0-9]+}}(%rsp)
+; CHECK-NEXT:    movaps %xmm5, -{{[0-9]+}}(%rsp)
+; CHECK-NEXT:    movaps %xmm6, -{{[0-9]+}}(%rsp)
+; CHECK-NEXT:    movaps %xmm7, -{{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    movaps %xmm3, -{{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    movaps %xmm2, -{{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    movaps %xmm1, -{{[0-9]+}}(%rsp)

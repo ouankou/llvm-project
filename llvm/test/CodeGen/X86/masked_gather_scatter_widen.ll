@@ -657,31 +657,31 @@ define <17 x float> @test_mgather_v17f32(ptr %base, <17 x i32> %index)
 ;
 ; WIDEN_AVX2-LABEL: test_mgather_v17f32:
 ; WIDEN_AVX2:       # %bb.0:
-; WIDEN_AVX2-NEXT:    vbroadcasti128 {{.*#+}} ymm0 = [0,2,4,6,0,2,4,6]
-; WIDEN_AVX2-NEXT:    # ymm0 = mem[0,1,0,1]
-; WIDEN_AVX2-NEXT:    vpermd {{[0-9]+}}(%rsp), %ymm0, %ymm1
 ; WIDEN_AVX2-NEXT:    movq %rdi, %rax
-; WIDEN_AVX2-NEXT:    vpermd {{[0-9]+}}(%rsp), %ymm0, %ymm2
-; WIDEN_AVX2-NEXT:    vinserti128 $1, %xmm1, %ymm2, %ymm1
-; WIDEN_AVX2-NEXT:    vmovss {{.*#+}} xmm2 = mem[0],zero,zero,zero
-; WIDEN_AVX2-NEXT:    vmovd %edx, %xmm3
-; WIDEN_AVX2-NEXT:    vpinsrd $1, %ecx, %xmm3, %xmm3
-; WIDEN_AVX2-NEXT:    vpinsrd $2, %r8d, %xmm3, %xmm3
-; WIDEN_AVX2-NEXT:    vpinsrd $3, %r9d, %xmm3, %xmm3
-; WIDEN_AVX2-NEXT:    vpermd {{[0-9]+}}(%rsp), %ymm0, %ymm0
-; WIDEN_AVX2-NEXT:    vinserti128 $1, %xmm0, %ymm3, %ymm0
+; WIDEN_AVX2-NEXT:    vmovss {{.*#+}} xmm0 = mem[0],zero,zero,zero
+; WIDEN_AVX2-NEXT:    vmovd %edx, %xmm1
+; WIDEN_AVX2-NEXT:    vpinsrd $1, %ecx, %xmm1, %xmm1
+; WIDEN_AVX2-NEXT:    vpinsrd $2, %r8d, %xmm1, %xmm1
+; WIDEN_AVX2-NEXT:    vpinsrd $3, %r9d, %xmm1, %xmm1
+; WIDEN_AVX2-NEXT:    vbroadcasti128 {{.*#+}} ymm2 = [0,2,4,6,0,2,4,6]
+; WIDEN_AVX2-NEXT:    # ymm2 = mem[0,1,0,1]
+; WIDEN_AVX2-NEXT:    vpermd {{[0-9]+}}(%rsp), %ymm2, %ymm3
+; WIDEN_AVX2-NEXT:    vinserti128 $1, %xmm3, %ymm1, %ymm1
+; WIDEN_AVX2-NEXT:    vpermd {{[0-9]+}}(%rsp), %ymm2, %ymm3
+; WIDEN_AVX2-NEXT:    vpermd {{[0-9]+}}(%rsp), %ymm2, %ymm2
+; WIDEN_AVX2-NEXT:    vinserti128 $1, %xmm3, %ymm2, %ymm2
 ; WIDEN_AVX2-NEXT:    vpxor %xmm3, %xmm3, %xmm3
-; WIDEN_AVX2-NEXT:    vxorps %xmm4, %xmm4, %xmm4
-; WIDEN_AVX2-NEXT:    vpcmpeqd %ymm5, %ymm5, %ymm5
-; WIDEN_AVX2-NEXT:    vgatherdps %ymm5, (%rsi,%ymm0,4), %ymm4
-; WIDEN_AVX2-NEXT:    vmovss {{.*#+}} xmm0 = [4294967295,0,0,0]
+; WIDEN_AVX2-NEXT:    vpcmpeqd %ymm4, %ymm4, %ymm4
 ; WIDEN_AVX2-NEXT:    vxorps %xmm5, %xmm5, %xmm5
-; WIDEN_AVX2-NEXT:    vgatherdps %ymm0, (%rsi,%ymm2,4), %ymm5
-; WIDEN_AVX2-NEXT:    vpcmpeqd %ymm0, %ymm0, %ymm0
-; WIDEN_AVX2-NEXT:    vgatherdps %ymm0, (%rsi,%ymm1,4), %ymm3
-; WIDEN_AVX2-NEXT:    vmovaps %ymm3, 32(%rdi)
-; WIDEN_AVX2-NEXT:    vmovss %xmm5, 64(%rdi)
-; WIDEN_AVX2-NEXT:    vmovaps %ymm4, (%rdi)
+; WIDEN_AVX2-NEXT:    vpcmpeqd %ymm6, %ymm6, %ymm6
+; WIDEN_AVX2-NEXT:    vgatherdps %ymm6, (%rsi,%ymm2,4), %ymm5
+; WIDEN_AVX2-NEXT:    vxorps %xmm2, %xmm2, %xmm2
+; WIDEN_AVX2-NEXT:    vgatherdps %ymm4, (%rsi,%ymm1,4), %ymm2
+; WIDEN_AVX2-NEXT:    vmovss {{.*#+}} xmm1 = [4294967295,0,0,0]
+; WIDEN_AVX2-NEXT:    vgatherdps %ymm1, (%rsi,%ymm0,4), %ymm3
+; WIDEN_AVX2-NEXT:    vmovss %xmm3, 64(%rdi)
+; WIDEN_AVX2-NEXT:    vmovaps %ymm2, (%rdi)
+; WIDEN_AVX2-NEXT:    vmovaps %ymm5, 32(%rdi)
 ; WIDEN_AVX2-NEXT:    vzeroupper
 ; WIDEN_AVX2-NEXT:    retq
 {

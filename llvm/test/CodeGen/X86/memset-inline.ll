@@ -106,8 +106,8 @@ define void @memset_32(ptr %a, i8 %value) nounwind {
 ; SSE4-NEXT:    movd %esi, %xmm0
 ; SSE4-NEXT:    pxor %xmm1, %xmm1
 ; SSE4-NEXT:    pshufb %xmm1, %xmm0
-; SSE4-NEXT:    movdqu %xmm0, 16(%rdi)
 ; SSE4-NEXT:    movdqu %xmm0, (%rdi)
+; SSE4-NEXT:    movdqu %xmm0, 16(%rdi)
 ; SSE4-NEXT:    retq
 ;
 ; AVX-LABEL: memset_32:
@@ -115,8 +115,8 @@ define void @memset_32(ptr %a, i8 %value) nounwind {
 ; AVX-NEXT:    vmovd %esi, %xmm0
 ; AVX-NEXT:    vpxor %xmm1, %xmm1, %xmm1
 ; AVX-NEXT:    vpshufb %xmm1, %xmm0, %xmm0
-; AVX-NEXT:    vmovdqu %xmm0, 16(%rdi)
 ; AVX-NEXT:    vmovdqu %xmm0, (%rdi)
+; AVX-NEXT:    vmovdqu %xmm0, 16(%rdi)
 ; AVX-NEXT:    retq
 ;
 ; AVX512-LABEL: memset_32:
@@ -151,10 +151,10 @@ define void @memset_64(ptr %a, i8 %value) nounwind {
 ; SSE4-NEXT:    movd %esi, %xmm0
 ; SSE4-NEXT:    pxor %xmm1, %xmm1
 ; SSE4-NEXT:    pshufb %xmm1, %xmm0
-; SSE4-NEXT:    movdqu %xmm0, 48(%rdi)
-; SSE4-NEXT:    movdqu %xmm0, 32(%rdi)
-; SSE4-NEXT:    movdqu %xmm0, 16(%rdi)
 ; SSE4-NEXT:    movdqu %xmm0, (%rdi)
+; SSE4-NEXT:    movdqu %xmm0, 16(%rdi)
+; SSE4-NEXT:    movdqu %xmm0, 32(%rdi)
+; SSE4-NEXT:    movdqu %xmm0, 48(%rdi)
 ; SSE4-NEXT:    retq
 ;
 ; AVX-LABEL: memset_64:
@@ -163,8 +163,8 @@ define void @memset_64(ptr %a, i8 %value) nounwind {
 ; AVX-NEXT:    vpxor %xmm1, %xmm1, %xmm1
 ; AVX-NEXT:    vpshufb %xmm1, %xmm0, %xmm0
 ; AVX-NEXT:    vinsertf128 $1, %xmm0, %ymm0, %ymm0
-; AVX-NEXT:    vmovups %ymm0, 32(%rdi)
 ; AVX-NEXT:    vmovups %ymm0, (%rdi)
+; AVX-NEXT:    vmovups %ymm0, 32(%rdi)
 ; AVX-NEXT:    vzeroupper
 ; AVX-NEXT:    retq
 ;
@@ -225,8 +225,8 @@ define void @aligned_memset_32(ptr align 32 %a, i8 %value) nounwind {
 ; SSE2-NEXT:    punpcklbw {{.*#+}} xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
 ; SSE2-NEXT:    pshuflw {{.*#+}} xmm0 = xmm0[0,0,0,0,4,5,6,7]
 ; SSE2-NEXT:    pshufd {{.*#+}} xmm0 = xmm0[0,1,0,1]
-; SSE2-NEXT:    movdqa %xmm0, 16(%rdi)
 ; SSE2-NEXT:    movdqa %xmm0, (%rdi)
+; SSE2-NEXT:    movdqa %xmm0, 16(%rdi)
 ; SSE2-NEXT:    retq
 ;
 ; SSE4-LABEL: aligned_memset_32:
@@ -234,8 +234,8 @@ define void @aligned_memset_32(ptr align 32 %a, i8 %value) nounwind {
 ; SSE4-NEXT:    movd %esi, %xmm0
 ; SSE4-NEXT:    pxor %xmm1, %xmm1
 ; SSE4-NEXT:    pshufb %xmm1, %xmm0
-; SSE4-NEXT:    movdqa %xmm0, 16(%rdi)
 ; SSE4-NEXT:    movdqa %xmm0, (%rdi)
+; SSE4-NEXT:    movdqa %xmm0, 16(%rdi)
 ; SSE4-NEXT:    retq
 ;
 ; AVX-LABEL: aligned_memset_32:
@@ -243,8 +243,8 @@ define void @aligned_memset_32(ptr align 32 %a, i8 %value) nounwind {
 ; AVX-NEXT:    vmovd %esi, %xmm0
 ; AVX-NEXT:    vpxor %xmm1, %xmm1, %xmm1
 ; AVX-NEXT:    vpshufb %xmm1, %xmm0, %xmm0
-; AVX-NEXT:    vmovdqa %xmm0, 16(%rdi)
 ; AVX-NEXT:    vmovdqa %xmm0, (%rdi)
+; AVX-NEXT:    vmovdqa %xmm0, 16(%rdi)
 ; AVX-NEXT:    retq
 ;
 ; AVX512-LABEL: aligned_memset_32:
@@ -265,10 +265,10 @@ define void @aligned_memset_64(ptr align 64 %a, i8 %value) nounwind {
 ; SSE2-NEXT:    punpcklbw {{.*#+}} xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
 ; SSE2-NEXT:    pshuflw {{.*#+}} xmm0 = xmm0[0,0,0,0,4,5,6,7]
 ; SSE2-NEXT:    pshufd {{.*#+}} xmm0 = xmm0[0,1,0,1]
-; SSE2-NEXT:    movdqa %xmm0, 48(%rdi)
-; SSE2-NEXT:    movdqa %xmm0, 32(%rdi)
-; SSE2-NEXT:    movdqa %xmm0, 16(%rdi)
 ; SSE2-NEXT:    movdqa %xmm0, (%rdi)
+; SSE2-NEXT:    movdqa %xmm0, 16(%rdi)
+; SSE2-NEXT:    movdqa %xmm0, 32(%rdi)
+; SSE2-NEXT:    movdqa %xmm0, 48(%rdi)
 ; SSE2-NEXT:    retq
 ;
 ; SSE4-LABEL: aligned_memset_64:
@@ -276,10 +276,10 @@ define void @aligned_memset_64(ptr align 64 %a, i8 %value) nounwind {
 ; SSE4-NEXT:    movd %esi, %xmm0
 ; SSE4-NEXT:    pxor %xmm1, %xmm1
 ; SSE4-NEXT:    pshufb %xmm1, %xmm0
-; SSE4-NEXT:    movdqa %xmm0, 48(%rdi)
-; SSE4-NEXT:    movdqa %xmm0, 32(%rdi)
-; SSE4-NEXT:    movdqa %xmm0, 16(%rdi)
 ; SSE4-NEXT:    movdqa %xmm0, (%rdi)
+; SSE4-NEXT:    movdqa %xmm0, 16(%rdi)
+; SSE4-NEXT:    movdqa %xmm0, 32(%rdi)
+; SSE4-NEXT:    movdqa %xmm0, 48(%rdi)
 ; SSE4-NEXT:    retq
 ;
 ; AVX-LABEL: aligned_memset_64:
@@ -288,8 +288,8 @@ define void @aligned_memset_64(ptr align 64 %a, i8 %value) nounwind {
 ; AVX-NEXT:    vpxor %xmm1, %xmm1, %xmm1
 ; AVX-NEXT:    vpshufb %xmm1, %xmm0, %xmm0
 ; AVX-NEXT:    vinsertf128 $1, %xmm0, %ymm0, %ymm0
-; AVX-NEXT:    vmovaps %ymm0, 32(%rdi)
 ; AVX-NEXT:    vmovaps %ymm0, (%rdi)
+; AVX-NEXT:    vmovaps %ymm0, 32(%rdi)
 ; AVX-NEXT:    vzeroupper
 ; AVX-NEXT:    retq
 ;
@@ -383,8 +383,8 @@ define void @bzero_32(ptr %a) nounwind {
 ; SSE4-LABEL: bzero_32:
 ; SSE4:       # %bb.0:
 ; SSE4-NEXT:    xorps %xmm0, %xmm0
-; SSE4-NEXT:    movups %xmm0, 16(%rdi)
 ; SSE4-NEXT:    movups %xmm0, (%rdi)
+; SSE4-NEXT:    movups %xmm0, 16(%rdi)
 ; SSE4-NEXT:    retq
 ;
 ; AVX-LABEL: bzero_32:
@@ -420,17 +420,17 @@ define void @bzero_64(ptr %a) nounwind {
 ; SSE4-LABEL: bzero_64:
 ; SSE4:       # %bb.0:
 ; SSE4-NEXT:    xorps %xmm0, %xmm0
-; SSE4-NEXT:    movups %xmm0, 48(%rdi)
-; SSE4-NEXT:    movups %xmm0, 32(%rdi)
-; SSE4-NEXT:    movups %xmm0, 16(%rdi)
 ; SSE4-NEXT:    movups %xmm0, (%rdi)
+; SSE4-NEXT:    movups %xmm0, 16(%rdi)
+; SSE4-NEXT:    movups %xmm0, 32(%rdi)
+; SSE4-NEXT:    movups %xmm0, 48(%rdi)
 ; SSE4-NEXT:    retq
 ;
 ; AVX-LABEL: bzero_64:
 ; AVX:       # %bb.0:
 ; AVX-NEXT:    vxorps %xmm0, %xmm0, %xmm0
-; AVX-NEXT:    vmovups %ymm0, 32(%rdi)
 ; AVX-NEXT:    vmovups %ymm0, (%rdi)
+; AVX-NEXT:    vmovups %ymm0, 32(%rdi)
 ; AVX-NEXT:    vzeroupper
 ; AVX-NEXT:    retq
 ;
@@ -478,15 +478,15 @@ define void @aligned_bzero_32(ptr %a) nounwind {
 ; SSE2-LABEL: aligned_bzero_32:
 ; SSE2:       # %bb.0:
 ; SSE2-NEXT:    xorps %xmm0, %xmm0
-; SSE2-NEXT:    movaps %xmm0, 16(%rdi)
 ; SSE2-NEXT:    movaps %xmm0, (%rdi)
+; SSE2-NEXT:    movaps %xmm0, 16(%rdi)
 ; SSE2-NEXT:    retq
 ;
 ; SSE4-LABEL: aligned_bzero_32:
 ; SSE4:       # %bb.0:
 ; SSE4-NEXT:    xorps %xmm0, %xmm0
-; SSE4-NEXT:    movaps %xmm0, 16(%rdi)
 ; SSE4-NEXT:    movaps %xmm0, (%rdi)
+; SSE4-NEXT:    movaps %xmm0, 16(%rdi)
 ; SSE4-NEXT:    retq
 ;
 ; AVX-LABEL: aligned_bzero_32:
@@ -510,26 +510,26 @@ define void @aligned_bzero_64(ptr %a) nounwind {
 ; SSE2-LABEL: aligned_bzero_64:
 ; SSE2:       # %bb.0:
 ; SSE2-NEXT:    xorps %xmm0, %xmm0
-; SSE2-NEXT:    movaps %xmm0, 48(%rdi)
-; SSE2-NEXT:    movaps %xmm0, 32(%rdi)
-; SSE2-NEXT:    movaps %xmm0, 16(%rdi)
 ; SSE2-NEXT:    movaps %xmm0, (%rdi)
+; SSE2-NEXT:    movaps %xmm0, 16(%rdi)
+; SSE2-NEXT:    movaps %xmm0, 32(%rdi)
+; SSE2-NEXT:    movaps %xmm0, 48(%rdi)
 ; SSE2-NEXT:    retq
 ;
 ; SSE4-LABEL: aligned_bzero_64:
 ; SSE4:       # %bb.0:
 ; SSE4-NEXT:    xorps %xmm0, %xmm0
-; SSE4-NEXT:    movaps %xmm0, 48(%rdi)
-; SSE4-NEXT:    movaps %xmm0, 32(%rdi)
-; SSE4-NEXT:    movaps %xmm0, 16(%rdi)
 ; SSE4-NEXT:    movaps %xmm0, (%rdi)
+; SSE4-NEXT:    movaps %xmm0, 16(%rdi)
+; SSE4-NEXT:    movaps %xmm0, 32(%rdi)
+; SSE4-NEXT:    movaps %xmm0, 48(%rdi)
 ; SSE4-NEXT:    retq
 ;
 ; AVX-LABEL: aligned_bzero_64:
 ; AVX:       # %bb.0:
 ; AVX-NEXT:    vxorps %xmm0, %xmm0, %xmm0
-; AVX-NEXT:    vmovaps %ymm0, 32(%rdi)
 ; AVX-NEXT:    vmovaps %ymm0, (%rdi)
+; AVX-NEXT:    vmovaps %ymm0, 32(%rdi)
 ; AVX-NEXT:    vzeroupper
 ; AVX-NEXT:    retq
 ;

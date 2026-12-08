@@ -139,10 +139,10 @@ define x86_vectorcallcc <4 x float> @test_mixed_1(i32 %a, %struct.HVA4 inreg %bb
 ; X86-NEXT:    movl %esp, %ebp
 ; X86-NEXT:    andl $-16, %esp
 ; X86-NEXT:    subl $64, %esp
-; X86-NEXT:    movaps %xmm3, {{[0-9]+}}(%esp)
-; X86-NEXT:    movaps %xmm2, {{[0-9]+}}(%esp)
-; X86-NEXT:    movaps %xmm1, {{[0-9]+}}(%esp)
 ; X86-NEXT:    movaps %xmm0, (%esp)
+; X86-NEXT:    movaps %xmm1, {{[0-9]+}}(%esp)
+; X86-NEXT:    movaps %xmm2, {{[0-9]+}}(%esp)
+; X86-NEXT:    movaps %xmm3, {{[0-9]+}}(%esp)
 ; X86-NEXT:    movaps %xmm1, %xmm0
 ; X86-NEXT:    movl %ebp, %esp
 ; X86-NEXT:    popl %ebp
@@ -153,10 +153,10 @@ define x86_vectorcallcc <4 x float> @test_mixed_1(i32 %a, %struct.HVA4 inreg %bb
 ; X64-NEXT:    subq $72, %rsp
 ; X64-NEXT:    .seh_stackalloc 72
 ; X64-NEXT:    .seh_endprologue
-; X64-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
-; X64-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
-; X64-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
 ; X64-NEXT:    movaps %xmm0, (%rsp)
+; X64-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
+; X64-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
+; X64-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
 ; X64-NEXT:    movaps %xmm1, %xmm0
 ; X64-NEXT:    .seh_startepilogue
 ; X64-NEXT:    addq $72, %rsp
@@ -244,8 +244,8 @@ define x86_vectorcallcc <4 x float> @test_mixed_5(%struct.HVA3 inreg %a, ptr %b,
 ; X86-NEXT:    andl $-16, %esp
 ; X86-NEXT:    subl $32, %esp
 ; X86-NEXT:    movaps %xmm5, %xmm0
-; X86-NEXT:    movaps %xmm5, {{[0-9]+}}(%esp)
 ; X86-NEXT:    movaps %xmm4, (%esp)
+; X86-NEXT:    movaps %xmm5, {{[0-9]+}}(%esp)
 ; X86-NEXT:    movl %ebp, %esp
 ; X86-NEXT:    popl %ebp
 ; X86-NEXT:    retl $4
@@ -256,8 +256,8 @@ define x86_vectorcallcc <4 x float> @test_mixed_5(%struct.HVA3 inreg %a, ptr %b,
 ; X64-NEXT:    .seh_stackalloc 40
 ; X64-NEXT:    .seh_endprologue
 ; X64-NEXT:    movaps %xmm5, %xmm0
-; X64-NEXT:    movaps %xmm5, {{[0-9]+}}(%rsp)
 ; X64-NEXT:    movaps %xmm4, (%rsp)
+; X64-NEXT:    movaps %xmm5, {{[0-9]+}}(%rsp)
 ; X64-NEXT:    .seh_startepilogue
 ; X64-NEXT:    addq $40, %rsp
 ; X64-NEXT:    .seh_endepilogue
@@ -279,14 +279,14 @@ define x86_vectorcallcc %struct.HVA4 @test_mixed_6(%struct.HVA4 inreg %a, ptr %b
 ; X86-NEXT:    andl $-16, %esp
 ; X86-NEXT:    subl $64, %esp
 ; X86-NEXT:    movl 8(%ebp), %eax
-; X86-NEXT:    movaps 48(%eax), %xmm3
-; X86-NEXT:    movaps %xmm3, {{[0-9]+}}(%esp)
-; X86-NEXT:    movaps 32(%eax), %xmm2
-; X86-NEXT:    movaps %xmm2, {{[0-9]+}}(%esp)
 ; X86-NEXT:    movaps (%eax), %xmm0
 ; X86-NEXT:    movaps 16(%eax), %xmm1
-; X86-NEXT:    movaps %xmm1, {{[0-9]+}}(%esp)
 ; X86-NEXT:    movaps %xmm0, (%esp)
+; X86-NEXT:    movaps %xmm1, {{[0-9]+}}(%esp)
+; X86-NEXT:    movaps 32(%eax), %xmm2
+; X86-NEXT:    movaps %xmm2, {{[0-9]+}}(%esp)
+; X86-NEXT:    movaps 48(%eax), %xmm3
+; X86-NEXT:    movaps %xmm3, {{[0-9]+}}(%esp)
 ; X86-NEXT:    movl %ebp, %esp
 ; X86-NEXT:    popl %ebp
 ; X86-NEXT:    retl $4
@@ -300,10 +300,10 @@ define x86_vectorcallcc %struct.HVA4 @test_mixed_6(%struct.HVA4 inreg %a, ptr %b
 ; X64-NEXT:    movaps 16(%rdx), %xmm1
 ; X64-NEXT:    movaps 32(%rdx), %xmm2
 ; X64-NEXT:    movaps 48(%rdx), %xmm3
-; X64-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
-; X64-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
-; X64-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
 ; X64-NEXT:    movaps %xmm0, (%rsp)
+; X64-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
+; X64-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
+; X64-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
 ; X64-NEXT:    .seh_startepilogue
 ; X64-NEXT:    addq $72, %rsp
 ; X64-NEXT:    .seh_endepilogue
@@ -329,16 +329,16 @@ define x86_vectorcallcc void @test_mixed_7(ptr noalias sret(%struct.HVA5) %agg.r
 ; X86-NEXT:    subl $80, %esp
 ; X86-NEXT:    movl 8(%ebp), %eax
 ; X86-NEXT:    xorps %xmm0, %xmm0
-; X86-NEXT:    movaps %xmm0, {{[0-9]+}}(%esp)
-; X86-NEXT:    movaps %xmm0, {{[0-9]+}}(%esp)
-; X86-NEXT:    movaps %xmm0, {{[0-9]+}}(%esp)
-; X86-NEXT:    movaps %xmm0, {{[0-9]+}}(%esp)
 ; X86-NEXT:    movaps %xmm0, (%esp)
-; X86-NEXT:    movaps %xmm0, 64(%eax)
-; X86-NEXT:    movaps %xmm0, 48(%eax)
-; X86-NEXT:    movaps %xmm0, 32(%eax)
-; X86-NEXT:    movaps %xmm0, 16(%eax)
+; X86-NEXT:    movaps %xmm0, {{[0-9]+}}(%esp)
+; X86-NEXT:    movaps %xmm0, {{[0-9]+}}(%esp)
+; X86-NEXT:    movaps %xmm0, {{[0-9]+}}(%esp)
+; X86-NEXT:    movaps %xmm0, {{[0-9]+}}(%esp)
 ; X86-NEXT:    movaps %xmm0, (%eax)
+; X86-NEXT:    movaps %xmm0, 16(%eax)
+; X86-NEXT:    movaps %xmm0, 32(%eax)
+; X86-NEXT:    movaps %xmm0, 48(%eax)
+; X86-NEXT:    movaps %xmm0, 64(%eax)
 ; X86-NEXT:    movl %ebp, %esp
 ; X86-NEXT:    popl %ebp
 ; X86-NEXT:    retl $4
@@ -350,16 +350,16 @@ define x86_vectorcallcc void @test_mixed_7(ptr noalias sret(%struct.HVA5) %agg.r
 ; X64-NEXT:    .seh_endprologue
 ; X64-NEXT:    movq %rcx, %rax
 ; X64-NEXT:    xorps %xmm0, %xmm0
-; X64-NEXT:    movaps %xmm0, {{[0-9]+}}(%rsp)
-; X64-NEXT:    movaps %xmm0, {{[0-9]+}}(%rsp)
-; X64-NEXT:    movaps %xmm0, {{[0-9]+}}(%rsp)
-; X64-NEXT:    movaps %xmm0, {{[0-9]+}}(%rsp)
 ; X64-NEXT:    movaps %xmm0, (%rsp)
-; X64-NEXT:    movaps %xmm0, 64(%rcx)
-; X64-NEXT:    movaps %xmm0, 48(%rcx)
-; X64-NEXT:    movaps %xmm0, 32(%rcx)
-; X64-NEXT:    movaps %xmm0, 16(%rcx)
+; X64-NEXT:    movaps %xmm0, {{[0-9]+}}(%rsp)
+; X64-NEXT:    movaps %xmm0, {{[0-9]+}}(%rsp)
+; X64-NEXT:    movaps %xmm0, {{[0-9]+}}(%rsp)
+; X64-NEXT:    movaps %xmm0, {{[0-9]+}}(%rsp)
 ; X64-NEXT:    movaps %xmm0, (%rcx)
+; X64-NEXT:    movaps %xmm0, 16(%rcx)
+; X64-NEXT:    movaps %xmm0, 32(%rcx)
+; X64-NEXT:    movaps %xmm0, 48(%rcx)
+; X64-NEXT:    movaps %xmm0, 64(%rcx)
 ; X64-NEXT:    .seh_startepilogue
 ; X64-NEXT:    addq $88, %rsp
 ; X64-NEXT:    .seh_endepilogue

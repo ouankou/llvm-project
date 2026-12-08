@@ -105,8 +105,8 @@ define <8 x i64> @foo8(<8 x i64> %arg1, i32 %n) #0 {
 ; CHECK-LABEL: foo8:
 ; CHECK:       # %bb.0: # %entry
 ; CHECK-NEXT:    # kill: def $edi killed $edi def $rdi
-; CHECK-NEXT:    vmovups %ymm1, -{{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    vmovups %ymm0, -{{[0-9]+}}(%rsp)
+; CHECK-NEXT:    vmovups %ymm1, -{{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    andl $7, %edi
 ; CHECK-NEXT:    movq $42, -72(%rsp,%rdi,8)
 ; CHECK-NEXT:    vmovups -{{[0-9]+}}(%rsp), %ymm0

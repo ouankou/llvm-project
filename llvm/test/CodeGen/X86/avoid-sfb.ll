@@ -416,6 +416,12 @@ define void @test_multiple_blocks(ptr nocapture noalias %s1, ptr nocapture %s2) 
 ; CHECK:       # %bb.0: # %entry
 ; CHECK-NEXT:    movl $0, 4(%rdi)
 ; CHECK-NEXT:    movl $0, 36(%rdi)
+; CHECK-NEXT:    movl (%rdi), %eax
+; CHECK-NEXT:    movl %eax, (%rsi)
+; CHECK-NEXT:    movl 4(%rdi), %eax
+; CHECK-NEXT:    movl %eax, 4(%rsi)
+; CHECK-NEXT:    movq 8(%rdi), %rax
+; CHECK-NEXT:    movq %rax, 8(%rsi)
 ; CHECK-NEXT:    movups 16(%rdi), %xmm0
 ; CHECK-NEXT:    movups %xmm0, 16(%rsi)
 ; CHECK-NEXT:    movl 32(%rdi), %eax
@@ -424,24 +430,18 @@ define void @test_multiple_blocks(ptr nocapture noalias %s1, ptr nocapture %s2) 
 ; CHECK-NEXT:    movl %eax, 36(%rsi)
 ; CHECK-NEXT:    movq 40(%rdi), %rax
 ; CHECK-NEXT:    movq %rax, 40(%rsi)
-; CHECK-NEXT:    movl (%rdi), %eax
-; CHECK-NEXT:    movl %eax, (%rsi)
-; CHECK-NEXT:    movl 4(%rdi), %eax
-; CHECK-NEXT:    movl %eax, 4(%rsi)
-; CHECK-NEXT:    movq 8(%rdi), %rax
-; CHECK-NEXT:    movq %rax, 8(%rsi)
 ; CHECK-NEXT:    retq
 ;
 ; DISABLED-LABEL: test_multiple_blocks:
 ; DISABLED:       # %bb.0: # %entry
 ; DISABLED-NEXT:    movl $0, 4(%rdi)
 ; DISABLED-NEXT:    movl $0, 36(%rdi)
+; DISABLED-NEXT:    movups (%rdi), %xmm0
+; DISABLED-NEXT:    movups %xmm0, (%rsi)
 ; DISABLED-NEXT:    movups 16(%rdi), %xmm0
 ; DISABLED-NEXT:    movups %xmm0, 16(%rsi)
 ; DISABLED-NEXT:    movups 32(%rdi), %xmm0
 ; DISABLED-NEXT:    movups %xmm0, 32(%rsi)
-; DISABLED-NEXT:    movups (%rdi), %xmm0
-; DISABLED-NEXT:    movups %xmm0, (%rsi)
 ; DISABLED-NEXT:    retq
 ;
 ; AVX-LABEL: test_multiple_blocks:
@@ -903,16 +903,16 @@ define void @test_conditional_block_float(ptr nocapture noalias %s1, ptr nocaptu
 ; CHECK-NEXT:  .LBB11_2: # %if.end
 ; CHECK-NEXT:    movups (%r8), %xmm0
 ; CHECK-NEXT:    movups 16(%r8), %xmm1
-; CHECK-NEXT:    movups %xmm1, 16(%rcx)
 ; CHECK-NEXT:    movups %xmm0, (%rcx)
+; CHECK-NEXT:    movups %xmm1, 16(%rcx)
 ; CHECK-NEXT:    movl (%rdi), %eax
 ; CHECK-NEXT:    movl 4(%rdi), %ecx
 ; CHECK-NEXT:    movq 8(%rdi), %rdx
 ; CHECK-NEXT:    movups 16(%rdi), %xmm0
-; CHECK-NEXT:    movups %xmm0, 16(%rsi)
 ; CHECK-NEXT:    movl %eax, (%rsi)
 ; CHECK-NEXT:    movl %ecx, 4(%rsi)
 ; CHECK-NEXT:    movq %rdx, 8(%rsi)
+; CHECK-NEXT:    movups %xmm0, 16(%rsi)
 ; CHECK-NEXT:    retq
 ;
 ; DISABLED-LABEL: test_conditional_block_float:
@@ -924,12 +924,12 @@ define void @test_conditional_block_float(ptr nocapture noalias %s1, ptr nocaptu
 ; DISABLED-NEXT:  .LBB11_2: # %if.end
 ; DISABLED-NEXT:    movups (%r8), %xmm0
 ; DISABLED-NEXT:    movups 16(%r8), %xmm1
-; DISABLED-NEXT:    movups %xmm1, 16(%rcx)
 ; DISABLED-NEXT:    movups %xmm0, (%rcx)
+; DISABLED-NEXT:    movups %xmm1, 16(%rcx)
 ; DISABLED-NEXT:    movups (%rdi), %xmm0
 ; DISABLED-NEXT:    movups 16(%rdi), %xmm1
-; DISABLED-NEXT:    movups %xmm1, 16(%rsi)
 ; DISABLED-NEXT:    movups %xmm0, (%rsi)
+; DISABLED-NEXT:    movups %xmm1, 16(%rsi)
 ; DISABLED-NEXT:    retq
 ;
 ; AVX-LABEL: test_conditional_block_float:
@@ -979,14 +979,14 @@ define void @test_conditional_block_ymm(ptr nocapture noalias %s1, ptr nocapture
 ; CHECK-NEXT:  .LBB12_2: # %if.end
 ; CHECK-NEXT:    movups (%r8), %xmm0
 ; CHECK-NEXT:    movups 16(%r8), %xmm1
-; CHECK-NEXT:    movups %xmm1, 16(%rcx)
 ; CHECK-NEXT:    movups %xmm0, (%rcx)
+; CHECK-NEXT:    movups %xmm1, 16(%rcx)
 ; CHECK-NEXT:    movq (%rdi), %rax
 ; CHECK-NEXT:    movq 8(%rdi), %rcx
 ; CHECK-NEXT:    movups 16(%rdi), %xmm0
-; CHECK-NEXT:    movups %xmm0, 16(%rsi)
 ; CHECK-NEXT:    movq %rax, (%rsi)
 ; CHECK-NEXT:    movq %rcx, 8(%rsi)
+; CHECK-NEXT:    movups %xmm0, 16(%rsi)
 ; CHECK-NEXT:    retq
 ;
 ; DISABLED-LABEL: test_conditional_block_ymm:
@@ -998,12 +998,12 @@ define void @test_conditional_block_ymm(ptr nocapture noalias %s1, ptr nocapture
 ; DISABLED-NEXT:  .LBB12_2: # %if.end
 ; DISABLED-NEXT:    movups (%r8), %xmm0
 ; DISABLED-NEXT:    movups 16(%r8), %xmm1
-; DISABLED-NEXT:    movups %xmm1, 16(%rcx)
 ; DISABLED-NEXT:    movups %xmm0, (%rcx)
+; DISABLED-NEXT:    movups %xmm1, 16(%rcx)
 ; DISABLED-NEXT:    movups (%rdi), %xmm0
 ; DISABLED-NEXT:    movups 16(%rdi), %xmm1
-; DISABLED-NEXT:    movups %xmm1, 16(%rsi)
 ; DISABLED-NEXT:    movups %xmm0, (%rsi)
+; DISABLED-NEXT:    movups %xmm1, 16(%rsi)
 ; DISABLED-NEXT:    retq
 ;
 ; AVX-LABEL: test_conditional_block_ymm:

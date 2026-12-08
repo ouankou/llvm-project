@@ -17,26 +17,26 @@ define <4 x fp128> @fpext_v4bf16_v4f128(<4 x bfloat> %v) nounwind {
 ; SSE2-NEXT:    pxor %xmm1, %xmm1
 ; SSE2-NEXT:    punpcklwd {{.*#+}} xmm1 = xmm1[0],xmm0[0],xmm1[1],xmm0[1],xmm1[2],xmm0[2],xmm1[3],xmm0[3]
 ; SSE2-NEXT:    movdqa %xmm1, (%rsp) # 16-byte Spill
-; SSE2-NEXT:    pshufd {{.*#+}} xmm0 = xmm1[1,1,1,1]
+; SSE2-NEXT:    pshufd {{.*#+}} xmm0 = xmm1[3,3,3,3]
 ; SSE2-NEXT:    callq __extendsftf2@PLT
 ; SSE2-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE2-NEXT:    pshufd $238, (%rsp), %xmm0 # 16-byte Folded Reload
 ; SSE2-NEXT:    # xmm0 = mem[2,3,2,3]
 ; SSE2-NEXT:    callq __extendsftf2@PLT
 ; SSE2-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE2-NEXT:    pshufd $255, (%rsp), %xmm0 # 16-byte Folded Reload
-; SSE2-NEXT:    # xmm0 = mem[3,3,3,3]
+; SSE2-NEXT:    pshufd $85, (%rsp), %xmm0 # 16-byte Folded Reload
+; SSE2-NEXT:    # xmm0 = mem[1,1,1,1]
 ; SSE2-NEXT:    callq __extendsftf2@PLT
 ; SSE2-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE2-NEXT:    movaps (%rsp), %xmm0 # 16-byte Reload
 ; SSE2-NEXT:    callq __extendsftf2@PLT
 ; SSE2-NEXT:    movaps %xmm0, (%rbx)
 ; SSE2-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE2-NEXT:    movaps %xmm0, 48(%rbx)
+; SSE2-NEXT:    movaps %xmm0, 16(%rbx)
 ; SSE2-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
 ; SSE2-NEXT:    movaps %xmm0, 32(%rbx)
 ; SSE2-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE2-NEXT:    movaps %xmm0, 16(%rbx)
+; SSE2-NEXT:    movaps %xmm0, 48(%rbx)
 ; SSE2-NEXT:    movq %rbx, %rax
 ; SSE2-NEXT:    addq $64, %rsp
 ; SSE2-NEXT:    popq %rbx
@@ -50,26 +50,26 @@ define <4 x fp128> @fpext_v4bf16_v4f128(<4 x bfloat> %v) nounwind {
 ; AVX-NEXT:    vpxor %xmm1, %xmm1, %xmm1
 ; AVX-NEXT:    vpunpcklwd {{.*#+}} xmm0 = xmm1[0],xmm0[0],xmm1[1],xmm0[1],xmm1[2],xmm0[2],xmm1[3],xmm0[3]
 ; AVX-NEXT:    vmovdqa %xmm0, (%rsp) # 16-byte Spill
-; AVX-NEXT:    vpshufd {{.*#+}} xmm0 = xmm0[1,1,3,3]
+; AVX-NEXT:    vpshufd {{.*#+}} xmm0 = xmm0[3,3,3,3]
 ; AVX-NEXT:    callq __extendsftf2@PLT
 ; AVX-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX-NEXT:    vpermilps $78, (%rsp), %xmm0 # 16-byte Folded Reload
 ; AVX-NEXT:    # xmm0 = mem[2,3,0,1]
 ; AVX-NEXT:    callq __extendsftf2@PLT
 ; AVX-NEXT:    vmovaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; AVX-NEXT:    vpermilps $255, (%rsp), %xmm0 # 16-byte Folded Reload
-; AVX-NEXT:    # xmm0 = mem[3,3,3,3]
+; AVX-NEXT:    vpermilps $245, (%rsp), %xmm0 # 16-byte Folded Reload
+; AVX-NEXT:    # xmm0 = mem[1,1,3,3]
 ; AVX-NEXT:    callq __extendsftf2@PLT
 ; AVX-NEXT:    vmovaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX-NEXT:    vmovaps (%rsp), %xmm0 # 16-byte Reload
 ; AVX-NEXT:    callq __extendsftf2@PLT
 ; AVX-NEXT:    vmovaps %xmm0, (%rbx)
 ; AVX-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX-NEXT:    vmovaps %xmm0, 48(%rbx)
+; AVX-NEXT:    vmovaps %xmm0, 16(%rbx)
 ; AVX-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
 ; AVX-NEXT:    vmovaps %xmm0, 32(%rbx)
 ; AVX-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX-NEXT:    vmovaps %xmm0, 16(%rbx)
+; AVX-NEXT:    vmovaps %xmm0, 48(%rbx)
 ; AVX-NEXT:    movq %rbx, %rax
 ; AVX-NEXT:    addq $64, %rsp
 ; AVX-NEXT:    popq %rbx
@@ -195,15 +195,15 @@ define <4 x fp128> @fpext_v4bf16_v4f128(<4 x bfloat> %v) nounwind {
 ; X86-SSE2-NEXT:    subl $4, %esp
 ; X86-SSE2-NEXT:    leal {{[0-9]+}}(%esp), %eax
 ; X86-SSE2-NEXT:    movl %eax, (%esp)
-; X86-SSE2-NEXT:    pshufd $255, {{[-0-9]+}}(%e{{[sb]}}p), %xmm0 # 16-byte Folded Reload
-; X86-SSE2-NEXT:    # xmm0 = mem[3,3,3,3]
+; X86-SSE2-NEXT:    pshufd $85, {{[-0-9]+}}(%e{{[sb]}}p), %xmm0 # 16-byte Folded Reload
+; X86-SSE2-NEXT:    # xmm0 = mem[1,1,1,1]
 ; X86-SSE2-NEXT:    movd %xmm0, {{[0-9]+}}(%esp)
 ; X86-SSE2-NEXT:    calll __extendsftf2
 ; X86-SSE2-NEXT:    subl $4, %esp
 ; X86-SSE2-NEXT:    leal {{[0-9]+}}(%esp), %eax
 ; X86-SSE2-NEXT:    movl %eax, (%esp)
-; X86-SSE2-NEXT:    pshufd $85, {{[-0-9]+}}(%e{{[sb]}}p), %xmm0 # 16-byte Folded Reload
-; X86-SSE2-NEXT:    # xmm0 = mem[1,1,1,1]
+; X86-SSE2-NEXT:    pshufd $255, {{[-0-9]+}}(%e{{[sb]}}p), %xmm0 # 16-byte Folded Reload
+; X86-SSE2-NEXT:    # xmm0 = mem[3,3,3,3]
 ; X86-SSE2-NEXT:    movd %xmm0, {{[0-9]+}}(%esp)
 ; X86-SSE2-NEXT:    calll __extendsftf2
 ; X86-SSE2-NEXT:    subl $4, %esp
@@ -218,9 +218,9 @@ define <4 x fp128> @fpext_v4bf16_v4f128(<4 x bfloat> %v) nounwind {
 ; X86-SSE2-NEXT:    movaps {{[0-9]+}}(%esp), %xmm2
 ; X86-SSE2-NEXT:    movaps {{[0-9]+}}(%esp), %xmm3
 ; X86-SSE2-NEXT:    movaps %xmm3, (%esi)
-; X86-SSE2-NEXT:    movaps %xmm2, 48(%esi)
+; X86-SSE2-NEXT:    movaps %xmm2, 16(%esi)
 ; X86-SSE2-NEXT:    movaps %xmm1, 32(%esi)
-; X86-SSE2-NEXT:    movaps %xmm0, 16(%esi)
+; X86-SSE2-NEXT:    movaps %xmm0, 48(%esi)
 ; X86-SSE2-NEXT:    movl %esi, %eax
 ; X86-SSE2-NEXT:    leal -4(%ebp), %esp
 ; X86-SSE2-NEXT:    popl %esi
@@ -239,26 +239,26 @@ define <4 x fp128> @strict_fpext_v4bf16_v4f128(<4 x bfloat> %v) nounwind strictf
 ; SSE2-NEXT:    pxor %xmm1, %xmm1
 ; SSE2-NEXT:    punpcklwd {{.*#+}} xmm1 = xmm1[0],xmm0[0],xmm1[1],xmm0[1],xmm1[2],xmm0[2],xmm1[3],xmm0[3]
 ; SSE2-NEXT:    movdqa %xmm1, (%rsp) # 16-byte Spill
-; SSE2-NEXT:    pshufd {{.*#+}} xmm0 = xmm1[2,3,2,3]
+; SSE2-NEXT:    pshufd {{.*#+}} xmm0 = xmm1[3,3,3,3]
+; SSE2-NEXT:    callq __extendsftf2@PLT
+; SSE2-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
+; SSE2-NEXT:    pshufd $238, (%rsp), %xmm0 # 16-byte Folded Reload
+; SSE2-NEXT:    # xmm0 = mem[2,3,2,3]
 ; SSE2-NEXT:    callq __extendsftf2@PLT
 ; SSE2-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE2-NEXT:    pshufd $85, (%rsp), %xmm0 # 16-byte Folded Reload
 ; SSE2-NEXT:    # xmm0 = mem[1,1,1,1]
 ; SSE2-NEXT:    callq __extendsftf2@PLT
 ; SSE2-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; SSE2-NEXT:    pshufd $255, (%rsp), %xmm0 # 16-byte Folded Reload
-; SSE2-NEXT:    # xmm0 = mem[3,3,3,3]
-; SSE2-NEXT:    callq __extendsftf2@PLT
-; SSE2-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE2-NEXT:    movaps (%rsp), %xmm0 # 16-byte Reload
 ; SSE2-NEXT:    callq __extendsftf2@PLT
 ; SSE2-NEXT:    movaps %xmm0, (%rbx)
 ; SSE2-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE2-NEXT:    movaps %xmm0, 48(%rbx)
-; SSE2-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
 ; SSE2-NEXT:    movaps %xmm0, 16(%rbx)
 ; SSE2-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
 ; SSE2-NEXT:    movaps %xmm0, 32(%rbx)
+; SSE2-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
+; SSE2-NEXT:    movaps %xmm0, 48(%rbx)
 ; SSE2-NEXT:    movq %rbx, %rax
 ; SSE2-NEXT:    addq $64, %rsp
 ; SSE2-NEXT:    popq %rbx
@@ -272,26 +272,26 @@ define <4 x fp128> @strict_fpext_v4bf16_v4f128(<4 x bfloat> %v) nounwind strictf
 ; AVX-NEXT:    vpxor %xmm1, %xmm1, %xmm1
 ; AVX-NEXT:    vpunpcklwd {{.*#+}} xmm0 = xmm1[0],xmm0[0],xmm1[1],xmm0[1],xmm1[2],xmm0[2],xmm1[3],xmm0[3]
 ; AVX-NEXT:    vmovdqa %xmm0, (%rsp) # 16-byte Spill
-; AVX-NEXT:    vpshufd {{.*#+}} xmm0 = xmm0[2,3,0,1]
+; AVX-NEXT:    vpshufd {{.*#+}} xmm0 = xmm0[3,3,3,3]
 ; AVX-NEXT:    callq __extendsftf2@PLT
 ; AVX-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; AVX-NEXT:    vpermilps $245, (%rsp), %xmm0 # 16-byte Folded Reload
-; AVX-NEXT:    # xmm0 = mem[1,1,3,3]
+; AVX-NEXT:    vpermilps $78, (%rsp), %xmm0 # 16-byte Folded Reload
+; AVX-NEXT:    # xmm0 = mem[2,3,0,1]
 ; AVX-NEXT:    callq __extendsftf2@PLT
 ; AVX-NEXT:    vmovaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
-; AVX-NEXT:    vpermilps $255, (%rsp), %xmm0 # 16-byte Folded Reload
-; AVX-NEXT:    # xmm0 = mem[3,3,3,3]
+; AVX-NEXT:    vpermilps $245, (%rsp), %xmm0 # 16-byte Folded Reload
+; AVX-NEXT:    # xmm0 = mem[1,1,3,3]
 ; AVX-NEXT:    callq __extendsftf2@PLT
 ; AVX-NEXT:    vmovaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX-NEXT:    vmovaps (%rsp), %xmm0 # 16-byte Reload
 ; AVX-NEXT:    callq __extendsftf2@PLT
 ; AVX-NEXT:    vmovaps %xmm0, (%rbx)
 ; AVX-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX-NEXT:    vmovaps %xmm0, 48(%rbx)
-; AVX-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
 ; AVX-NEXT:    vmovaps %xmm0, 16(%rbx)
 ; AVX-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
 ; AVX-NEXT:    vmovaps %xmm0, 32(%rbx)
+; AVX-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
+; AVX-NEXT:    vmovaps %xmm0, 48(%rbx)
 ; AVX-NEXT:    movq %rbx, %rax
 ; AVX-NEXT:    addq $64, %rsp
 ; AVX-NEXT:    popq %rbx
@@ -409,11 +409,11 @@ define <4 x fp128> @strict_fpext_v4bf16_v4f128(<4 x bfloat> %v) nounwind strictf
 ; X86-SSE2-NEXT:    pxor %xmm1, %xmm1
 ; X86-SSE2-NEXT:    punpcklwd {{.*#+}} xmm1 = xmm1[0],xmm0[0],xmm1[1],xmm0[1],xmm1[2],xmm0[2],xmm1[3],xmm0[3]
 ; X86-SSE2-NEXT:    movdqa %xmm1, {{[-0-9]+}}(%e{{[sb]}}p) # 16-byte Spill
-; X86-SSE2-NEXT:    pshufd {{.*#+}} xmm0 = xmm1[1,1,1,1]
+; X86-SSE2-NEXT:    pshufd {{.*#+}} xmm0 = xmm1[2,3,2,3]
 ; X86-SSE2-NEXT:    movd %xmm0, {{[0-9]+}}(%esp)
 ; X86-SSE2-NEXT:    leal {{[0-9]+}}(%esp), %eax
 ; X86-SSE2-NEXT:    movl %eax, (%esp)
-; X86-SSE2-NEXT:    pshufd {{.*#+}} xmm0 = xmm1[2,3,2,3]
+; X86-SSE2-NEXT:    pshufd {{.*#+}} xmm0 = xmm1[1,1,1,1]
 ; X86-SSE2-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%e{{[sb]}}p) # 16-byte Spill
 ; X86-SSE2-NEXT:    calll __extendsftf2
 ; X86-SSE2-NEXT:    subl $4, %esp
@@ -421,14 +421,15 @@ define <4 x fp128> @strict_fpext_v4bf16_v4f128(<4 x bfloat> %v) nounwind strictf
 ; X86-SSE2-NEXT:    movss %xmm0, {{[0-9]+}}(%esp)
 ; X86-SSE2-NEXT:    leal {{[0-9]+}}(%esp), %eax
 ; X86-SSE2-NEXT:    movl %eax, (%esp)
+; X86-SSE2-NEXT:    pshufd $255, {{[-0-9]+}}(%e{{[sb]}}p), %xmm0 # 16-byte Folded Reload
+; X86-SSE2-NEXT:    # xmm0 = mem[3,3,3,3]
+; X86-SSE2-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%e{{[sb]}}p) # 16-byte Spill
 ; X86-SSE2-NEXT:    calll __extendsftf2
 ; X86-SSE2-NEXT:    subl $4, %esp
-; X86-SSE2-NEXT:    movdqa {{[-0-9]+}}(%e{{[sb]}}p), %xmm0 # 16-byte Reload
-; X86-SSE2-NEXT:    movd %xmm0, {{[0-9]+}}(%esp)
+; X86-SSE2-NEXT:    movaps {{[-0-9]+}}(%e{{[sb]}}p), %xmm0 # 16-byte Reload
+; X86-SSE2-NEXT:    movss %xmm0, {{[0-9]+}}(%esp)
 ; X86-SSE2-NEXT:    leal {{[0-9]+}}(%esp), %eax
 ; X86-SSE2-NEXT:    movl %eax, (%esp)
-; X86-SSE2-NEXT:    pshufd {{.*#+}} xmm0 = xmm0[3,3,3,3]
-; X86-SSE2-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%e{{[sb]}}p) # 16-byte Spill
 ; X86-SSE2-NEXT:    calll __extendsftf2
 ; X86-SSE2-NEXT:    subl $4, %esp
 ; X86-SSE2-NEXT:    movaps {{[-0-9]+}}(%e{{[sb]}}p), %xmm0 # 16-byte Reload
@@ -441,10 +442,10 @@ define <4 x fp128> @strict_fpext_v4bf16_v4f128(<4 x bfloat> %v) nounwind strictf
 ; X86-SSE2-NEXT:    movaps {{[0-9]+}}(%esp), %xmm1
 ; X86-SSE2-NEXT:    movaps {{[0-9]+}}(%esp), %xmm2
 ; X86-SSE2-NEXT:    movaps {{[0-9]+}}(%esp), %xmm3
-; X86-SSE2-NEXT:    movaps %xmm3, 48(%esi)
-; X86-SSE2-NEXT:    movaps %xmm2, 32(%esi)
-; X86-SSE2-NEXT:    movaps %xmm1, 16(%esi)
-; X86-SSE2-NEXT:    movaps %xmm0, (%esi)
+; X86-SSE2-NEXT:    movaps %xmm3, (%esi)
+; X86-SSE2-NEXT:    movaps %xmm2, 16(%esi)
+; X86-SSE2-NEXT:    movaps %xmm1, 32(%esi)
+; X86-SSE2-NEXT:    movaps %xmm0, 48(%esi)
 ; X86-SSE2-NEXT:    movl %esi, %eax
 ; X86-SSE2-NEXT:    leal -4(%ebp), %esp
 ; X86-SSE2-NEXT:    popl %esi

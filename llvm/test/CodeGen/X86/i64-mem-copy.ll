@@ -105,18 +105,18 @@ define void @store_i64_from_vector256(<16 x i16> %x, <16 x i16> %y, ptr %i) noun
 define void @PR23476(<5 x i64> %in, ptr %out, i32 %index) nounwind {
 ; X64-LABEL: PR23476:
 ; X64:       # %bb.0:
-; X64-NEXT:    movq %rsi, %xmm0
-; X64-NEXT:    movq %rdi, %xmm1
-; X64-NEXT:    punpcklqdq {{.*#+}} xmm1 = xmm1[0],xmm0[0]
 ; X64-NEXT:    movq %rcx, %xmm0
-; X64-NEXT:    movq %rdx, %xmm2
+; X64-NEXT:    movq %rdx, %xmm1
+; X64-NEXT:    punpcklqdq {{.*#+}} xmm1 = xmm1[0],xmm0[0]
+; X64-NEXT:    movq %rsi, %xmm0
+; X64-NEXT:    movq %rdi, %xmm2
 ; X64-NEXT:    punpcklqdq {{.*#+}} xmm2 = xmm2[0],xmm0[0]
 ; X64-NEXT:    movl {{[0-9]+}}(%rsp), %eax
 ; X64-NEXT:    andl $7, %eax
 ; X64-NEXT:    movq %r8, %xmm0
-; X64-NEXT:    movdqa %xmm0, -{{[0-9]+}}(%rsp)
 ; X64-NEXT:    movdqa %xmm2, -{{[0-9]+}}(%rsp)
 ; X64-NEXT:    movdqa %xmm1, -{{[0-9]+}}(%rsp)
+; X64-NEXT:    movdqa %xmm0, -{{[0-9]+}}(%rsp)
 ; X64-NEXT:    movq -72(%rsp,%rax,8), %rax
 ; X64-NEXT:    movq %rax, (%r9)
 ; X64-NEXT:    retq
@@ -131,10 +131,10 @@ define void @PR23476(<5 x i64> %in, ptr %out, i32 %index) nounwind {
 ; X86-NEXT:    andl $7, %eax
 ; X86-NEXT:    movl 48(%ebp), %ecx
 ; X86-NEXT:    movsd {{.*#+}} xmm0 = mem[0],zero
-; X86-NEXT:    movups 8(%ebp), %xmm1
-; X86-NEXT:    movups 24(%ebp), %xmm2
-; X86-NEXT:    movaps %xmm2, {{[0-9]+}}(%esp)
-; X86-NEXT:    movaps %xmm1, (%esp)
+; X86-NEXT:    movups 24(%ebp), %xmm1
+; X86-NEXT:    movups 8(%ebp), %xmm2
+; X86-NEXT:    movaps %xmm2, (%esp)
+; X86-NEXT:    movaps %xmm1, {{[0-9]+}}(%esp)
 ; X86-NEXT:    movaps %xmm0, {{[0-9]+}}(%esp)
 ; X86-NEXT:    movsd {{.*#+}} xmm0 = mem[0],zero
 ; X86-NEXT:    movsd %xmm0, (%ecx)

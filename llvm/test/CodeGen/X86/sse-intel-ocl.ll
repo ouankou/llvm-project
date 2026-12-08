@@ -201,15 +201,15 @@ define intel_ocl_bicc <16 x float> @test_prolog_epilog(<16 x float> %a, <16 x fl
 ; WIN32-NEXT:    movl %esp, %ebp
 ; WIN32-NEXT:    andl $-16, %esp
 ; WIN32-NEXT:    subl $96, %esp
-; WIN32-NEXT:    movups 8(%ebp), %xmm4
-; WIN32-NEXT:    movups 24(%ebp), %xmm5
-; WIN32-NEXT:    movups 40(%ebp), %xmm6
-; WIN32-NEXT:    movups 56(%ebp), %xmm7
+; WIN32-NEXT:    movups 56(%ebp), %xmm4
+; WIN32-NEXT:    movups 40(%ebp), %xmm5
+; WIN32-NEXT:    movups 24(%ebp), %xmm6
+; WIN32-NEXT:    movups 8(%ebp), %xmm7
+; WIN32-NEXT:    movups %xmm3, (%esp)
 ; WIN32-NEXT:    movups %xmm7, {{[0-9]+}}(%esp)
 ; WIN32-NEXT:    movups %xmm6, {{[0-9]+}}(%esp)
 ; WIN32-NEXT:    movups %xmm5, {{[0-9]+}}(%esp)
 ; WIN32-NEXT:    movups %xmm4, {{[0-9]+}}(%esp)
-; WIN32-NEXT:    movups %xmm3, (%esp)
 ; WIN32-NEXT:    calll _func_float16
 ; WIN32-NEXT:    movl %ebp, %esp
 ; WIN32-NEXT:    popl %ebp

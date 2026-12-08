@@ -83,44 +83,44 @@ define void @fptrunc_frommem8(ptr %in, ptr %out) {
 ; X86-SSE:       # %bb.0: # %entry
 ; X86-SSE-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-SSE-NEXT:    movl {{[0-9]+}}(%esp), %ecx
-; X86-SSE-NEXT:    cvtpd2ps 16(%ecx), %xmm0
-; X86-SSE-NEXT:    cvtpd2ps (%ecx), %xmm1
-; X86-SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm0[0]
 ; X86-SSE-NEXT:    cvtpd2ps 48(%ecx), %xmm0
-; X86-SSE-NEXT:    cvtpd2ps 32(%ecx), %xmm2
+; X86-SSE-NEXT:    cvtpd2ps 32(%ecx), %xmm1
+; X86-SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm0[0]
+; X86-SSE-NEXT:    cvtpd2ps 16(%ecx), %xmm0
+; X86-SSE-NEXT:    cvtpd2ps (%ecx), %xmm2
 ; X86-SSE-NEXT:    unpcklpd {{.*#+}} xmm2 = xmm2[0],xmm0[0]
-; X86-SSE-NEXT:    movupd %xmm2, 16(%eax)
-; X86-SSE-NEXT:    movupd %xmm1, (%eax)
+; X86-SSE-NEXT:    movupd %xmm2, (%eax)
+; X86-SSE-NEXT:    movupd %xmm1, 16(%eax)
 ; X86-SSE-NEXT:    retl
 ;
 ; X86-AVX-LABEL: fptrunc_frommem8:
 ; X86-AVX:       # %bb.0: # %entry
 ; X86-AVX-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-AVX-NEXT:    movl {{[0-9]+}}(%esp), %ecx
-; X86-AVX-NEXT:    vcvtpd2psy (%ecx), %xmm0
-; X86-AVX-NEXT:    vcvtpd2psy 32(%ecx), %xmm1
-; X86-AVX-NEXT:    vmovupd %xmm1, 16(%eax)
-; X86-AVX-NEXT:    vmovupd %xmm0, (%eax)
+; X86-AVX-NEXT:    vcvtpd2psy 32(%ecx), %xmm0
+; X86-AVX-NEXT:    vcvtpd2psy (%ecx), %xmm1
+; X86-AVX-NEXT:    vmovupd %xmm1, (%eax)
+; X86-AVX-NEXT:    vmovupd %xmm0, 16(%eax)
 ; X86-AVX-NEXT:    retl
 ;
 ; X64-SSE-LABEL: fptrunc_frommem8:
 ; X64-SSE:       # %bb.0: # %entry
-; X64-SSE-NEXT:    cvtpd2ps 16(%rdi), %xmm0
-; X64-SSE-NEXT:    cvtpd2ps (%rdi), %xmm1
-; X64-SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm0[0]
 ; X64-SSE-NEXT:    cvtpd2ps 48(%rdi), %xmm0
-; X64-SSE-NEXT:    cvtpd2ps 32(%rdi), %xmm2
+; X64-SSE-NEXT:    cvtpd2ps 32(%rdi), %xmm1
+; X64-SSE-NEXT:    unpcklpd {{.*#+}} xmm1 = xmm1[0],xmm0[0]
+; X64-SSE-NEXT:    cvtpd2ps 16(%rdi), %xmm0
+; X64-SSE-NEXT:    cvtpd2ps (%rdi), %xmm2
 ; X64-SSE-NEXT:    unpcklpd {{.*#+}} xmm2 = xmm2[0],xmm0[0]
-; X64-SSE-NEXT:    movupd %xmm2, 16(%rsi)
-; X64-SSE-NEXT:    movupd %xmm1, (%rsi)
+; X64-SSE-NEXT:    movupd %xmm2, (%rsi)
+; X64-SSE-NEXT:    movupd %xmm1, 16(%rsi)
 ; X64-SSE-NEXT:    retq
 ;
 ; X64-AVX-LABEL: fptrunc_frommem8:
 ; X64-AVX:       # %bb.0: # %entry
-; X64-AVX-NEXT:    vcvtpd2psy (%rdi), %xmm0
-; X64-AVX-NEXT:    vcvtpd2psy 32(%rdi), %xmm1
-; X64-AVX-NEXT:    vmovupd %xmm1, 16(%rsi)
-; X64-AVX-NEXT:    vmovupd %xmm0, (%rsi)
+; X64-AVX-NEXT:    vcvtpd2psy 32(%rdi), %xmm0
+; X64-AVX-NEXT:    vcvtpd2psy (%rdi), %xmm1
+; X64-AVX-NEXT:    vmovupd %xmm1, (%rsi)
+; X64-AVX-NEXT:    vmovupd %xmm0, 16(%rsi)
 ; X64-AVX-NEXT:    retq
 entry:
   %0 = load <8 x double>, ptr %in

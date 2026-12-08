@@ -4055,22 +4055,22 @@ define <64 x i32> @test_compress_large(<64 x i1> %mask, <64 x i32> %vec, <64 x i
 ; AVX2-NEXT:    vextractps $2, %xmm0, (%rsp,%rdx,4)
 ; AVX2-NEXT:    andl $63, %ecx
 ; AVX2-NEXT:    vextractps $3, %xmm0, (%rsp,%rcx,4)
-; AVX2-NEXT:    vmovaps (%rsp), %ymm0
+; AVX2-NEXT:    vmovaps {{[0-9]+}}(%rsp), %ymm0
 ; AVX2-NEXT:    vmovaps {{[0-9]+}}(%rsp), %ymm1
 ; AVX2-NEXT:    vmovaps {{[0-9]+}}(%rsp), %ymm2
 ; AVX2-NEXT:    vmovaps {{[0-9]+}}(%rsp), %ymm3
-; AVX2-NEXT:    vmovaps {{[0-9]+}}(%rsp), %ymm4
+; AVX2-NEXT:    vmovaps (%rsp), %ymm4
 ; AVX2-NEXT:    vmovaps {{[0-9]+}}(%rsp), %ymm5
 ; AVX2-NEXT:    vmovaps {{[0-9]+}}(%rsp), %ymm6
 ; AVX2-NEXT:    vmovaps {{[0-9]+}}(%rsp), %ymm7
-; AVX2-NEXT:    vmovaps %ymm7, 224(%rdi)
-; AVX2-NEXT:    vmovaps %ymm6, 192(%rdi)
-; AVX2-NEXT:    vmovaps %ymm5, 160(%rdi)
-; AVX2-NEXT:    vmovaps %ymm4, 128(%rdi)
-; AVX2-NEXT:    vmovaps %ymm3, 96(%rdi)
-; AVX2-NEXT:    vmovaps %ymm2, 64(%rdi)
-; AVX2-NEXT:    vmovaps %ymm1, 32(%rdi)
-; AVX2-NEXT:    vmovaps %ymm0, (%rdi)
+; AVX2-NEXT:    vmovaps %ymm4, (%rdi)
+; AVX2-NEXT:    vmovaps %ymm5, 32(%rdi)
+; AVX2-NEXT:    vmovaps %ymm6, 64(%rdi)
+; AVX2-NEXT:    vmovaps %ymm7, 96(%rdi)
+; AVX2-NEXT:    vmovaps %ymm3, 128(%rdi)
+; AVX2-NEXT:    vmovaps %ymm2, 160(%rdi)
+; AVX2-NEXT:    vmovaps %ymm1, 192(%rdi)
+; AVX2-NEXT:    vmovaps %ymm0, 224(%rdi)
 ; AVX2-NEXT:    movq %rbp, %rsp
 ; AVX2-NEXT:    popq %rbp
 ; AVX2-NEXT:    vzeroupper

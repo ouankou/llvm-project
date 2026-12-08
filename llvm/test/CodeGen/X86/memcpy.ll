@@ -106,8 +106,8 @@ define void @test3(ptr nocapture %A, ptr nocapture %B) nounwind optsize noredzon
 ; LINUX-SKL:       # %bb.0: # %entry
 ; LINUX-SKL-NEXT:    vmovups (%rsi), %ymm0
 ; LINUX-SKL-NEXT:    vmovups 32(%rsi), %ymm1
-; LINUX-SKL-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKL-NEXT:    vmovups %ymm0, (%rdi)
+; LINUX-SKL-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKL-NEXT:    vzeroupper
 ; LINUX-SKL-NEXT:    retq
 ;
@@ -115,8 +115,8 @@ define void @test3(ptr nocapture %A, ptr nocapture %B) nounwind optsize noredzon
 ; LINUX-SKX:       # %bb.0: # %entry
 ; LINUX-SKX-NEXT:    vmovups (%rsi), %ymm0
 ; LINUX-SKX-NEXT:    vmovups 32(%rsi), %ymm1
-; LINUX-SKX-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKX-NEXT:    vmovups %ymm0, (%rdi)
+; LINUX-SKX-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKX-NEXT:    vzeroupper
 ; LINUX-SKX-NEXT:    retq
 ;
@@ -167,8 +167,8 @@ define void @test3_pgso(ptr nocapture %A, ptr nocapture %B) nounwind noredzone !
 ; LINUX-SKL:       # %bb.0: # %entry
 ; LINUX-SKL-NEXT:    vmovups (%rsi), %ymm0
 ; LINUX-SKL-NEXT:    vmovups 32(%rsi), %ymm1
-; LINUX-SKL-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKL-NEXT:    vmovups %ymm0, (%rdi)
+; LINUX-SKL-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKL-NEXT:    vzeroupper
 ; LINUX-SKL-NEXT:    retq
 ;
@@ -176,8 +176,8 @@ define void @test3_pgso(ptr nocapture %A, ptr nocapture %B) nounwind noredzone !
 ; LINUX-SKX:       # %bb.0: # %entry
 ; LINUX-SKX-NEXT:    vmovups (%rsi), %ymm0
 ; LINUX-SKX-NEXT:    vmovups 32(%rsi), %ymm1
-; LINUX-SKX-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKX-NEXT:    vmovups %ymm0, (%rdi)
+; LINUX-SKX-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKX-NEXT:    vzeroupper
 ; LINUX-SKX-NEXT:    retq
 ;
@@ -217,8 +217,8 @@ define void @test3_minsize(ptr nocapture %A, ptr nocapture %B) nounwind minsize 
 ; LINUX-SKL:       # %bb.0:
 ; LINUX-SKL-NEXT:    vmovups (%rsi), %ymm0
 ; LINUX-SKL-NEXT:    vmovups 32(%rsi), %ymm1
-; LINUX-SKL-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKL-NEXT:    vmovups %ymm0, (%rdi)
+; LINUX-SKL-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKL-NEXT:    vzeroupper
 ; LINUX-SKL-NEXT:    retq
 ;
@@ -226,8 +226,8 @@ define void @test3_minsize(ptr nocapture %A, ptr nocapture %B) nounwind minsize 
 ; LINUX-SKX:       # %bb.0:
 ; LINUX-SKX-NEXT:    vmovups (%rsi), %ymm0
 ; LINUX-SKX-NEXT:    vmovups 32(%rsi), %ymm1
-; LINUX-SKX-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKX-NEXT:    vmovups %ymm0, (%rdi)
+; LINUX-SKX-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKX-NEXT:    vzeroupper
 ; LINUX-SKX-NEXT:    retq
 ;
@@ -266,8 +266,8 @@ define void @test3_minsize_optsize(ptr nocapture %A, ptr nocapture %B) nounwind 
 ; LINUX-SKL:       # %bb.0:
 ; LINUX-SKL-NEXT:    vmovups (%rsi), %ymm0
 ; LINUX-SKL-NEXT:    vmovups 32(%rsi), %ymm1
-; LINUX-SKL-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKL-NEXT:    vmovups %ymm0, (%rdi)
+; LINUX-SKL-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKL-NEXT:    vzeroupper
 ; LINUX-SKL-NEXT:    retq
 ;
@@ -275,8 +275,8 @@ define void @test3_minsize_optsize(ptr nocapture %A, ptr nocapture %B) nounwind 
 ; LINUX-SKX:       # %bb.0:
 ; LINUX-SKX-NEXT:    vmovups (%rsi), %ymm0
 ; LINUX-SKX-NEXT:    vmovups 32(%rsi), %ymm1
-; LINUX-SKX-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKX-NEXT:    vmovups %ymm0, (%rdi)
+; LINUX-SKX-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKX-NEXT:    vzeroupper
 ; LINUX-SKX-NEXT:    retq
 ;
@@ -342,8 +342,8 @@ define void @test4(ptr nocapture %A, ptr nocapture %B) nounwind noredzone {
 ; LINUX-SKL:       # %bb.0: # %entry
 ; LINUX-SKL-NEXT:    vmovups (%rsi), %ymm0
 ; LINUX-SKL-NEXT:    vmovups 32(%rsi), %ymm1
-; LINUX-SKL-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKL-NEXT:    vmovups %ymm0, (%rdi)
+; LINUX-SKL-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKL-NEXT:    vzeroupper
 ; LINUX-SKL-NEXT:    retq
 ;
@@ -351,8 +351,8 @@ define void @test4(ptr nocapture %A, ptr nocapture %B) nounwind noredzone {
 ; LINUX-SKX:       # %bb.0: # %entry
 ; LINUX-SKX-NEXT:    vmovups (%rsi), %ymm0
 ; LINUX-SKX-NEXT:    vmovups 32(%rsi), %ymm1
-; LINUX-SKX-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKX-NEXT:    vmovups %ymm0, (%rdi)
+; LINUX-SKX-NEXT:    vmovups %ymm1, 32(%rdi)
 ; LINUX-SKX-NEXT:    vzeroupper
 ; LINUX-SKX-NEXT:    retq
 ;

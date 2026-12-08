@@ -141,21 +141,21 @@ define void @PR83077(ptr %a) {
 ; AVX1:       ## %bb.0:
 ; AVX1-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; AVX1-NEXT:    vpcmpeqd %xmm0, %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqu %xmm0, (%eax)
+; AVX1-NEXT:    vmovdqu %xmm0, 16(%eax)
+; AVX1-NEXT:    vmovdqu %xmm0, 32(%eax)
+; AVX1-NEXT:    vmovdqu %xmm0, 48(%eax)
 ; AVX1-NEXT:    vmovdqu %xmm0, 74(%eax)
 ; AVX1-NEXT:    vmovdqu %xmm0, 64(%eax)
-; AVX1-NEXT:    vmovdqu %xmm0, 48(%eax)
-; AVX1-NEXT:    vmovdqu %xmm0, 32(%eax)
-; AVX1-NEXT:    vmovdqu %xmm0, 16(%eax)
-; AVX1-NEXT:    vmovdqu %xmm0, (%eax)
 ; AVX1-NEXT:    retl
 ;
 ; AVX2-LABEL: PR83077:
 ; AVX2:       ## %bb.0:
 ; AVX2-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; AVX2-NEXT:    vpcmpeqd %ymm0, %ymm0, %ymm0
+; AVX2-NEXT:    vmovdqu %ymm0, (%eax)
 ; AVX2-NEXT:    vmovdqu %ymm0, 58(%eax)
 ; AVX2-NEXT:    vmovdqu %ymm0, 32(%eax)
-; AVX2-NEXT:    vmovdqu %ymm0, (%eax)
 ; AVX2-NEXT:    vzeroupper
 ; AVX2-NEXT:    retl
   call void @llvm.memset.p0.i32(ptr noundef nonnull align 4 dereferenceable(90) %a, i8 -1, i32 90, i1 false)

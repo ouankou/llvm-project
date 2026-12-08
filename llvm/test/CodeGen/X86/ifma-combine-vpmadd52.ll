@@ -653,8 +653,8 @@ define <9 x i64> @test_v9i64(<9 x i64> %x, <9 x i64> %y, <9 x i64> %z) {
 ; AVXIFMA-NEXT:    {vex} vpmadd52luq %ymm5, %ymm5, %ymm1
 ; AVXIFMA-NEXT:    {vex} vpmadd52luq %ymm2, %ymm2, %ymm3
 ; AVXIFMA-NEXT:    vmovq %xmm1, 64(%rdi)
-; AVXIFMA-NEXT:    vmovdqa %ymm3, 32(%rdi)
 ; AVXIFMA-NEXT:    vmovdqa %ymm4, (%rdi)
+; AVXIFMA-NEXT:    vmovdqa %ymm3, 32(%rdi)
 ; AVXIFMA-NEXT:    vzeroupper
 ; AVXIFMA-NEXT:    retq
 ;

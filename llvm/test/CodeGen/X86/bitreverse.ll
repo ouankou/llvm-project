@@ -1209,12 +1209,12 @@ define i256 @test_bitreverse_i256(i256 %a) nounwind {
 ; X86XOP-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86XOP-NEXT:    vperm2f128 {{.*#+}} ymm0 = mem[2,3,0,1]
 ; X86XOP-NEXT:    vshufpd {{.*#+}} ymm0 = ymm0[1,0,3,2]
-; X86XOP-NEXT:    vmovdqa {{.*#+}} xmm1 = [87,86,85,84,83,82,81,80,95,94,93,92,91,90,89,88]
-; X86XOP-NEXT:    vpperm %xmm1, %xmm0, %xmm0, %xmm2
-; X86XOP-NEXT:    vextractf128 $1, %ymm0, %xmm0
-; X86XOP-NEXT:    vpperm %xmm1, %xmm0, %xmm0, %xmm0
-; X86XOP-NEXT:    vmovdqa %xmm0, 16(%eax)
-; X86XOP-NEXT:    vmovdqa %xmm2, (%eax)
+; X86XOP-NEXT:    vextractf128 $1, %ymm0, %xmm1
+; X86XOP-NEXT:    vmovdqa {{.*#+}} xmm2 = [87,86,85,84,83,82,81,80,95,94,93,92,91,90,89,88]
+; X86XOP-NEXT:    vpperm %xmm2, %xmm1, %xmm0, %xmm1
+; X86XOP-NEXT:    vpperm %xmm2, %xmm0, %xmm0, %xmm0
+; X86XOP-NEXT:    vmovdqa %xmm0, (%eax)
+; X86XOP-NEXT:    vmovdqa %xmm1, 16(%eax)
 ; X86XOP-NEXT:    vzeroupper
 ; X86XOP-NEXT:    retl $4
 ;
@@ -1771,19 +1771,19 @@ define i512 @test_bitreverse_i512(i512 %a) nounwind {
 ; X86XOP-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86XOP-NEXT:    vperm2f128 {{.*#+}} ymm0 = mem[2,3,0,1]
 ; X86XOP-NEXT:    vshufpd {{.*#+}} ymm0 = ymm0[1,0,3,2]
-; X86XOP-NEXT:    vmovdqa {{.*#+}} xmm1 = [87,86,85,84,83,82,81,80,95,94,93,92,91,90,89,88]
-; X86XOP-NEXT:    vpperm %xmm1, %xmm0, %xmm0, %xmm2
-; X86XOP-NEXT:    vextractf128 $1, %ymm0, %xmm0
-; X86XOP-NEXT:    vpperm %xmm1, %xmm0, %xmm0, %xmm0
+; X86XOP-NEXT:    vextractf128 $1, %ymm0, %xmm1
+; X86XOP-NEXT:    vmovdqa {{.*#+}} xmm2 = [87,86,85,84,83,82,81,80,95,94,93,92,91,90,89,88]
+; X86XOP-NEXT:    vpperm %xmm2, %xmm1, %xmm0, %xmm1
+; X86XOP-NEXT:    vpperm %xmm2, %xmm0, %xmm0, %xmm0
 ; X86XOP-NEXT:    vperm2f128 {{.*#+}} ymm3 = mem[2,3,0,1]
 ; X86XOP-NEXT:    vshufpd {{.*#+}} ymm3 = ymm3[1,0,3,2]
-; X86XOP-NEXT:    vpperm %xmm1, %xmm3, %xmm0, %xmm4
-; X86XOP-NEXT:    vextractf128 $1, %ymm3, %xmm3
-; X86XOP-NEXT:    vpperm %xmm1, %xmm3, %xmm0, %xmm1
-; X86XOP-NEXT:    vmovdqa %xmm1, 48(%eax)
-; X86XOP-NEXT:    vmovdqa %xmm4, 32(%eax)
-; X86XOP-NEXT:    vmovdqa %xmm0, 16(%eax)
+; X86XOP-NEXT:    vextractf128 $1, %ymm3, %xmm4
+; X86XOP-NEXT:    vpperm %xmm2, %xmm4, %xmm0, %xmm4
+; X86XOP-NEXT:    vpperm %xmm2, %xmm3, %xmm0, %xmm2
 ; X86XOP-NEXT:    vmovdqa %xmm2, (%eax)
+; X86XOP-NEXT:    vmovdqa %xmm4, 16(%eax)
+; X86XOP-NEXT:    vmovdqa %xmm0, 32(%eax)
+; X86XOP-NEXT:    vmovdqa %xmm1, 48(%eax)
 ; X86XOP-NEXT:    vzeroupper
 ; X86XOP-NEXT:    retl $4
 ;

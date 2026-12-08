@@ -19,8 +19,8 @@ define weak_odr dso_local void @A(ptr %src, ptr %dst) local_unnamed_addr #0 {
 ; LIGHT256:       # %bb.0: # %entry
 ; LIGHT256-NEXT:    vmovups (%rdi), %xmm0
 ; LIGHT256-NEXT:    vmovups 16(%rdi), %xmm1
-; LIGHT256-NEXT:    vmovups %xmm1, 16(%rsi)
 ; LIGHT256-NEXT:    vmovups %xmm0, (%rsi)
+; LIGHT256-NEXT:    vmovups %xmm1, 16(%rsi)
 ; LIGHT256-NEXT:    retq
 entry:
   call void @llvm.memmove.p0.p0.i64(ptr align 1 %dst, ptr align 1 %src, i64 32, i1 false)
@@ -33,8 +33,8 @@ define weak_odr dso_local void @B(ptr %src, ptr %dst) local_unnamed_addr #0 {
 ; PREFER256:       # %bb.0: # %entry
 ; PREFER256-NEXT:    vmovups (%rdi), %ymm0
 ; PREFER256-NEXT:    vmovups 32(%rdi), %ymm1
-; PREFER256-NEXT:    vmovups %ymm1, 32(%rsi)
 ; PREFER256-NEXT:    vmovups %ymm0, (%rsi)
+; PREFER256-NEXT:    vmovups %ymm1, 32(%rsi)
 ; PREFER256-NEXT:    vzeroupper
 ; PREFER256-NEXT:    retq
 ;
@@ -44,10 +44,10 @@ define weak_odr dso_local void @B(ptr %src, ptr %dst) local_unnamed_addr #0 {
 ; LIGHT256-NEXT:    vmovups 16(%rdi), %xmm1
 ; LIGHT256-NEXT:    vmovups 32(%rdi), %xmm2
 ; LIGHT256-NEXT:    vmovups 48(%rdi), %xmm3
-; LIGHT256-NEXT:    vmovups %xmm3, 48(%rsi)
-; LIGHT256-NEXT:    vmovups %xmm2, 32(%rsi)
-; LIGHT256-NEXT:    vmovups %xmm1, 16(%rsi)
 ; LIGHT256-NEXT:    vmovups %xmm0, (%rsi)
+; LIGHT256-NEXT:    vmovups %xmm1, 16(%rsi)
+; LIGHT256-NEXT:    vmovups %xmm2, 32(%rsi)
+; LIGHT256-NEXT:    vmovups %xmm3, 48(%rsi)
 ; LIGHT256-NEXT:    retq
 entry:
   call void @llvm.memmove.p0.p0.i64(ptr align 1 %dst, ptr align 1 %src, i64 64, i1 false)
@@ -73,8 +73,8 @@ define weak_odr dso_local void @D(ptr %src, ptr %dst) local_unnamed_addr #2 {
 ; CHECK:       # %bb.0: # %entry
 ; CHECK-NEXT:    vmovups (%rdi), %ymm0
 ; CHECK-NEXT:    vmovups 32(%rdi), %ymm1
-; CHECK-NEXT:    vmovups %ymm1, 32(%rsi)
 ; CHECK-NEXT:    vmovups %ymm0, (%rsi)
+; CHECK-NEXT:    vmovups %ymm1, 32(%rsi)
 ; CHECK-NEXT:    vzeroupper
 ; CHECK-NEXT:    retq
 entry:

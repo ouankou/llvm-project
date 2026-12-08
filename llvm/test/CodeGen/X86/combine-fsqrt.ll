@@ -179,12 +179,12 @@ define void @concat_sqrt_fadd_v8f32_v4f32(<4 x float> %x0, <4 x float> %x1, <4 x
 ; SSE:       # %bb.0:
 ; SSE-NEXT:    addps %xmm0, %xmm2
 ; SSE-NEXT:    addps %xmm1, %xmm3
-; SSE-NEXT:    movaps %xmm3, 16(%rdi)
 ; SSE-NEXT:    movaps %xmm2, (%rdi)
+; SSE-NEXT:    movaps %xmm3, 16(%rdi)
 ; SSE-NEXT:    sqrtps %xmm0, %xmm0
 ; SSE-NEXT:    sqrtps %xmm1, %xmm1
-; SSE-NEXT:    movaps %xmm1, 48(%rdi)
 ; SSE-NEXT:    movaps %xmm0, 32(%rdi)
+; SSE-NEXT:    movaps %xmm1, 48(%rdi)
 ; SSE-NEXT:    retq
 ;
 ; AVX1-LABEL: concat_sqrt_fadd_v8f32_v4f32:

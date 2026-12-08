@@ -88,30 +88,30 @@ define <64 x i16> @pmaddubsw_512(ptr %Aptr, ptr %Bptr) {
 ; SSE-LABEL: pmaddubsw_512:
 ; SSE:       # %bb.0:
 ; SSE-NEXT:    movq %rdi, %rax
-; SSE-NEXT:    movdqa (%rdx), %xmm0
-; SSE-NEXT:    movdqa 16(%rdx), %xmm1
-; SSE-NEXT:    movdqa 32(%rdx), %xmm2
-; SSE-NEXT:    movdqa 48(%rdx), %xmm3
-; SSE-NEXT:    pmaddubsw (%rsi), %xmm0
-; SSE-NEXT:    pmaddubsw 16(%rsi), %xmm1
-; SSE-NEXT:    pmaddubsw 32(%rsi), %xmm2
-; SSE-NEXT:    pmaddubsw 48(%rsi), %xmm3
-; SSE-NEXT:    movdqa 64(%rdx), %xmm4
-; SSE-NEXT:    pmaddubsw 64(%rsi), %xmm4
-; SSE-NEXT:    movdqa 80(%rdx), %xmm5
-; SSE-NEXT:    pmaddubsw 80(%rsi), %xmm5
-; SSE-NEXT:    movdqa 96(%rdx), %xmm6
-; SSE-NEXT:    pmaddubsw 96(%rsi), %xmm6
-; SSE-NEXT:    movdqa 112(%rdx), %xmm7
-; SSE-NEXT:    pmaddubsw 112(%rsi), %xmm7
-; SSE-NEXT:    movdqa %xmm7, 112(%rdi)
-; SSE-NEXT:    movdqa %xmm6, 96(%rdi)
-; SSE-NEXT:    movdqa %xmm5, 80(%rdi)
-; SSE-NEXT:    movdqa %xmm4, 64(%rdi)
-; SSE-NEXT:    movdqa %xmm3, 48(%rdi)
-; SSE-NEXT:    movdqa %xmm2, 32(%rdi)
-; SSE-NEXT:    movdqa %xmm1, 16(%rdi)
-; SSE-NEXT:    movdqa %xmm0, (%rdi)
+; SSE-NEXT:    movdqa 112(%rdx), %xmm0
+; SSE-NEXT:    pmaddubsw 112(%rsi), %xmm0
+; SSE-NEXT:    movdqa 96(%rdx), %xmm1
+; SSE-NEXT:    pmaddubsw 96(%rsi), %xmm1
+; SSE-NEXT:    movdqa 80(%rdx), %xmm2
+; SSE-NEXT:    pmaddubsw 80(%rsi), %xmm2
+; SSE-NEXT:    movdqa 64(%rdx), %xmm3
+; SSE-NEXT:    pmaddubsw 64(%rsi), %xmm3
+; SSE-NEXT:    movdqa (%rdx), %xmm4
+; SSE-NEXT:    movdqa 16(%rdx), %xmm5
+; SSE-NEXT:    movdqa 32(%rdx), %xmm6
+; SSE-NEXT:    movdqa 48(%rdx), %xmm7
+; SSE-NEXT:    pmaddubsw 48(%rsi), %xmm7
+; SSE-NEXT:    pmaddubsw 32(%rsi), %xmm6
+; SSE-NEXT:    pmaddubsw 16(%rsi), %xmm5
+; SSE-NEXT:    pmaddubsw (%rsi), %xmm4
+; SSE-NEXT:    movdqa %xmm4, (%rdi)
+; SSE-NEXT:    movdqa %xmm5, 16(%rdi)
+; SSE-NEXT:    movdqa %xmm6, 32(%rdi)
+; SSE-NEXT:    movdqa %xmm7, 48(%rdi)
+; SSE-NEXT:    movdqa %xmm3, 64(%rdi)
+; SSE-NEXT:    movdqa %xmm2, 80(%rdi)
+; SSE-NEXT:    movdqa %xmm1, 96(%rdi)
+; SSE-NEXT:    movdqa %xmm0, 112(%rdi)
 ; SSE-NEXT:    retq
 ;
 ; AVX1-LABEL: pmaddubsw_512:

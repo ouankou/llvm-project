@@ -172,30 +172,30 @@ define <6 x i32> @test_masked_divv_6i32_strictfp(<6 x i32> %a, <6 x i32> %b, <6 
 define void @test_divv_32i32_strictfp(<32 x i32> %a, <32 x i32> %b, ptr %p) nounwind strictfp {
 ; CHECK-LABEL: test_divv_32i32_strictfp:
 ; CHECK:       # %bb.0:
-; CHECK-NEXT:    vcvtdq2pd %ymm2, %zmm4
-; CHECK-NEXT:    vcvtdq2pd %ymm0, %zmm5
+; CHECK-NEXT:    vcvtdq2pd %ymm3, %zmm4
+; CHECK-NEXT:    vcvtdq2pd %ymm1, %zmm5
 ; CHECK-NEXT:    vdivpd {rn-sae}, %zmm4, %zmm5, %zmm4
 ; CHECK-NEXT:    vcvttpd2dq {sae}, %zmm4, %ymm4
-; CHECK-NEXT:    vextractf64x4 $1, %zmm2, %ymm2
-; CHECK-NEXT:    vcvtdq2pd %ymm2, %zmm2
-; CHECK-NEXT:    vextractf64x4 $1, %zmm0, %ymm0
-; CHECK-NEXT:    vcvtdq2pd %ymm0, %zmm0
-; CHECK-NEXT:    vdivpd {rn-sae}, %zmm2, %zmm0, %zmm0
-; CHECK-NEXT:    vcvttpd2dq {sae}, %zmm0, %ymm0
-; CHECK-NEXT:    vinsertf64x4 $1, %ymm0, %zmm4, %zmm0
-; CHECK-NEXT:    vcvtdq2pd %ymm3, %zmm2
-; CHECK-NEXT:    vcvtdq2pd %ymm1, %zmm4
-; CHECK-NEXT:    vdivpd {rn-sae}, %zmm2, %zmm4, %zmm2
-; CHECK-NEXT:    vcvttpd2dq {sae}, %zmm2, %ymm2
 ; CHECK-NEXT:    vextractf64x4 $1, %zmm3, %ymm3
 ; CHECK-NEXT:    vcvtdq2pd %ymm3, %zmm3
 ; CHECK-NEXT:    vextractf64x4 $1, %zmm1, %ymm1
 ; CHECK-NEXT:    vcvtdq2pd %ymm1, %zmm1
 ; CHECK-NEXT:    vdivpd {rn-sae}, %zmm3, %zmm1, %zmm1
 ; CHECK-NEXT:    vcvttpd2dq {sae}, %zmm1, %ymm1
-; CHECK-NEXT:    vinsertf64x4 $1, %ymm1, %zmm2, %zmm1
-; CHECK-NEXT:    vmovaps %zmm1, 64(%rdi)
+; CHECK-NEXT:    vinsertf64x4 $1, %ymm1, %zmm4, %zmm1
+; CHECK-NEXT:    vcvtdq2pd %ymm2, %zmm3
+; CHECK-NEXT:    vcvtdq2pd %ymm0, %zmm4
+; CHECK-NEXT:    vdivpd {rn-sae}, %zmm3, %zmm4, %zmm3
+; CHECK-NEXT:    vcvttpd2dq {sae}, %zmm3, %ymm3
+; CHECK-NEXT:    vextractf64x4 $1, %zmm2, %ymm2
+; CHECK-NEXT:    vcvtdq2pd %ymm2, %zmm2
+; CHECK-NEXT:    vextractf64x4 $1, %zmm0, %ymm0
+; CHECK-NEXT:    vcvtdq2pd %ymm0, %zmm0
+; CHECK-NEXT:    vdivpd {rn-sae}, %zmm2, %zmm0, %zmm0
+; CHECK-NEXT:    vcvttpd2dq {sae}, %zmm0, %ymm0
+; CHECK-NEXT:    vinsertf64x4 $1, %ymm0, %zmm3, %zmm0
 ; CHECK-NEXT:    vmovaps %zmm0, (%rdi)
+; CHECK-NEXT:    vmovaps %zmm1, 64(%rdi)
 ; CHECK-NEXT:    vzeroupper
 ; CHECK-NEXT:    retq
   %res = sdiv <32 x i32> %a, %b
@@ -445,17 +445,19 @@ define void @test_divv_7i64_narrow_strictfp(<7 x i64> %a, <7 x i64> %b, ptr %p) 
 ; NODQ:       # %bb.0:
 ; NODQ-NEXT:    vpsrlq $12, %zmm0, %zmm2
 ; NODQ-NEXT:    vpsrlq $12, %zmm1, %zmm0
-; NODQ-NEXT:    vpextrq $1, %xmm2, %rax
-; NODQ-NEXT:    vpextrq $1, %xmm0, %rcx
+; NODQ-NEXT:    vextracti32x4 $2, %zmm2, %xmm1
+; NODQ-NEXT:    vpextrq $1, %xmm1, %rax
+; NODQ-NEXT:    vextracti32x4 $2, %zmm0, %xmm3
+; NODQ-NEXT:    vpextrq $1, %xmm3, %rcx
+; NODQ-NEXT:    xorl %edx, %edx
+; NODQ-NEXT:    divq %rcx
+; NODQ-NEXT:    vmovq %rax, %xmm4
+; NODQ-NEXT:    vmovq %xmm1, %rax
+; NODQ-NEXT:    vmovq %xmm3, %rcx
 ; NODQ-NEXT:    xorl %edx, %edx
 ; NODQ-NEXT:    divq %rcx
 ; NODQ-NEXT:    vmovq %rax, %xmm1
-; NODQ-NEXT:    vmovq %xmm2, %rax
-; NODQ-NEXT:    vmovq %xmm0, %rcx
-; NODQ-NEXT:    xorl %edx, %edx
-; NODQ-NEXT:    divq %rcx
-; NODQ-NEXT:    vmovq %rax, %xmm3
-; NODQ-NEXT:    vpunpcklqdq {{.*#+}} xmm1 = xmm3[0],xmm1[0]
+; NODQ-NEXT:    vpunpcklqdq {{.*#+}} xmm1 = xmm1[0],xmm4[0]
 ; NODQ-NEXT:    vextracti128 $1, %ymm2, %xmm3
 ; NODQ-NEXT:    vpextrq $1, %xmm3, %rax
 ; NODQ-NEXT:    vextracti128 $1, %ymm0, %xmm4
@@ -469,29 +471,27 @@ define void @test_divv_7i64_narrow_strictfp(<7 x i64> %a, <7 x i64> %b, ptr %p) 
 ; NODQ-NEXT:    divq %rcx
 ; NODQ-NEXT:    vmovq %rax, %xmm3
 ; NODQ-NEXT:    vpunpcklqdq {{.*#+}} xmm3 = xmm3[0],xmm5[0]
-; NODQ-NEXT:    vextracti32x4 $2, %zmm2, %xmm4
-; NODQ-NEXT:    vpextrq $1, %xmm4, %rax
-; NODQ-NEXT:    vextracti32x4 $2, %zmm0, %xmm5
-; NODQ-NEXT:    vpextrq $1, %xmm5, %rcx
-; NODQ-NEXT:    xorl %edx, %edx
-; NODQ-NEXT:    divq %rcx
-; NODQ-NEXT:    vmovq %rax, %xmm6
-; NODQ-NEXT:    vmovq %xmm4, %rax
-; NODQ-NEXT:    vmovq %xmm5, %rcx
+; NODQ-NEXT:    vpextrq $1, %xmm2, %rax
+; NODQ-NEXT:    vpextrq $1, %xmm0, %rcx
 ; NODQ-NEXT:    xorl %edx, %edx
 ; NODQ-NEXT:    divq %rcx
 ; NODQ-NEXT:    vmovq %rax, %xmm4
-; NODQ-NEXT:    vpunpcklqdq {{.*#+}} xmm4 = xmm4[0],xmm6[0]
+; NODQ-NEXT:    vmovq %xmm2, %rax
+; NODQ-NEXT:    vmovq %xmm0, %rcx
+; NODQ-NEXT:    xorl %edx, %edx
+; NODQ-NEXT:    divq %rcx
+; NODQ-NEXT:    vmovq %rax, %xmm5
+; NODQ-NEXT:    vpunpcklqdq {{.*#+}} xmm4 = xmm5[0],xmm4[0]
 ; NODQ-NEXT:    vextracti32x4 $3, %zmm2, %xmm2
 ; NODQ-NEXT:    vmovq %xmm2, %rax
 ; NODQ-NEXT:    vextracti32x4 $3, %zmm0, %xmm0
 ; NODQ-NEXT:    vmovq %xmm0, %rcx
 ; NODQ-NEXT:    xorl %edx, %edx
 ; NODQ-NEXT:    divq %rcx
+; NODQ-NEXT:    vmovdqa %xmm4, (%rdi)
 ; NODQ-NEXT:    movq %rax, 48(%rdi)
-; NODQ-NEXT:    vmovdqa %xmm4, 32(%rdi)
 ; NODQ-NEXT:    vmovdqa %xmm3, 16(%rdi)
-; NODQ-NEXT:    vmovdqa %xmm1, (%rdi)
+; NODQ-NEXT:    vmovdqa %xmm1, 32(%rdi)
 ; NODQ-NEXT:    vzeroupper
 ; NODQ-NEXT:    retq
 ;

@@ -14,19 +14,19 @@
 define <4 x i64> @umul_lohi_both_halves(<4 x i64> %a, <4 x i64> %b, ptr %plo) nounwind {
 ; V3-LABEL: umul_lohi_both_halves:
 ; V3:       # %bb.0:
+; V3-NEXT:    vpextrq $1, %xmm0, %rax
 ; V3-NEXT:    vextracti128 $1, %ymm0, %xmm2
-; V3-NEXT:    vpextrq $1, %xmm2, %rax
-; V3-NEXT:    vmovq %xmm2, %rcx
-; V3-NEXT:    vpextrq $1, %xmm0, %rdx
-; V3-NEXT:    vextracti128 $1, %ymm1, %xmm2
-; V3-NEXT:    vpextrq $1, %xmm2, %r8
-; V3-NEXT:    vpextrq $1, %xmm1, %r9
-; V3-NEXT:    vmovq %xmm0, %rsi
+; V3-NEXT:    vpextrq $1, %xmm2, %rdx
+; V3-NEXT:    vpextrq $1, %xmm1, %r8
+; V3-NEXT:    vmovq %xmm0, %rcx
+; V3-NEXT:    vextracti128 $1, %ymm1, %xmm0
+; V3-NEXT:    vpextrq $1, %xmm0, %r9
+; V3-NEXT:    vmovq %xmm2, %rsi
 ; V3-NEXT:    mulxq %r9, %r10, %r9
-; V3-NEXT:    vmovq %xmm1, %r11
+; V3-NEXT:    vmovq %xmm0, %r11
 ; V3-NEXT:    movq %rsi, %rdx
 ; V3-NEXT:    mulxq %r11, %rdx, %rsi
-; V3-NEXT:    vmovq %xmm2, %r11
+; V3-NEXT:    vmovq %xmm1, %r11
 ; V3-NEXT:    vmovq %r10, %xmm0
 ; V3-NEXT:    vmovq %rdx, %xmm1
 ; V3-NEXT:    vpunpcklqdq {{.*#+}} xmm1 = xmm1[0],xmm0[0]
@@ -37,15 +37,15 @@ define <4 x i64> @umul_lohi_both_halves(<4 x i64> %a, <4 x i64> %b, ptr %plo) no
 ; V3-NEXT:    mulxq %r11, %rdx, %rcx
 ; V3-NEXT:    vmovq %rdx, %xmm2
 ; V3-NEXT:    vpunpcklqdq {{.*#+}} xmm2 = xmm2[0],xmm0[0]
-; V3-NEXT:    vmovq %rax, %xmm0
-; V3-NEXT:    vmovq %rcx, %xmm3
+; V3-NEXT:    vmovq %r9, %xmm0
+; V3-NEXT:    vmovq %rsi, %xmm3
 ; V3-NEXT:    vpunpcklqdq {{.*#+}} xmm0 = xmm3[0],xmm0[0]
-; V3-NEXT:    vmovq %r9, %xmm3
-; V3-NEXT:    vmovq %rsi, %xmm4
+; V3-NEXT:    vmovq %rax, %xmm3
+; V3-NEXT:    vmovq %rcx, %xmm4
 ; V3-NEXT:    vpunpcklqdq {{.*#+}} xmm3 = xmm4[0],xmm3[0]
 ; V3-NEXT:    vinserti128 $1, %xmm0, %ymm3, %ymm0
-; V3-NEXT:    vmovdqa %xmm2, 16(%rdi)
-; V3-NEXT:    vmovdqa %xmm1, (%rdi)
+; V3-NEXT:    vmovdqa %xmm2, (%rdi)
+; V3-NEXT:    vmovdqa %xmm1, 16(%rdi)
 ; V3-NEXT:    retq
 ;
 ; V4-LABEL: umul_lohi_both_halves:

@@ -29,10 +29,10 @@ define void @PR246932(i64 %z, ptr %p) {
 ; SSE2-NEXT:    xorq $1, %rcx
 ; SSE2-NEXT:    movq %rcx, %xmm0
 ; SSE2-NEXT:    shufps {{.*#+}} xmm0 = xmm0[0,1],xmm1[2,3]
-; SSE2-NEXT:    movq %rax, 48(%rsi)
-; SSE2-NEXT:    movdqa %xmm1, 32(%rsi)
 ; SSE2-NEXT:    movdqa %xmm2, (%rsi)
+; SSE2-NEXT:    movq %rax, 48(%rsi)
 ; SSE2-NEXT:    movaps %xmm0, 16(%rsi)
+; SSE2-NEXT:    movdqa %xmm1, 32(%rsi)
 ; SSE2-NEXT:    retq
 ;
 ; SSE42-LABEL: PR246932:
@@ -60,10 +60,10 @@ define void @PR246932(i64 %z, ptr %p) {
 ; SSE42-NEXT:    por %xmm2, %xmm0
 ; SSE42-NEXT:    xorq $1, %rcx
 ; SSE42-NEXT:    pinsrq $0, %rcx, %xmm0
-; SSE42-NEXT:    movq %rax, 48(%rsi)
-; SSE42-NEXT:    movdqa %xmm2, 32(%rsi)
 ; SSE42-NEXT:    movdqa %xmm3, (%rsi)
+; SSE42-NEXT:    movq %rax, 48(%rsi)
 ; SSE42-NEXT:    movdqa %xmm0, 16(%rsi)
+; SSE42-NEXT:    movdqa %xmm2, 32(%rsi)
 ; SSE42-NEXT:    retq
 ;
 ; AVX2-LABEL: PR246932:

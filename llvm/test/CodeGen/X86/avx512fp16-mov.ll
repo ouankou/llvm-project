@@ -1649,8 +1649,8 @@ define half @extract_f16_9(<64 x half> %x, i64 %idx) nounwind {
 ; X64-NEXT:    andq $-64, %rsp
 ; X64-NEXT:    addq $-128, %rsp
 ; X64-NEXT:    andl $63, %edi
-; X64-NEXT:    vmovaps %zmm1, {{[0-9]+}}(%rsp)
 ; X64-NEXT:    vmovaps %zmm0, (%rsp)
+; X64-NEXT:    vmovaps %zmm1, {{[0-9]+}}(%rsp)
 ; X64-NEXT:    vmovsh {{.*#+}} xmm0 = mem[0],zero,zero,zero,zero,zero,zero,zero
 ; X64-NEXT:    movq %rbp, %rsp
 ; X64-NEXT:    popq %rbp
@@ -1665,8 +1665,8 @@ define half @extract_f16_9(<64 x half> %x, i64 %idx) nounwind {
 ; X86-NEXT:    addl $-128, %esp
 ; X86-NEXT:    movl 8(%ebp), %eax
 ; X86-NEXT:    andl $63, %eax
-; X86-NEXT:    vmovaps %zmm1, {{[0-9]+}}(%esp)
 ; X86-NEXT:    vmovaps %zmm0, (%esp)
+; X86-NEXT:    vmovaps %zmm1, {{[0-9]+}}(%esp)
 ; X86-NEXT:    vmovsh {{.*#+}} xmm0 = mem[0],zero,zero,zero,zero,zero,zero,zero
 ; X86-NEXT:    movl %ebp, %esp
 ; X86-NEXT:    popl %ebp

@@ -1681,16 +1681,16 @@ define void @v2i1_mem(<128 x i32> %x, <2 x i1> %y) {
 ; KNL_X32-NEXT:    .cfi_def_cfa_register %ebp
 ; KNL_X32-NEXT:    andl $-64, %esp
 ; KNL_X32-NEXT:    subl $384, %esp ## imm = 0x180
-; KNL_X32-NEXT:    vmovaps 72(%ebp), %zmm5
+; KNL_X32-NEXT:    vmovaps 264(%ebp), %xmm5
 ; KNL_X32-NEXT:    vmovaps 136(%ebp), %zmm6
-; KNL_X32-NEXT:    vmovaps 200(%ebp), %zmm7
-; KNL_X32-NEXT:    vmovaps 264(%ebp), %xmm4
-; KNL_X32-NEXT:    vmovaps %xmm4, 256(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm7, 192(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm6, 128(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm5, 64(%esp)
+; KNL_X32-NEXT:    vmovaps 72(%ebp), %zmm7
 ; KNL_X32-NEXT:    vmovaps 8(%ebp), %zmm4
 ; KNL_X32-NEXT:    vmovaps %zmm4, (%esp)
+; KNL_X32-NEXT:    vmovaps %zmm7, 64(%esp)
+; KNL_X32-NEXT:    vmovaps %zmm6, 128(%esp)
+; KNL_X32-NEXT:    vmovaps %xmm5, 256(%esp)
+; KNL_X32-NEXT:    vmovaps 200(%ebp), %zmm4
+; KNL_X32-NEXT:    vmovaps %zmm4, 192(%esp)
 ; KNL_X32-NEXT:    calll _v2i1_mem_callee
 ; KNL_X32-NEXT:    movl %ebp, %esp
 ; KNL_X32-NEXT:    popl %ebp
@@ -1744,16 +1744,16 @@ define void @v4i1_mem(<128 x i32> %x, <4 x i1> %y) {
 ; KNL_X32-NEXT:    .cfi_def_cfa_register %ebp
 ; KNL_X32-NEXT:    andl $-64, %esp
 ; KNL_X32-NEXT:    subl $384, %esp ## imm = 0x180
-; KNL_X32-NEXT:    vmovaps 72(%ebp), %zmm5
+; KNL_X32-NEXT:    vmovaps 264(%ebp), %xmm5
 ; KNL_X32-NEXT:    vmovaps 136(%ebp), %zmm6
-; KNL_X32-NEXT:    vmovaps 200(%ebp), %zmm7
-; KNL_X32-NEXT:    vmovaps 264(%ebp), %xmm4
-; KNL_X32-NEXT:    vmovaps %xmm4, 256(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm7, 192(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm6, 128(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm5, 64(%esp)
+; KNL_X32-NEXT:    vmovaps 72(%ebp), %zmm7
 ; KNL_X32-NEXT:    vmovaps 8(%ebp), %zmm4
 ; KNL_X32-NEXT:    vmovaps %zmm4, (%esp)
+; KNL_X32-NEXT:    vmovaps %zmm7, 64(%esp)
+; KNL_X32-NEXT:    vmovaps %zmm6, 128(%esp)
+; KNL_X32-NEXT:    vmovaps %xmm5, 256(%esp)
+; KNL_X32-NEXT:    vmovaps 200(%ebp), %zmm4
+; KNL_X32-NEXT:    vmovaps %zmm4, 192(%esp)
 ; KNL_X32-NEXT:    calll _v4i1_mem_callee
 ; KNL_X32-NEXT:    movl %ebp, %esp
 ; KNL_X32-NEXT:    popl %ebp
@@ -1807,16 +1807,16 @@ define void @v8i1_mem(<128 x i32> %x, <8 x i1> %y) {
 ; KNL_X32-NEXT:    .cfi_def_cfa_register %ebp
 ; KNL_X32-NEXT:    andl $-64, %esp
 ; KNL_X32-NEXT:    subl $384, %esp ## imm = 0x180
-; KNL_X32-NEXT:    vmovaps 72(%ebp), %zmm5
+; KNL_X32-NEXT:    vmovaps 264(%ebp), %xmm5
 ; KNL_X32-NEXT:    vmovaps 136(%ebp), %zmm6
-; KNL_X32-NEXT:    vmovaps 200(%ebp), %zmm7
-; KNL_X32-NEXT:    vmovaps 264(%ebp), %xmm4
-; KNL_X32-NEXT:    vmovaps %xmm4, 256(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm7, 192(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm6, 128(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm5, 64(%esp)
+; KNL_X32-NEXT:    vmovaps 72(%ebp), %zmm7
 ; KNL_X32-NEXT:    vmovaps 8(%ebp), %zmm4
 ; KNL_X32-NEXT:    vmovaps %zmm4, (%esp)
+; KNL_X32-NEXT:    vmovaps %zmm7, 64(%esp)
+; KNL_X32-NEXT:    vmovaps %zmm6, 128(%esp)
+; KNL_X32-NEXT:    vmovaps %xmm5, 256(%esp)
+; KNL_X32-NEXT:    vmovaps 200(%ebp), %zmm4
+; KNL_X32-NEXT:    vmovaps %zmm4, 192(%esp)
 ; KNL_X32-NEXT:    calll _v8i1_mem_callee
 ; KNL_X32-NEXT:    movl %ebp, %esp
 ; KNL_X32-NEXT:    popl %ebp
@@ -1870,16 +1870,16 @@ define void @v16i1_mem(<128 x i32> %x, <16 x i1> %y) {
 ; KNL_X32-NEXT:    .cfi_def_cfa_register %ebp
 ; KNL_X32-NEXT:    andl $-64, %esp
 ; KNL_X32-NEXT:    subl $384, %esp ## imm = 0x180
-; KNL_X32-NEXT:    vmovaps 72(%ebp), %zmm5
+; KNL_X32-NEXT:    vmovaps 264(%ebp), %xmm5
 ; KNL_X32-NEXT:    vmovaps 136(%ebp), %zmm6
-; KNL_X32-NEXT:    vmovaps 200(%ebp), %zmm7
-; KNL_X32-NEXT:    vmovaps 264(%ebp), %xmm4
-; KNL_X32-NEXT:    vmovaps %xmm4, 256(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm7, 192(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm6, 128(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm5, 64(%esp)
+; KNL_X32-NEXT:    vmovaps 72(%ebp), %zmm7
 ; KNL_X32-NEXT:    vmovaps 8(%ebp), %zmm4
 ; KNL_X32-NEXT:    vmovaps %zmm4, (%esp)
+; KNL_X32-NEXT:    vmovaps %zmm7, 64(%esp)
+; KNL_X32-NEXT:    vmovaps %zmm6, 128(%esp)
+; KNL_X32-NEXT:    vmovaps %xmm5, 256(%esp)
+; KNL_X32-NEXT:    vmovaps 200(%ebp), %zmm4
+; KNL_X32-NEXT:    vmovaps %zmm4, 192(%esp)
 ; KNL_X32-NEXT:    calll _v16i1_mem_callee
 ; KNL_X32-NEXT:    movl %ebp, %esp
 ; KNL_X32-NEXT:    popl %ebp
@@ -1945,16 +1945,16 @@ define void @v32i1_mem(<128 x i32> %x, <32 x i1> %y) {
 ; KNL_X32-NEXT:    .cfi_def_cfa_register %ebp
 ; KNL_X32-NEXT:    andl $-64, %esp
 ; KNL_X32-NEXT:    subl $384, %esp ## imm = 0x180
-; KNL_X32-NEXT:    vmovaps 72(%ebp), %zmm5
+; KNL_X32-NEXT:    vmovaps 264(%ebp), %ymm5
 ; KNL_X32-NEXT:    vmovaps 136(%ebp), %zmm6
-; KNL_X32-NEXT:    vmovaps 200(%ebp), %zmm7
-; KNL_X32-NEXT:    vmovaps 264(%ebp), %ymm4
-; KNL_X32-NEXT:    vmovaps %ymm4, 256(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm7, 192(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm6, 128(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm5, 64(%esp)
+; KNL_X32-NEXT:    vmovaps 72(%ebp), %zmm7
 ; KNL_X32-NEXT:    vmovaps 8(%ebp), %zmm4
 ; KNL_X32-NEXT:    vmovaps %zmm4, (%esp)
+; KNL_X32-NEXT:    vmovaps %zmm7, 64(%esp)
+; KNL_X32-NEXT:    vmovaps %zmm6, 128(%esp)
+; KNL_X32-NEXT:    vmovaps %ymm5, 256(%esp)
+; KNL_X32-NEXT:    vmovaps 200(%ebp), %zmm4
+; KNL_X32-NEXT:    vmovaps %zmm4, 192(%esp)
 ; KNL_X32-NEXT:    calll _v32i1_mem_callee
 ; KNL_X32-NEXT:    movl %ebp, %esp
 ; KNL_X32-NEXT:    popl %ebp
@@ -2134,10 +2134,13 @@ define void @v64i1_mem(<128 x i32> %x, <64 x i1> %y) {
 ; KNL_X32-NEXT:    .cfi_def_cfa_register %ebp
 ; KNL_X32-NEXT:    andl $-64, %esp
 ; KNL_X32-NEXT:    subl $576, %esp ## imm = 0x240
-; KNL_X32-NEXT:    vmovaps 8(%ebp), %zmm4
-; KNL_X32-NEXT:    vmovaps 72(%ebp), %zmm5
-; KNL_X32-NEXT:    vmovaps 136(%ebp), %zmm6
-; KNL_X32-NEXT:    vmovaps 200(%ebp), %zmm7
+; KNL_X32-NEXT:    vmovaps 200(%ebp), %zmm4
+; KNL_X32-NEXT:    vmovaps 136(%ebp), %zmm5
+; KNL_X32-NEXT:    vmovaps 72(%ebp), %zmm6
+; KNL_X32-NEXT:    vmovaps 8(%ebp), %zmm7
+; KNL_X32-NEXT:    vmovaps %zmm7, (%esp)
+; KNL_X32-NEXT:    vmovaps %zmm6, 64(%esp)
+; KNL_X32-NEXT:    vmovaps %zmm5, 128(%esp)
 ; KNL_X32-NEXT:    movl 516(%ebp), %eax
 ; KNL_X32-NEXT:    movl %eax, 508(%esp)
 ; KNL_X32-NEXT:    movl 512(%ebp), %eax
@@ -2266,10 +2269,7 @@ define void @v64i1_mem(<128 x i32> %x, <64 x i1> %y) {
 ; KNL_X32-NEXT:    movl %eax, 260(%esp)
 ; KNL_X32-NEXT:    movl 264(%ebp), %eax
 ; KNL_X32-NEXT:    movl %eax, 256(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm7, 192(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm6, 128(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm5, 64(%esp)
-; KNL_X32-NEXT:    vmovaps %zmm4, (%esp)
+; KNL_X32-NEXT:    vmovaps %zmm4, 192(%esp)
 ; KNL_X32-NEXT:    calll _v64i1_mem_callee
 ; KNL_X32-NEXT:    movl %ebp, %esp
 ; KNL_X32-NEXT:    popl %ebp

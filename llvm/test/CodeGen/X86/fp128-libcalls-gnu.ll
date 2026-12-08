@@ -811,8 +811,8 @@ define { fp128, fp128 } @Test128Modf(fp128 %a) nounwind {
 ; X86-NEXT:    subl $4, %esp
 ; X86-NEXT:    movaps {{[0-9]+}}(%esp), %xmm0
 ; X86-NEXT:    movaps {{[0-9]+}}(%esp), %xmm1
-; X86-NEXT:    movaps %xmm1, 16(%esi)
-; X86-NEXT:    movaps %xmm0, (%esi)
+; X86-NEXT:    movaps %xmm1, (%esi)
+; X86-NEXT:    movaps %xmm0, 16(%esi)
 ; X86-NEXT:    movl %esi, %eax
 ; X86-NEXT:    addl $80, %esp
 ; X86-NEXT:    popl %esi

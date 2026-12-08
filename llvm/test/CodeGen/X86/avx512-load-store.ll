@@ -374,12 +374,23 @@ define <80 x i32> @test_maskz_load_v80i32(ptr %p, <80 x i1> %mask) nounwind {
 ; CHECK64-LABEL: test_maskz_load_v80i32:
 ; CHECK64:       # %bb.0:
 ; CHECK64-NEXT:    movq %rdi, %rax
-; CHECK64-NEXT:    vmovdqu64 {{[0-9]+}}(%rsp), %zmm0
-; CHECK64-NEXT:    vmovdqu64 {{[0-9]+}}(%rsp), %zmm1
-; CHECK64-NEXT:    vpmovqw %zmm0, %xmm0
-; CHECK64-NEXT:    vpmovqw %zmm1, %xmm1
-; CHECK64-NEXT:    vinserti128 $1, %xmm1, %ymm0, %ymm0
-; CHECK64-NEXT:    vpmovzxwd {{.*#+}} zmm0 = ymm0[0],zero,ymm0[1],zero,ymm0[2],zero,ymm0[3],zero,ymm0[4],zero,ymm0[5],zero,ymm0[6],zero,ymm0[7],zero,ymm0[8],zero,ymm0[9],zero,ymm0[10],zero,ymm0[11],zero,ymm0[12],zero,ymm0[13],zero,ymm0[14],zero,ymm0[15],zero
+; CHECK64-NEXT:    vmovd %edx, %xmm0
+; CHECK64-NEXT:    vpinsrb $1, %ecx, %xmm0, %xmm0
+; CHECK64-NEXT:    vpinsrb $2, %r8d, %xmm0, %xmm0
+; CHECK64-NEXT:    vpinsrb $3, %r9d, %xmm0, %xmm0
+; CHECK64-NEXT:    vpinsrb $4, {{[0-9]+}}(%rsp), %xmm0, %xmm0
+; CHECK64-NEXT:    vpinsrb $5, {{[0-9]+}}(%rsp), %xmm0, %xmm0
+; CHECK64-NEXT:    vpinsrb $6, {{[0-9]+}}(%rsp), %xmm0, %xmm0
+; CHECK64-NEXT:    vpinsrb $7, {{[0-9]+}}(%rsp), %xmm0, %xmm0
+; CHECK64-NEXT:    vpinsrb $8, {{[0-9]+}}(%rsp), %xmm0, %xmm0
+; CHECK64-NEXT:    vpinsrb $9, {{[0-9]+}}(%rsp), %xmm0, %xmm0
+; CHECK64-NEXT:    vpinsrb $10, {{[0-9]+}}(%rsp), %xmm0, %xmm0
+; CHECK64-NEXT:    vpinsrb $11, {{[0-9]+}}(%rsp), %xmm0, %xmm0
+; CHECK64-NEXT:    vpinsrb $12, {{[0-9]+}}(%rsp), %xmm0, %xmm0
+; CHECK64-NEXT:    vpinsrb $13, {{[0-9]+}}(%rsp), %xmm0, %xmm0
+; CHECK64-NEXT:    vpinsrb $14, {{[0-9]+}}(%rsp), %xmm0, %xmm0
+; CHECK64-NEXT:    vpinsrb $15, {{[0-9]+}}(%rsp), %xmm0, %xmm0
+; CHECK64-NEXT:    vpmovzxbd {{.*#+}} zmm0 = xmm0[0],zero,zero,zero,xmm0[1],zero,zero,zero,xmm0[2],zero,zero,zero,xmm0[3],zero,zero,zero,xmm0[4],zero,zero,zero,xmm0[5],zero,zero,zero,xmm0[6],zero,zero,zero,xmm0[7],zero,zero,zero,xmm0[8],zero,zero,zero,xmm0[9],zero,zero,zero,xmm0[10],zero,zero,zero,xmm0[11],zero,zero,zero,xmm0[12],zero,zero,zero,xmm0[13],zero,zero,zero,xmm0[14],zero,zero,zero,xmm0[15],zero,zero,zero
 ; CHECK64-NEXT:    vpbroadcastd {{.*#+}} zmm1 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
 ; CHECK64-NEXT:    vptestmd %zmm1, %zmm0, %k1
 ; CHECK64-NEXT:    vmovdqu64 {{[0-9]+}}(%rsp), %zmm0
@@ -403,34 +414,23 @@ define <80 x i32> @test_maskz_load_v80i32(ptr %p, <80 x i1> %mask) nounwind {
 ; CHECK64-NEXT:    vinserti128 $1, %xmm2, %ymm0, %ymm0
 ; CHECK64-NEXT:    vpmovzxwd {{.*#+}} zmm0 = ymm0[0],zero,ymm0[1],zero,ymm0[2],zero,ymm0[3],zero,ymm0[4],zero,ymm0[5],zero,ymm0[6],zero,ymm0[7],zero,ymm0[8],zero,ymm0[9],zero,ymm0[10],zero,ymm0[11],zero,ymm0[12],zero,ymm0[13],zero,ymm0[14],zero,ymm0[15],zero
 ; CHECK64-NEXT:    vptestmd %zmm1, %zmm0, %k4
-; CHECK64-NEXT:    vmovd %edx, %xmm0
-; CHECK64-NEXT:    vpinsrb $1, %ecx, %xmm0, %xmm0
-; CHECK64-NEXT:    vpinsrb $2, %r8d, %xmm0, %xmm0
-; CHECK64-NEXT:    vpinsrb $3, %r9d, %xmm0, %xmm0
-; CHECK64-NEXT:    vpinsrb $4, {{[0-9]+}}(%rsp), %xmm0, %xmm0
-; CHECK64-NEXT:    vpinsrb $5, {{[0-9]+}}(%rsp), %xmm0, %xmm0
-; CHECK64-NEXT:    vpinsrb $6, {{[0-9]+}}(%rsp), %xmm0, %xmm0
-; CHECK64-NEXT:    vpinsrb $7, {{[0-9]+}}(%rsp), %xmm0, %xmm0
-; CHECK64-NEXT:    vpinsrb $8, {{[0-9]+}}(%rsp), %xmm0, %xmm0
-; CHECK64-NEXT:    vpinsrb $9, {{[0-9]+}}(%rsp), %xmm0, %xmm0
-; CHECK64-NEXT:    vpinsrb $10, {{[0-9]+}}(%rsp), %xmm0, %xmm0
-; CHECK64-NEXT:    vpinsrb $11, {{[0-9]+}}(%rsp), %xmm0, %xmm0
-; CHECK64-NEXT:    vpinsrb $12, {{[0-9]+}}(%rsp), %xmm0, %xmm0
-; CHECK64-NEXT:    vpinsrb $13, {{[0-9]+}}(%rsp), %xmm0, %xmm0
-; CHECK64-NEXT:    vpinsrb $14, {{[0-9]+}}(%rsp), %xmm0, %xmm0
-; CHECK64-NEXT:    vpinsrb $15, {{[0-9]+}}(%rsp), %xmm0, %xmm0
-; CHECK64-NEXT:    vpmovzxbd {{.*#+}} zmm0 = xmm0[0],zero,zero,zero,xmm0[1],zero,zero,zero,xmm0[2],zero,zero,zero,xmm0[3],zero,zero,zero,xmm0[4],zero,zero,zero,xmm0[5],zero,zero,zero,xmm0[6],zero,zero,zero,xmm0[7],zero,zero,zero,xmm0[8],zero,zero,zero,xmm0[9],zero,zero,zero,xmm0[10],zero,zero,zero,xmm0[11],zero,zero,zero,xmm0[12],zero,zero,zero,xmm0[13],zero,zero,zero,xmm0[14],zero,zero,zero,xmm0[15],zero,zero,zero
+; CHECK64-NEXT:    vmovdqu64 {{[0-9]+}}(%rsp), %zmm0
+; CHECK64-NEXT:    vmovdqu64 {{[0-9]+}}(%rsp), %zmm2
+; CHECK64-NEXT:    vpmovqw %zmm0, %xmm0
+; CHECK64-NEXT:    vpmovqw %zmm2, %xmm2
+; CHECK64-NEXT:    vinserti128 $1, %xmm2, %ymm0, %ymm0
+; CHECK64-NEXT:    vpmovzxwd {{.*#+}} zmm0 = ymm0[0],zero,ymm0[1],zero,ymm0[2],zero,ymm0[3],zero,ymm0[4],zero,ymm0[5],zero,ymm0[6],zero,ymm0[7],zero,ymm0[8],zero,ymm0[9],zero,ymm0[10],zero,ymm0[11],zero,ymm0[12],zero,ymm0[13],zero,ymm0[14],zero,ymm0[15],zero
 ; CHECK64-NEXT:    vptestmd %zmm1, %zmm0, %k5
-; CHECK64-NEXT:    vmovdqu32 (%rsi), %zmm0 {%k5} {z}
-; CHECK64-NEXT:    vmovdqu32 64(%rsi), %zmm1 {%k4} {z}
+; CHECK64-NEXT:    vmovdqu32 256(%rsi), %zmm0 {%k5} {z}
+; CHECK64-NEXT:    vmovdqu32 192(%rsi), %zmm1 {%k4} {z}
 ; CHECK64-NEXT:    vmovdqu32 128(%rsi), %zmm2 {%k3} {z}
-; CHECK64-NEXT:    vmovdqu32 192(%rsi), %zmm3 {%k2} {z}
-; CHECK64-NEXT:    vmovdqu32 256(%rsi), %zmm4 {%k1} {z}
-; CHECK64-NEXT:    vmovdqa64 %zmm4, 256(%rdi)
-; CHECK64-NEXT:    vmovdqa64 %zmm3, 192(%rdi)
+; CHECK64-NEXT:    vmovdqu32 64(%rsi), %zmm3 {%k2} {z}
+; CHECK64-NEXT:    vmovdqu32 (%rsi), %zmm4 {%k1} {z}
+; CHECK64-NEXT:    vmovdqa64 %zmm4, (%rdi)
+; CHECK64-NEXT:    vmovdqa64 %zmm3, 64(%rdi)
 ; CHECK64-NEXT:    vmovdqa64 %zmm2, 128(%rdi)
-; CHECK64-NEXT:    vmovdqa64 %zmm1, 64(%rdi)
-; CHECK64-NEXT:    vmovdqa64 %zmm0, (%rdi)
+; CHECK64-NEXT:    vmovdqa64 %zmm1, 192(%rdi)
+; CHECK64-NEXT:    vmovdqa64 %zmm0, 256(%rdi)
 ; CHECK64-NEXT:    vzeroupper
 ; CHECK64-NEXT:    retq
 ;
@@ -444,16 +444,16 @@ define <80 x i32> @test_maskz_load_v80i32(ptr %p, <80 x i1> %mask) nounwind {
 ; CHECK32-NEXT:    vptestmd {{[0-9]+}}(%esp), %zmm0, %k5
 ; CHECK32-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; CHECK32-NEXT:    movl {{[0-9]+}}(%esp), %ecx
-; CHECK32-NEXT:    vmovdqu32 (%ecx), %zmm0 {%k5} {z}
-; CHECK32-NEXT:    vmovdqu32 64(%ecx), %zmm1 {%k4} {z}
+; CHECK32-NEXT:    vmovdqu32 256(%ecx), %zmm0 {%k5} {z}
+; CHECK32-NEXT:    vmovdqu32 192(%ecx), %zmm1 {%k4} {z}
 ; CHECK32-NEXT:    vmovdqu32 128(%ecx), %zmm2 {%k3} {z}
-; CHECK32-NEXT:    vmovdqu32 192(%ecx), %zmm3 {%k2} {z}
-; CHECK32-NEXT:    vmovdqu32 256(%ecx), %zmm4 {%k1} {z}
-; CHECK32-NEXT:    vmovdqa64 %zmm4, 256(%eax)
-; CHECK32-NEXT:    vmovdqa64 %zmm3, 192(%eax)
+; CHECK32-NEXT:    vmovdqu32 64(%ecx), %zmm3 {%k2} {z}
+; CHECK32-NEXT:    vmovdqu32 (%ecx), %zmm4 {%k1} {z}
+; CHECK32-NEXT:    vmovdqa64 %zmm4, (%eax)
+; CHECK32-NEXT:    vmovdqa64 %zmm3, 64(%eax)
 ; CHECK32-NEXT:    vmovdqa64 %zmm2, 128(%eax)
-; CHECK32-NEXT:    vmovdqa64 %zmm1, 64(%eax)
-; CHECK32-NEXT:    vmovdqa64 %zmm0, (%eax)
+; CHECK32-NEXT:    vmovdqa64 %zmm1, 192(%eax)
+; CHECK32-NEXT:    vmovdqa64 %zmm0, 256(%eax)
 ; CHECK32-NEXT:    vzeroupper
 ; CHECK32-NEXT:    retl $4
   %r = call <80 x i32> @llvm.masked.load.v80i32.p0(ptr %p, <80 x i1> %mask, <80 x i32> zeroinitializer)

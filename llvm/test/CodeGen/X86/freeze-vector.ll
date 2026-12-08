@@ -948,17 +948,17 @@ define void @freeze_dynamic_insertelement_wide_vector(ptr %vp, i32 %x, ptr %dst)
 ; X86-NEXT:    addl $-128, %esp
 ; X86-NEXT:    movl 16(%ebp), %eax
 ; X86-NEXT:    movl 8(%ebp), %ecx
-; X86-NEXT:    vmovaps (%ecx), %ymm0
-; X86-NEXT:    vmovaps 32(%ecx), %ymm1
-; X86-NEXT:    vmovaps 64(%ecx), %ymm2
-; X86-NEXT:    vmovaps 96(%ecx), %ymm3
+; X86-NEXT:    vmovaps 96(%ecx), %ymm0
+; X86-NEXT:    vmovaps 64(%ecx), %ymm1
+; X86-NEXT:    vmovaps (%ecx), %ymm2
+; X86-NEXT:    vmovaps 32(%ecx), %ymm3
 ; X86-NEXT:    bsrl 12(%ebp), %ecx
 ; X86-NEXT:    notl %ecx
 ; X86-NEXT:    andl $31, %ecx
+; X86-NEXT:    vmovaps %ymm2, (%esp)
 ; X86-NEXT:    vmovaps %ymm3, {{[0-9]+}}(%esp)
-; X86-NEXT:    vmovaps %ymm2, {{[0-9]+}}(%esp)
 ; X86-NEXT:    vmovaps %ymm1, {{[0-9]+}}(%esp)
-; X86-NEXT:    vmovaps %ymm0, (%esp)
+; X86-NEXT:    vmovaps %ymm0, {{[0-9]+}}(%esp)
 ; X86-NEXT:    movl $5, (%esp,%ecx,4)
 ; X86-NEXT:    vmovaps (%esp), %ymm0
 ; X86-NEXT:    vmovaps {{[0-9]+}}(%esp), %ymm1
@@ -985,10 +985,10 @@ define void @freeze_dynamic_insertelement_wide_vector(ptr %vp, i32 %x, ptr %dst)
 ; X64-NEXT:    vmovaps 96(%rdi), %ymm3
 ; X64-NEXT:    bsrl %esi, %eax
 ; X64-NEXT:    notl %eax
-; X64-NEXT:    vmovaps %ymm3, {{[0-9]+}}(%rsp)
-; X64-NEXT:    vmovaps %ymm2, {{[0-9]+}}(%rsp)
-; X64-NEXT:    vmovaps %ymm1, {{[0-9]+}}(%rsp)
 ; X64-NEXT:    vmovaps %ymm0, (%rsp)
+; X64-NEXT:    vmovaps %ymm1, {{[0-9]+}}(%rsp)
+; X64-NEXT:    vmovaps %ymm2, {{[0-9]+}}(%rsp)
+; X64-NEXT:    vmovaps %ymm3, {{[0-9]+}}(%rsp)
 ; X64-NEXT:    andl $31, %eax
 ; X64-NEXT:    movl $5, (%rsp,%rax,4)
 ; X64-NEXT:    vmovaps (%rsp), %ymm0
@@ -1042,20 +1042,20 @@ define void @freeze_dynamic_insertelement_chain_wide_vector(ptr %vp, i32 %x, i32
 ; X86-NEXT:    addl $-128, %esp
 ; X86-NEXT:    movl 20(%ebp), %eax
 ; X86-NEXT:    movl 8(%ebp), %ecx
-; X86-NEXT:    vmovaps (%ecx), %ymm0
-; X86-NEXT:    vmovaps 32(%ecx), %ymm1
-; X86-NEXT:    vmovaps 64(%ecx), %ymm2
-; X86-NEXT:    vmovaps 96(%ecx), %ymm3
+; X86-NEXT:    vmovaps 96(%ecx), %ymm0
+; X86-NEXT:    vmovaps 64(%ecx), %ymm1
+; X86-NEXT:    vmovaps (%ecx), %ymm2
+; X86-NEXT:    vmovaps 32(%ecx), %ymm3
 ; X86-NEXT:    bsrl 12(%ebp), %ecx
 ; X86-NEXT:    notl %ecx
 ; X86-NEXT:    andl $31, %ecx
 ; X86-NEXT:    bsrl 16(%ebp), %edx
 ; X86-NEXT:    notl %edx
 ; X86-NEXT:    andl $31, %edx
+; X86-NEXT:    vmovaps %ymm2, (%esp)
 ; X86-NEXT:    vmovaps %ymm3, {{[0-9]+}}(%esp)
-; X86-NEXT:    vmovaps %ymm2, {{[0-9]+}}(%esp)
 ; X86-NEXT:    vmovaps %ymm1, {{[0-9]+}}(%esp)
-; X86-NEXT:    vmovaps %ymm0, (%esp)
+; X86-NEXT:    vmovaps %ymm0, {{[0-9]+}}(%esp)
 ; X86-NEXT:    movl $5, (%esp,%ecx,4)
 ; X86-NEXT:    movl $7, (%esp,%edx,4)
 ; X86-NEXT:    vmovaps (%esp), %ymm0
@@ -1086,10 +1086,10 @@ define void @freeze_dynamic_insertelement_chain_wide_vector(ptr %vp, i32 %x, i32
 ; X64-NEXT:    bsrl %edx, %edx
 ; X64-NEXT:    notl %edx
 ; X64-NEXT:    andl $31, %eax
-; X64-NEXT:    vmovaps %ymm3, {{[0-9]+}}(%rsp)
-; X64-NEXT:    vmovaps %ymm2, {{[0-9]+}}(%rsp)
-; X64-NEXT:    vmovaps %ymm1, {{[0-9]+}}(%rsp)
 ; X64-NEXT:    vmovaps %ymm0, (%rsp)
+; X64-NEXT:    vmovaps %ymm1, {{[0-9]+}}(%rsp)
+; X64-NEXT:    vmovaps %ymm2, {{[0-9]+}}(%rsp)
+; X64-NEXT:    vmovaps %ymm3, {{[0-9]+}}(%rsp)
 ; X64-NEXT:    movl $5, (%rsp,%rax,4)
 ; X64-NEXT:    andl $31, %edx
 ; X64-NEXT:    movl $7, (%rsp,%rdx,4)

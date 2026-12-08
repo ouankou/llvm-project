@@ -50,8 +50,8 @@ define void @widestores_unaligned_load(ptr %a, ptr %b, ptr %c) nounwind {
 ; CHECK-NEXT:    vmovaps (%rsi), %xmm1
 ; CHECK-NEXT:    vmovaps 16(%rsi), %xmm2
 ; CHECK-NEXT:    vmovaps %ymm0, (%rsi)
-; CHECK-NEXT:    vmovaps %xmm2, 16(%rdi)
 ; CHECK-NEXT:    vmovaps %xmm1, (%rdi)
+; CHECK-NEXT:    vmovaps %xmm2, 16(%rdi)
 ; CHECK-NEXT:    vzeroupper
 ; CHECK-NEXT:    retq
   %v0 = load <8 x float>, ptr %a, align 32 ; <--- aligned

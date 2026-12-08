@@ -850,16 +850,16 @@ define void @broadcast_v16i32(ptr %a, ptr %b) {
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %ecx
 ; X86-NEXT:    vbroadcastss (%ecx), %ymm0
-; X86-NEXT:    vmovups %ymm0, 32(%eax)
 ; X86-NEXT:    vmovups %ymm0, (%eax)
+; X86-NEXT:    vmovups %ymm0, 32(%eax)
 ; X86-NEXT:    vzeroupper
 ; X86-NEXT:    retl
 ;
 ; X64-LABEL: broadcast_v16i32:
 ; X64:       ## %bb.0:
 ; X64-NEXT:    vbroadcastss (%rdi), %ymm0
-; X64-NEXT:    vmovups %ymm0, 32(%rsi)
 ; X64-NEXT:    vmovups %ymm0, (%rsi)
+; X64-NEXT:    vmovups %ymm0, 32(%rsi)
 ; X64-NEXT:    vzeroupper
 ; X64-NEXT:    retq
   %1 = load i32, ptr %a, align 4

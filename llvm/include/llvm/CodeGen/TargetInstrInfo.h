@@ -1625,6 +1625,25 @@ public:
     return false;
   }
 
+  /// This is used by the pre-regalloc scheduler to determine if two stores
+  /// with the same input chain are storing to the same base address. It should
+  /// only return true if the base pointers are the same and the only
+  /// differences between the two addresses are the offset. It also returns the
+  /// offsets by reference.
+  virtual bool areStoresToSameBasePtr(SDNode *Store1, SDNode *Store2,
+                                      int64_t &Offset1,
+                                      int64_t &Offset2) const {
+    return false;
+  }
+
+  /// This is used by the pre-regalloc scheduler to determine (in conjunction
+  /// with areStoresToSameBasePtr) if Store1 should be scheduled before Store2,
+  /// where Offset1 < Offset2.
+  virtual bool shouldOrderStores(SDNode *Store1, SDNode *Store2,
+                                 int64_t Offset1, int64_t Offset2) const {
+    return false;
+  }
+
   /// Get the base operand and byte offset of an instruction that reads/writes
   /// memory. This is a convenience function for callers that are only prepared
   /// to handle a single base operand.

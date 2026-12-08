@@ -530,14 +530,14 @@ define <16 x double> @select_illegal(<16 x double> %a, <16 x double> %b) {
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm5
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm6
 ; SSE-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm7
-; SSE-NEXT:    movaps %xmm7, 112(%rdi)
-; SSE-NEXT:    movaps %xmm6, 96(%rdi)
-; SSE-NEXT:    movaps %xmm5, 80(%rdi)
-; SSE-NEXT:    movaps %xmm4, 64(%rdi)
-; SSE-NEXT:    movaps %xmm3, 48(%rdi)
-; SSE-NEXT:    movaps %xmm2, 32(%rdi)
-; SSE-NEXT:    movaps %xmm1, 16(%rdi)
 ; SSE-NEXT:    movaps %xmm0, (%rdi)
+; SSE-NEXT:    movaps %xmm1, 16(%rdi)
+; SSE-NEXT:    movaps %xmm2, 32(%rdi)
+; SSE-NEXT:    movaps %xmm3, 48(%rdi)
+; SSE-NEXT:    movaps %xmm7, 64(%rdi)
+; SSE-NEXT:    movaps %xmm6, 80(%rdi)
+; SSE-NEXT:    movaps %xmm5, 96(%rdi)
+; SSE-NEXT:    movaps %xmm4, 112(%rdi)
 ; SSE-NEXT:    retq
 ;
 ; AVX-LABEL: select_illegal:

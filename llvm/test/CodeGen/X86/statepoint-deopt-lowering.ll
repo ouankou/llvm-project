@@ -91,12 +91,6 @@ define void @test_illegal_values(i128 %v1, i256 %v2, i512 %v3, i1024 %v4) gc "st
 ; CHECK-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm9
 ; CHECK-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm10
 ; CHECK-NEXT:    movaps {{[0-9]+}}(%rsp), %xmm11
-; CHECK-NEXT:    movq %r9, {{[0-9]+}}(%rsp)
-; CHECK-NEXT:    movq %r8, {{[0-9]+}}(%rsp)
-; CHECK-NEXT:    movq %rcx, {{[0-9]+}}(%rsp)
-; CHECK-NEXT:    movq %rdx, {{[0-9]+}}(%rsp)
-; CHECK-NEXT:    movq %rsi, {{[0-9]+}}(%rsp)
-; CHECK-NEXT:    movq %rdi, (%rsp)
 ; CHECK-NEXT:    movaps %xmm11, {{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    movaps %xmm10, {{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    movaps %xmm9, {{[0-9]+}}(%rsp)
@@ -107,6 +101,12 @@ define void @test_illegal_values(i128 %v1, i256 %v2, i512 %v3, i1024 %v4) gc "st
 ; CHECK-NEXT:    movaps %xmm4, {{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
+; CHECK-NEXT:    movq %r9, {{[0-9]+}}(%rsp)
+; CHECK-NEXT:    movq %r8, {{[0-9]+}}(%rsp)
+; CHECK-NEXT:    movq %rcx, {{[0-9]+}}(%rsp)
+; CHECK-NEXT:    movq %rdx, {{[0-9]+}}(%rsp)
+; CHECK-NEXT:    movq %rsi, {{[0-9]+}}(%rsp)
+; CHECK-NEXT:    movq %rdi, (%rsp)
 ; CHECK-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    movaps %xmm0, {{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    callq foo@PLT

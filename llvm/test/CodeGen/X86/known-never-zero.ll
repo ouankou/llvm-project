@@ -2678,8 +2678,8 @@ define i32 @sext_known_nonzero_vec(<8 x i16> %xx, ptr %p) {
 ; X86-NEXT:    pshuflw {{.*#+}} xmm0 = xmm0[0,3,2,2,4,5,6,7]
 ; X86-NEXT:    pshufhw {{.*#+}} xmm0 = xmm0[0,1,2,3,4,5,6,4]
 ; X86-NEXT:    psrad $16, %xmm0
-; X86-NEXT:    movdqa %xmm1, 16(%eax)
 ; X86-NEXT:    movdqa %xmm0, (%eax)
+; X86-NEXT:    movdqa %xmm1, 16(%eax)
 ; X86-NEXT:    pshufd {{.*#+}} xmm0 = xmm0[1,1,1,1]
 ; X86-NEXT:    movd %xmm0, %eax
 ; X86-NEXT:    rep bsfl %eax, %eax
@@ -2696,8 +2696,8 @@ define i32 @sext_known_nonzero_vec(<8 x i16> %xx, ptr %p) {
 ; X64-NEXT:    vpblendw {{.*#+}} xmm0 = xmm1[0,1],xmm0[2],xmm1[3,4,5,6,7]
 ; X64-NEXT:    vpshuflw {{.*#+}} xmm0 = xmm0[3,2,1,0,4,5,6,7]
 ; X64-NEXT:    vpmovsxwd %xmm0, %xmm0
-; X64-NEXT:    vmovdqa %xmm1, 16(%rdi)
 ; X64-NEXT:    vmovdqa %xmm0, (%rdi)
+; X64-NEXT:    vmovdqa %xmm1, 16(%rdi)
 ; X64-NEXT:    vpextrd $1, %xmm0, %eax
 ; X64-NEXT:    rep bsfl %eax, %eax
 ; X64-NEXT:    retq
@@ -2742,11 +2742,11 @@ define i32 @test_zext_demanded_elts(<4 x i32> %a0, ptr %p) {
 ; X86-NEXT:    pand {{\.?LCPI[0-9]+_[0-9]+}}, %xmm2
 ; X86-NEXT:    por %xmm0, %xmm2
 ; X86-NEXT:    movdqa %xmm2, %xmm0
-; X86-NEXT:    punpckldq {{.*#+}} xmm0 = xmm0[0],xmm1[0],xmm0[1],xmm1[1]
+; X86-NEXT:    punpckhdq {{.*#+}} xmm0 = xmm0[2],xmm1[2],xmm0[3],xmm1[3]
 ; X86-NEXT:    movd %xmm2, %ecx
-; X86-NEXT:    punpckhdq {{.*#+}} xmm2 = xmm2[2],xmm1[2],xmm2[3],xmm1[3]
-; X86-NEXT:    movdqa %xmm2, 16(%eax)
-; X86-NEXT:    movdqa %xmm0, (%eax)
+; X86-NEXT:    punpckldq {{.*#+}} xmm2 = xmm2[0],xmm1[0],xmm2[1],xmm1[1]
+; X86-NEXT:    movdqa %xmm2, (%eax)
+; X86-NEXT:    movdqa %xmm0, 16(%eax)
 ; X86-NEXT:    bsfl %ecx, %ecx
 ; X86-NEXT:    movl $64, %eax
 ; X86-NEXT:    cmovnel %ecx, %eax
@@ -2756,11 +2756,11 @@ define i32 @test_zext_demanded_elts(<4 x i32> %a0, ptr %p) {
 ; X64:       # %bb.0:
 ; X64-NEXT:    vmovaps {{.*#+}} xmm1 = [2,4294967295,4294967295,4294967295]
 ; X64-NEXT:    vblendvps %xmm0, {{\.?LCPI[0-9]+_[0-9]+}}(%rip), %xmm1, %xmm0
-; X64-NEXT:    vpmovzxdq {{.*#+}} xmm1 = xmm0[0],zero,xmm0[1],zero
-; X64-NEXT:    vxorps %xmm2, %xmm2, %xmm2
-; X64-NEXT:    vunpckhps {{.*#+}} xmm2 = xmm0[2],xmm2[2],xmm0[3],xmm2[3]
-; X64-NEXT:    vmovaps %xmm2, 16(%rdi)
-; X64-NEXT:    vmovdqa %xmm1, (%rdi)
+; X64-NEXT:    vxorps %xmm1, %xmm1, %xmm1
+; X64-NEXT:    vunpckhps {{.*#+}} xmm1 = xmm0[2],xmm1[2],xmm0[3],xmm1[3]
+; X64-NEXT:    vpmovzxdq {{.*#+}} xmm2 = xmm0[0],zero,xmm0[1],zero
+; X64-NEXT:    vmovdqa %xmm2, (%rdi)
+; X64-NEXT:    vmovaps %xmm1, 16(%rdi)
 ; X64-NEXT:    vmovd %xmm0, %eax
 ; X64-NEXT:    rep bsfq %rax, %rax
 ; X64-NEXT:    # kill: def $eax killed $eax killed $rax
@@ -2792,8 +2792,8 @@ define i32 @test_sext_demanded_elts(<4 x i32> %a0, ptr %p) {
 ; X86-NEXT:    pshufd {{.*#+}} xmm0 = xmm2[2,2,3,3]
 ; X86-NEXT:    movd %xmm2, %ecx
 ; X86-NEXT:    punpckldq {{.*#+}} xmm2 = xmm2[0],xmm1[0],xmm2[1],xmm1[1]
-; X86-NEXT:    movdqa %xmm0, 16(%eax)
 ; X86-NEXT:    movdqa %xmm2, (%eax)
+; X86-NEXT:    movdqa %xmm0, 16(%eax)
 ; X86-NEXT:    movd %xmm1, %eax
 ; X86-NEXT:    rep bsfl %ecx, %edx
 ; X86-NEXT:    rep bsfl %eax, %eax

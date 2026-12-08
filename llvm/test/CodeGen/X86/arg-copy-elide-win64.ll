@@ -12,26 +12,26 @@ define void @baz(<16 x double> %arg, <16 x double> %arg1) #0 {
 ; CHECK-NEXT:    vmovaps %xmm7, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; CHECK-NEXT:    vmovaps %xmm6, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; CHECK-NEXT:    andq $-128, %rsp
-; CHECK-NEXT:    movq 288(%rbp), %rax
-; CHECK-NEXT:    vmovaps (%rax), %ymm0
-; CHECK-NEXT:    movq 296(%rbp), %rax
-; CHECK-NEXT:    vmovaps (%rax), %ymm1
-; CHECK-NEXT:    movq 304(%rbp), %rax
-; CHECK-NEXT:    vmovaps (%rax), %ymm2
 ; CHECK-NEXT:    movq 312(%rbp), %rax
+; CHECK-NEXT:    vmovaps (%rax), %ymm0
+; CHECK-NEXT:    movq 304(%rbp), %rax
+; CHECK-NEXT:    vmovaps (%rax), %ymm1
+; CHECK-NEXT:    movq 296(%rbp), %rax
+; CHECK-NEXT:    vmovaps (%rax), %ymm2
+; CHECK-NEXT:    movq 288(%rbp), %rax
 ; CHECK-NEXT:    vmovaps (%rax), %ymm3
-; CHECK-NEXT:    vmovaps (%rcx), %ymm4
-; CHECK-NEXT:    vmovaps (%rdx), %ymm5
-; CHECK-NEXT:    vmovaps (%r8), %ymm6
-; CHECK-NEXT:    vmovaps (%r9), %ymm7
+; CHECK-NEXT:    vmovaps (%r9), %ymm4
+; CHECK-NEXT:    vmovaps (%r8), %ymm5
+; CHECK-NEXT:    vmovaps (%rdx), %ymm6
+; CHECK-NEXT:    vmovaps (%rcx), %ymm7
 ; CHECK-NEXT:    vmovaps %ymm7, {{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    vmovaps %ymm6, {{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    vmovaps %ymm5, {{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    vmovaps %ymm4, {{[0-9]+}}(%rsp)
-; CHECK-NEXT:    vmovaps %ymm3, {{[0-9]+}}(%rsp)
+; CHECK-NEXT:    vmovaps %ymm3, (%rsp)
 ; CHECK-NEXT:    vmovaps %ymm2, {{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    vmovaps %ymm1, {{[0-9]+}}(%rsp)
-; CHECK-NEXT:    vmovaps %ymm0, (%rsp)
+; CHECK-NEXT:    vmovaps %ymm0, {{[0-9]+}}(%rsp)
 ; CHECK-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm6 # 16-byte Reload
 ; CHECK-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm7 # 16-byte Reload
 ; CHECK-NEXT:    leaq 240(%rbp), %rsp

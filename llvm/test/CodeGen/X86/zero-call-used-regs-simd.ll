@@ -31,8 +31,8 @@ define void @zero_xmm(<4 x i32> %arg) #0 {
 define void @zero_ymm(<8 x i32> %arg) #0 {
 ; SSE-LABEL: zero_ymm:
 ; SSE:       # %bb.0:
-; SSE-NEXT:    movaps %xmm1, 16
 ; SSE-NEXT:    movaps %xmm0, 0
+; SSE-NEXT:    movaps %xmm1, 16
 ; SSE-NEXT:    xorps %xmm0, %xmm0
 ; SSE-NEXT:    xorps %xmm1, %xmm1
 ; SSE-NEXT:    retq
@@ -57,10 +57,10 @@ define void @zero_ymm(<8 x i32> %arg) #0 {
 define void @zero_zmm(<16 x i32> %arg) #0 {
 ; SSE-LABEL: zero_zmm:
 ; SSE:       # %bb.0:
-; SSE-NEXT:    movaps %xmm3, 48
-; SSE-NEXT:    movaps %xmm2, 32
-; SSE-NEXT:    movaps %xmm1, 16
 ; SSE-NEXT:    movaps %xmm0, 0
+; SSE-NEXT:    movaps %xmm1, 16
+; SSE-NEXT:    movaps %xmm2, 32
+; SSE-NEXT:    movaps %xmm3, 48
 ; SSE-NEXT:    xorps %xmm0, %xmm0
 ; SSE-NEXT:    xorps %xmm1, %xmm1
 ; SSE-NEXT:    xorps %xmm2, %xmm2
@@ -69,8 +69,8 @@ define void @zero_zmm(<16 x i32> %arg) #0 {
 ;
 ; AVX-LABEL: zero_zmm:
 ; AVX:       # %bb.0:
-; AVX-NEXT:    vmovaps %ymm1, 32
 ; AVX-NEXT:    vmovaps %ymm0, 0
+; AVX-NEXT:    vmovaps %ymm1, 32
 ; AVX-NEXT:    vxorps %xmm0, %xmm0, %xmm0
 ; AVX-NEXT:    vxorps %xmm1, %xmm1, %xmm1
 ; AVX-NEXT:    vzeroupper

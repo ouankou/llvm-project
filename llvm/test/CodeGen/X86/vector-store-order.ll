@@ -15,18 +15,18 @@ define void @copy_v16i32(ptr %src, ptr %dst) #0 {
 ; SSE-NEXT:    movups 16(%rdi), %xmm1
 ; SSE-NEXT:    movups 32(%rdi), %xmm2
 ; SSE-NEXT:    movups 48(%rdi), %xmm3
-; SSE-NEXT:    movups %xmm2, 32(%rsi)
-; SSE-NEXT:    movups %xmm3, 48(%rsi)
 ; SSE-NEXT:    movups %xmm0, (%rsi)
 ; SSE-NEXT:    movups %xmm1, 16(%rsi)
+; SSE-NEXT:    movups %xmm2, 32(%rsi)
+; SSE-NEXT:    movups %xmm3, 48(%rsi)
 ; SSE-NEXT:    retq
 ;
 ; AVX2-LABEL: copy_v16i32:
 ; AVX2:       # %bb.0:
 ; AVX2-NEXT:    vmovups (%rdi), %ymm0
 ; AVX2-NEXT:    vmovups 32(%rdi), %ymm1
-; AVX2-NEXT:    vmovups %ymm1, 32(%rsi)
 ; AVX2-NEXT:    vmovups %ymm0, (%rsi)
+; AVX2-NEXT:    vmovups %ymm1, 32(%rsi)
 ; AVX2-NEXT:    vzeroupper
 ; AVX2-NEXT:    retq
 ;
@@ -34,8 +34,8 @@ define void @copy_v16i32(ptr %src, ptr %dst) #0 {
 ; AVX512-YMM:       # %bb.0:
 ; AVX512-YMM-NEXT:    vmovups (%rdi), %ymm0
 ; AVX512-YMM-NEXT:    vmovups 32(%rdi), %ymm1
-; AVX512-YMM-NEXT:    vmovups %ymm1, 32(%rsi)
 ; AVX512-YMM-NEXT:    vmovups %ymm0, (%rsi)
+; AVX512-YMM-NEXT:    vmovups %ymm1, 32(%rsi)
 ; AVX512-YMM-NEXT:    vzeroupper
 ; AVX512-YMM-NEXT:    retq
 ;
@@ -52,8 +52,8 @@ define void @copy_v16i32(ptr %src, ptr %dst) #0 {
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %ecx
 ; X86-NEXT:    vmovups (%ecx), %ymm0
 ; X86-NEXT:    vmovups 32(%ecx), %ymm1
-; X86-NEXT:    vmovups %ymm1, 32(%eax)
 ; X86-NEXT:    vmovups %ymm0, (%eax)
+; X86-NEXT:    vmovups %ymm1, 32(%eax)
 ; X86-NEXT:    vzeroupper
 ; X86-NEXT:    retl
   %v = load <16 x i32>, ptr %src, align 4
@@ -69,33 +69,33 @@ define void @add_v16i32_indexed(ptr %dst, ptr %src, i64 %i) #0 {
 ; SSE-NEXT:    movdqu 32(%rsi,%rdx,4), %xmm2
 ; SSE-NEXT:    movdqu 48(%rsi,%rdx,4), %xmm3
 ; SSE-NEXT:    pcmpeqd %xmm4, %xmm4
-; SSE-NEXT:    psubd %xmm4, %xmm1
-; SSE-NEXT:    psubd %xmm4, %xmm0
 ; SSE-NEXT:    psubd %xmm4, %xmm3
 ; SSE-NEXT:    psubd %xmm4, %xmm2
-; SSE-NEXT:    movdqu %xmm2, 32(%rdi,%rdx,4)
-; SSE-NEXT:    movdqu %xmm3, 48(%rdi,%rdx,4)
+; SSE-NEXT:    psubd %xmm4, %xmm1
+; SSE-NEXT:    psubd %xmm4, %xmm0
 ; SSE-NEXT:    movdqu %xmm0, (%rdi,%rdx,4)
 ; SSE-NEXT:    movdqu %xmm1, 16(%rdi,%rdx,4)
+; SSE-NEXT:    movdqu %xmm2, 32(%rdi,%rdx,4)
+; SSE-NEXT:    movdqu %xmm3, 48(%rdi,%rdx,4)
 ; SSE-NEXT:    retq
 ;
 ; AVX2-LABEL: add_v16i32_indexed:
 ; AVX2:       # %bb.0:
 ; AVX2-NEXT:    vpbroadcastd {{.*#+}} ymm0 = [1,1,1,1,1,1,1,1]
-; AVX2-NEXT:    vpaddd (%rsi,%rdx,4), %ymm0, %ymm1
-; AVX2-NEXT:    vpaddd 32(%rsi,%rdx,4), %ymm0, %ymm0
-; AVX2-NEXT:    vmovdqu %ymm0, 32(%rdi,%rdx,4)
-; AVX2-NEXT:    vmovdqu %ymm1, (%rdi,%rdx,4)
+; AVX2-NEXT:    vpaddd 32(%rsi,%rdx,4), %ymm0, %ymm1
+; AVX2-NEXT:    vpaddd (%rsi,%rdx,4), %ymm0, %ymm0
+; AVX2-NEXT:    vmovdqu %ymm0, (%rdi,%rdx,4)
+; AVX2-NEXT:    vmovdqu %ymm1, 32(%rdi,%rdx,4)
 ; AVX2-NEXT:    vzeroupper
 ; AVX2-NEXT:    retq
 ;
 ; AVX512-YMM-LABEL: add_v16i32_indexed:
 ; AVX512-YMM:       # %bb.0:
 ; AVX512-YMM-NEXT:    vpbroadcastd {{.*#+}} ymm0 = [1,1,1,1,1,1,1,1]
-; AVX512-YMM-NEXT:    vpaddd (%rsi,%rdx,4), %ymm0, %ymm1
-; AVX512-YMM-NEXT:    vpaddd 32(%rsi,%rdx,4), %ymm0, %ymm0
-; AVX512-YMM-NEXT:    vmovdqu %ymm0, 32(%rdi,%rdx,4)
-; AVX512-YMM-NEXT:    vmovdqu %ymm1, (%rdi,%rdx,4)
+; AVX512-YMM-NEXT:    vpaddd 32(%rsi,%rdx,4), %ymm0, %ymm1
+; AVX512-YMM-NEXT:    vpaddd (%rsi,%rdx,4), %ymm0, %ymm0
+; AVX512-YMM-NEXT:    vmovdqu %ymm0, (%rdi,%rdx,4)
+; AVX512-YMM-NEXT:    vmovdqu %ymm1, 32(%rdi,%rdx,4)
 ; AVX512-YMM-NEXT:    vzeroupper
 ; AVX512-YMM-NEXT:    retq
 ;
@@ -114,10 +114,10 @@ define void @add_v16i32_indexed(ptr %dst, ptr %src, i64 %i) #0 {
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %ecx
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %edx
 ; X86-NEXT:    vpbroadcastd {{.*#+}} ymm0 = [1,1,1,1,1,1,1,1]
-; X86-NEXT:    vpaddd (%edx,%ecx,4), %ymm0, %ymm1
-; X86-NEXT:    vpaddd 32(%edx,%ecx,4), %ymm0, %ymm0
-; X86-NEXT:    vmovdqu %ymm0, 32(%eax,%ecx,4)
-; X86-NEXT:    vmovdqu %ymm1, (%eax,%ecx,4)
+; X86-NEXT:    vpaddd 32(%edx,%ecx,4), %ymm0, %ymm1
+; X86-NEXT:    vpaddd (%edx,%ecx,4), %ymm0, %ymm0
+; X86-NEXT:    vmovdqu %ymm0, (%eax,%ecx,4)
+; X86-NEXT:    vmovdqu %ymm1, 32(%eax,%ecx,4)
 ; X86-NEXT:    vzeroupper
 ; X86-NEXT:    retl
   %p = getelementptr inbounds i32, ptr %src, i64 %i
@@ -136,33 +136,33 @@ define void @fadd_v16f32(ptr %dst, ptr %src) #0 {
 ; SSE-NEXT:    movups 32(%rsi), %xmm2
 ; SSE-NEXT:    movups 48(%rsi), %xmm3
 ; SSE-NEXT:    movaps {{.*#+}} xmm4 = [1.0E+0,1.0E+0,1.0E+0,1.0E+0]
-; SSE-NEXT:    addps %xmm4, %xmm1
-; SSE-NEXT:    addps %xmm4, %xmm0
 ; SSE-NEXT:    addps %xmm4, %xmm3
 ; SSE-NEXT:    addps %xmm4, %xmm2
-; SSE-NEXT:    movups %xmm2, 32(%rdi)
-; SSE-NEXT:    movups %xmm3, 48(%rdi)
+; SSE-NEXT:    addps %xmm4, %xmm1
+; SSE-NEXT:    addps %xmm4, %xmm0
 ; SSE-NEXT:    movups %xmm0, (%rdi)
 ; SSE-NEXT:    movups %xmm1, 16(%rdi)
+; SSE-NEXT:    movups %xmm2, 32(%rdi)
+; SSE-NEXT:    movups %xmm3, 48(%rdi)
 ; SSE-NEXT:    retq
 ;
 ; AVX2-LABEL: fadd_v16f32:
 ; AVX2:       # %bb.0:
 ; AVX2-NEXT:    vbroadcastss {{.*#+}} ymm0 = [1.0E+0,1.0E+0,1.0E+0,1.0E+0,1.0E+0,1.0E+0,1.0E+0,1.0E+0]
-; AVX2-NEXT:    vaddps (%rsi), %ymm0, %ymm1
-; AVX2-NEXT:    vaddps 32(%rsi), %ymm0, %ymm0
-; AVX2-NEXT:    vmovups %ymm0, 32(%rdi)
-; AVX2-NEXT:    vmovups %ymm1, (%rdi)
+; AVX2-NEXT:    vaddps 32(%rsi), %ymm0, %ymm1
+; AVX2-NEXT:    vaddps (%rsi), %ymm0, %ymm0
+; AVX2-NEXT:    vmovups %ymm0, (%rdi)
+; AVX2-NEXT:    vmovups %ymm1, 32(%rdi)
 ; AVX2-NEXT:    vzeroupper
 ; AVX2-NEXT:    retq
 ;
 ; AVX512-YMM-LABEL: fadd_v16f32:
 ; AVX512-YMM:       # %bb.0:
 ; AVX512-YMM-NEXT:    vbroadcastss {{.*#+}} ymm0 = [1.0E+0,1.0E+0,1.0E+0,1.0E+0,1.0E+0,1.0E+0,1.0E+0,1.0E+0]
-; AVX512-YMM-NEXT:    vaddps (%rsi), %ymm0, %ymm1
-; AVX512-YMM-NEXT:    vaddps 32(%rsi), %ymm0, %ymm0
-; AVX512-YMM-NEXT:    vmovups %ymm0, 32(%rdi)
-; AVX512-YMM-NEXT:    vmovups %ymm1, (%rdi)
+; AVX512-YMM-NEXT:    vaddps 32(%rsi), %ymm0, %ymm1
+; AVX512-YMM-NEXT:    vaddps (%rsi), %ymm0, %ymm0
+; AVX512-YMM-NEXT:    vmovups %ymm0, (%rdi)
+; AVX512-YMM-NEXT:    vmovups %ymm1, 32(%rdi)
 ; AVX512-YMM-NEXT:    vzeroupper
 ; AVX512-YMM-NEXT:    retq
 ;
@@ -179,10 +179,10 @@ define void @fadd_v16f32(ptr %dst, ptr %src) #0 {
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %ecx
 ; X86-NEXT:    vbroadcastss {{.*#+}} ymm0 = [1.0E+0,1.0E+0,1.0E+0,1.0E+0,1.0E+0,1.0E+0,1.0E+0,1.0E+0]
-; X86-NEXT:    vaddps (%ecx), %ymm0, %ymm1
-; X86-NEXT:    vaddps 32(%ecx), %ymm0, %ymm0
-; X86-NEXT:    vmovups %ymm0, 32(%eax)
-; X86-NEXT:    vmovups %ymm1, (%eax)
+; X86-NEXT:    vaddps 32(%ecx), %ymm0, %ymm1
+; X86-NEXT:    vaddps (%ecx), %ymm0, %ymm0
+; X86-NEXT:    vmovups %ymm0, (%eax)
+; X86-NEXT:    vmovups %ymm1, 32(%eax)
 ; X86-NEXT:    vzeroupper
 ; X86-NEXT:    retl
   %v = load <16 x float>, ptr %src, align 4
@@ -194,22 +194,22 @@ define void @fadd_v16f32(ptr %dst, ptr %src) #0 {
 define void @copy_v32i32(ptr %src, ptr %dst) #0 {
 ; SSE-LABEL: copy_v32i32:
 ; SSE:       # %bb.0:
-; SSE-NEXT:    movups (%rdi), %xmm0
-; SSE-NEXT:    movups 16(%rdi), %xmm1
-; SSE-NEXT:    movups 32(%rdi), %xmm2
-; SSE-NEXT:    movups 48(%rdi), %xmm3
-; SSE-NEXT:    movups 80(%rdi), %xmm4
-; SSE-NEXT:    movups 64(%rdi), %xmm5
-; SSE-NEXT:    movups 112(%rdi), %xmm6
-; SSE-NEXT:    movups 96(%rdi), %xmm7
-; SSE-NEXT:    movups %xmm7, 96(%rsi)
-; SSE-NEXT:    movups %xmm6, 112(%rsi)
-; SSE-NEXT:    movups %xmm5, 64(%rsi)
-; SSE-NEXT:    movups %xmm4, 80(%rsi)
-; SSE-NEXT:    movups %xmm2, 32(%rsi)
-; SSE-NEXT:    movups %xmm3, 48(%rsi)
-; SSE-NEXT:    movups %xmm0, (%rsi)
-; SSE-NEXT:    movups %xmm1, 16(%rsi)
+; SSE-NEXT:    movups 112(%rdi), %xmm0
+; SSE-NEXT:    movups 96(%rdi), %xmm1
+; SSE-NEXT:    movups 80(%rdi), %xmm2
+; SSE-NEXT:    movups 64(%rdi), %xmm3
+; SSE-NEXT:    movups (%rdi), %xmm4
+; SSE-NEXT:    movups 16(%rdi), %xmm5
+; SSE-NEXT:    movups 32(%rdi), %xmm6
+; SSE-NEXT:    movups 48(%rdi), %xmm7
+; SSE-NEXT:    movups %xmm4, (%rsi)
+; SSE-NEXT:    movups %xmm5, 16(%rsi)
+; SSE-NEXT:    movups %xmm6, 32(%rsi)
+; SSE-NEXT:    movups %xmm7, 48(%rsi)
+; SSE-NEXT:    movups %xmm3, 64(%rsi)
+; SSE-NEXT:    movups %xmm2, 80(%rsi)
+; SSE-NEXT:    movups %xmm1, 96(%rsi)
+; SSE-NEXT:    movups %xmm0, 112(%rsi)
 ; SSE-NEXT:    retq
 ;
 ; AVX2-LABEL: copy_v32i32:
@@ -218,10 +218,10 @@ define void @copy_v32i32(ptr %src, ptr %dst) #0 {
 ; AVX2-NEXT:    vmovups 32(%rdi), %ymm1
 ; AVX2-NEXT:    vmovups 64(%rdi), %ymm2
 ; AVX2-NEXT:    vmovups 96(%rdi), %ymm3
-; AVX2-NEXT:    vmovups %ymm2, 64(%rsi)
-; AVX2-NEXT:    vmovups %ymm3, 96(%rsi)
 ; AVX2-NEXT:    vmovups %ymm0, (%rsi)
 ; AVX2-NEXT:    vmovups %ymm1, 32(%rsi)
+; AVX2-NEXT:    vmovups %ymm2, 64(%rsi)
+; AVX2-NEXT:    vmovups %ymm3, 96(%rsi)
 ; AVX2-NEXT:    vzeroupper
 ; AVX2-NEXT:    retq
 ;
@@ -231,10 +231,10 @@ define void @copy_v32i32(ptr %src, ptr %dst) #0 {
 ; AVX512-YMM-NEXT:    vmovups 32(%rdi), %ymm1
 ; AVX512-YMM-NEXT:    vmovups 64(%rdi), %ymm2
 ; AVX512-YMM-NEXT:    vmovups 96(%rdi), %ymm3
-; AVX512-YMM-NEXT:    vmovups %ymm2, 64(%rsi)
-; AVX512-YMM-NEXT:    vmovups %ymm3, 96(%rsi)
 ; AVX512-YMM-NEXT:    vmovups %ymm0, (%rsi)
 ; AVX512-YMM-NEXT:    vmovups %ymm1, 32(%rsi)
+; AVX512-YMM-NEXT:    vmovups %ymm2, 64(%rsi)
+; AVX512-YMM-NEXT:    vmovups %ymm3, 96(%rsi)
 ; AVX512-YMM-NEXT:    vzeroupper
 ; AVX512-YMM-NEXT:    retq
 ;
@@ -242,8 +242,8 @@ define void @copy_v32i32(ptr %src, ptr %dst) #0 {
 ; AVX512-ZMM:       # %bb.0:
 ; AVX512-ZMM-NEXT:    vmovups (%rdi), %zmm0
 ; AVX512-ZMM-NEXT:    vmovups 64(%rdi), %zmm1
-; AVX512-ZMM-NEXT:    vmovups %zmm1, 64(%rsi)
 ; AVX512-ZMM-NEXT:    vmovups %zmm0, (%rsi)
+; AVX512-ZMM-NEXT:    vmovups %zmm1, 64(%rsi)
 ; AVX512-ZMM-NEXT:    vzeroupper
 ; AVX512-ZMM-NEXT:    retq
 ;
@@ -251,14 +251,14 @@ define void @copy_v32i32(ptr %src, ptr %dst) #0 {
 ; X86:       # %bb.0:
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %ecx
-; X86-NEXT:    vmovups (%ecx), %ymm0
-; X86-NEXT:    vmovups 32(%ecx), %ymm1
-; X86-NEXT:    vmovups 96(%ecx), %ymm2
-; X86-NEXT:    vmovups 64(%ecx), %ymm3
-; X86-NEXT:    vmovups %ymm3, 64(%eax)
-; X86-NEXT:    vmovups %ymm2, 96(%eax)
-; X86-NEXT:    vmovups %ymm0, (%eax)
-; X86-NEXT:    vmovups %ymm1, 32(%eax)
+; X86-NEXT:    vmovups 96(%ecx), %ymm0
+; X86-NEXT:    vmovups 64(%ecx), %ymm1
+; X86-NEXT:    vmovups (%ecx), %ymm2
+; X86-NEXT:    vmovups 32(%ecx), %ymm3
+; X86-NEXT:    vmovups %ymm2, (%eax)
+; X86-NEXT:    vmovups %ymm3, 32(%eax)
+; X86-NEXT:    vmovups %ymm1, 64(%eax)
+; X86-NEXT:    vmovups %ymm0, 96(%eax)
 ; X86-NEXT:    vzeroupper
 ; X86-NEXT:    retl
   %v = load <32 x i32>, ptr %src, align 4
@@ -270,41 +270,41 @@ define void @memset_128(ptr %p) #0 {
 ; SSE-LABEL: memset_128:
 ; SSE:       # %bb.0:
 ; SSE-NEXT:    xorps %xmm0, %xmm0
-; SSE-NEXT:    movups %xmm0, 112(%rdi)
-; SSE-NEXT:    movups %xmm0, 96(%rdi)
-; SSE-NEXT:    movups %xmm0, 80(%rdi)
-; SSE-NEXT:    movups %xmm0, 64(%rdi)
-; SSE-NEXT:    movups %xmm0, 48(%rdi)
-; SSE-NEXT:    movups %xmm0, 32(%rdi)
-; SSE-NEXT:    movups %xmm0, 16(%rdi)
 ; SSE-NEXT:    movups %xmm0, (%rdi)
+; SSE-NEXT:    movups %xmm0, 16(%rdi)
+; SSE-NEXT:    movups %xmm0, 32(%rdi)
+; SSE-NEXT:    movups %xmm0, 48(%rdi)
+; SSE-NEXT:    movups %xmm0, 64(%rdi)
+; SSE-NEXT:    movups %xmm0, 80(%rdi)
+; SSE-NEXT:    movups %xmm0, 96(%rdi)
+; SSE-NEXT:    movups %xmm0, 112(%rdi)
 ; SSE-NEXT:    retq
 ;
 ; AVX2-LABEL: memset_128:
 ; AVX2:       # %bb.0:
 ; AVX2-NEXT:    vxorps %xmm0, %xmm0, %xmm0
-; AVX2-NEXT:    vmovups %ymm0, 96(%rdi)
-; AVX2-NEXT:    vmovups %ymm0, 64(%rdi)
-; AVX2-NEXT:    vmovups %ymm0, 32(%rdi)
 ; AVX2-NEXT:    vmovups %ymm0, (%rdi)
+; AVX2-NEXT:    vmovups %ymm0, 32(%rdi)
+; AVX2-NEXT:    vmovups %ymm0, 64(%rdi)
+; AVX2-NEXT:    vmovups %ymm0, 96(%rdi)
 ; AVX2-NEXT:    vzeroupper
 ; AVX2-NEXT:    retq
 ;
 ; AVX512-YMM-LABEL: memset_128:
 ; AVX512-YMM:       # %bb.0:
 ; AVX512-YMM-NEXT:    vxorps %xmm0, %xmm0, %xmm0
-; AVX512-YMM-NEXT:    vmovups %ymm0, 96(%rdi)
-; AVX512-YMM-NEXT:    vmovups %ymm0, 64(%rdi)
-; AVX512-YMM-NEXT:    vmovups %ymm0, 32(%rdi)
 ; AVX512-YMM-NEXT:    vmovups %ymm0, (%rdi)
+; AVX512-YMM-NEXT:    vmovups %ymm0, 32(%rdi)
+; AVX512-YMM-NEXT:    vmovups %ymm0, 64(%rdi)
+; AVX512-YMM-NEXT:    vmovups %ymm0, 96(%rdi)
 ; AVX512-YMM-NEXT:    vzeroupper
 ; AVX512-YMM-NEXT:    retq
 ;
 ; AVX512-ZMM-LABEL: memset_128:
 ; AVX512-ZMM:       # %bb.0:
 ; AVX512-ZMM-NEXT:    vxorps %xmm0, %xmm0, %xmm0
-; AVX512-ZMM-NEXT:    vmovups %zmm0, 64(%rdi)
 ; AVX512-ZMM-NEXT:    vmovups %zmm0, (%rdi)
+; AVX512-ZMM-NEXT:    vmovups %zmm0, 64(%rdi)
 ; AVX512-ZMM-NEXT:    vzeroupper
 ; AVX512-ZMM-NEXT:    retq
 ;
@@ -312,10 +312,10 @@ define void @memset_128(ptr %p) #0 {
 ; X86:       # %bb.0:
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-NEXT:    vxorps %xmm0, %xmm0, %xmm0
-; X86-NEXT:    vmovups %ymm0, 96(%eax)
-; X86-NEXT:    vmovups %ymm0, 64(%eax)
-; X86-NEXT:    vmovups %ymm0, 32(%eax)
 ; X86-NEXT:    vmovups %ymm0, (%eax)
+; X86-NEXT:    vmovups %ymm0, 32(%eax)
+; X86-NEXT:    vmovups %ymm0, 64(%eax)
+; X86-NEXT:    vmovups %ymm0, 96(%eax)
 ; X86-NEXT:    vzeroupper
 ; X86-NEXT:    retl
   call void @llvm.memset.p0.i64(ptr align 4 %p, i8 0, i64 128, i1 false)
@@ -325,22 +325,22 @@ define void @memset_128(ptr %p) #0 {
 define void @memcpy_128(ptr %dst, ptr %src) #0 {
 ; SSE-LABEL: memcpy_128:
 ; SSE:       # %bb.0:
-; SSE-NEXT:    movups 112(%rsi), %xmm0
-; SSE-NEXT:    movups %xmm0, 112(%rdi)
-; SSE-NEXT:    movups 96(%rsi), %xmm0
-; SSE-NEXT:    movups %xmm0, 96(%rdi)
-; SSE-NEXT:    movups 80(%rsi), %xmm0
-; SSE-NEXT:    movups %xmm0, 80(%rdi)
-; SSE-NEXT:    movups 64(%rsi), %xmm0
-; SSE-NEXT:    movups %xmm0, 64(%rdi)
 ; SSE-NEXT:    movups (%rsi), %xmm0
 ; SSE-NEXT:    movups 16(%rsi), %xmm1
 ; SSE-NEXT:    movups 32(%rsi), %xmm2
 ; SSE-NEXT:    movups 48(%rsi), %xmm3
-; SSE-NEXT:    movups %xmm3, 48(%rdi)
-; SSE-NEXT:    movups %xmm2, 32(%rdi)
-; SSE-NEXT:    movups %xmm1, 16(%rdi)
 ; SSE-NEXT:    movups %xmm0, (%rdi)
+; SSE-NEXT:    movups %xmm1, 16(%rdi)
+; SSE-NEXT:    movups %xmm2, 32(%rdi)
+; SSE-NEXT:    movups %xmm3, 48(%rdi)
+; SSE-NEXT:    movups 64(%rsi), %xmm0
+; SSE-NEXT:    movups %xmm0, 64(%rdi)
+; SSE-NEXT:    movups 80(%rsi), %xmm0
+; SSE-NEXT:    movups %xmm0, 80(%rdi)
+; SSE-NEXT:    movups 96(%rsi), %xmm0
+; SSE-NEXT:    movups %xmm0, 96(%rdi)
+; SSE-NEXT:    movups 112(%rsi), %xmm0
+; SSE-NEXT:    movups %xmm0, 112(%rdi)
 ; SSE-NEXT:    retq
 ;
 ; AVX2-LABEL: memcpy_128:
@@ -349,10 +349,10 @@ define void @memcpy_128(ptr %dst, ptr %src) #0 {
 ; AVX2-NEXT:    vmovups 32(%rsi), %ymm1
 ; AVX2-NEXT:    vmovups 64(%rsi), %ymm2
 ; AVX2-NEXT:    vmovups 96(%rsi), %ymm3
-; AVX2-NEXT:    vmovups %ymm3, 96(%rdi)
-; AVX2-NEXT:    vmovups %ymm2, 64(%rdi)
-; AVX2-NEXT:    vmovups %ymm1, 32(%rdi)
 ; AVX2-NEXT:    vmovups %ymm0, (%rdi)
+; AVX2-NEXT:    vmovups %ymm1, 32(%rdi)
+; AVX2-NEXT:    vmovups %ymm2, 64(%rdi)
+; AVX2-NEXT:    vmovups %ymm3, 96(%rdi)
 ; AVX2-NEXT:    vzeroupper
 ; AVX2-NEXT:    retq
 ;
@@ -362,10 +362,10 @@ define void @memcpy_128(ptr %dst, ptr %src) #0 {
 ; AVX512-YMM-NEXT:    vmovups 32(%rsi), %ymm1
 ; AVX512-YMM-NEXT:    vmovups 64(%rsi), %ymm2
 ; AVX512-YMM-NEXT:    vmovups 96(%rsi), %ymm3
-; AVX512-YMM-NEXT:    vmovups %ymm3, 96(%rdi)
-; AVX512-YMM-NEXT:    vmovups %ymm2, 64(%rdi)
-; AVX512-YMM-NEXT:    vmovups %ymm1, 32(%rdi)
 ; AVX512-YMM-NEXT:    vmovups %ymm0, (%rdi)
+; AVX512-YMM-NEXT:    vmovups %ymm1, 32(%rdi)
+; AVX512-YMM-NEXT:    vmovups %ymm2, 64(%rdi)
+; AVX512-YMM-NEXT:    vmovups %ymm3, 96(%rdi)
 ; AVX512-YMM-NEXT:    vzeroupper
 ; AVX512-YMM-NEXT:    retq
 ;
@@ -373,8 +373,8 @@ define void @memcpy_128(ptr %dst, ptr %src) #0 {
 ; AVX512-ZMM:       # %bb.0:
 ; AVX512-ZMM-NEXT:    vmovups (%rsi), %zmm0
 ; AVX512-ZMM-NEXT:    vmovups 64(%rsi), %zmm1
-; AVX512-ZMM-NEXT:    vmovups %zmm1, 64(%rdi)
 ; AVX512-ZMM-NEXT:    vmovups %zmm0, (%rdi)
+; AVX512-ZMM-NEXT:    vmovups %zmm1, 64(%rdi)
 ; AVX512-ZMM-NEXT:    vzeroupper
 ; AVX512-ZMM-NEXT:    retq
 ;
@@ -382,14 +382,14 @@ define void @memcpy_128(ptr %dst, ptr %src) #0 {
 ; X86:       # %bb.0:
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %ecx
-; X86-NEXT:    vmovups 96(%ecx), %ymm0
-; X86-NEXT:    vmovups %ymm0, 96(%eax)
-; X86-NEXT:    vmovups 64(%ecx), %ymm0
-; X86-NEXT:    vmovups %ymm0, 64(%eax)
 ; X86-NEXT:    vmovups (%ecx), %ymm0
 ; X86-NEXT:    vmovups 32(%ecx), %ymm1
-; X86-NEXT:    vmovups %ymm1, 32(%eax)
 ; X86-NEXT:    vmovups %ymm0, (%eax)
+; X86-NEXT:    vmovups %ymm1, 32(%eax)
+; X86-NEXT:    vmovups 64(%ecx), %ymm0
+; X86-NEXT:    vmovups %ymm0, 64(%eax)
+; X86-NEXT:    vmovups 96(%ecx), %ymm0
+; X86-NEXT:    vmovups %ymm0, 96(%eax)
 ; X86-NEXT:    vzeroupper
 ; X86-NEXT:    retl
   call void @llvm.memcpy.p0.p0.i64(ptr align 4 %dst, ptr align 4 %src, i64 128, i1 false)
@@ -401,9 +401,9 @@ define void @memset_48(ptr %p) #0 {
 ; SSE-LABEL: memset_48:
 ; SSE:       # %bb.0:
 ; SSE-NEXT:    xorps %xmm0, %xmm0
-; SSE-NEXT:    movups %xmm0, 32(%rdi)
-; SSE-NEXT:    movups %xmm0, 16(%rdi)
 ; SSE-NEXT:    movups %xmm0, (%rdi)
+; SSE-NEXT:    movups %xmm0, 16(%rdi)
+; SSE-NEXT:    movups %xmm0, 32(%rdi)
 ; SSE-NEXT:    retq
 ;
 ; AVX2-LABEL: memset_48:
@@ -472,11 +472,11 @@ define void @dependent_value(ptr %p, <8 x i32> %a) #0 {
 ; SSE-LABEL: dependent_value:
 ; SSE:       # %bb.0:
 ; SSE-NEXT:    movups %xmm1, 48(%rdi)
+; SSE-NEXT:    movd {{.*#+}} xmm1 = mem[0],zero,zero,zero
+; SSE-NEXT:    pshufd {{.*#+}} xmm1 = xmm1[0,0,0,0]
+; SSE-NEXT:    movdqu %xmm1, (%rdi)
+; SSE-NEXT:    movdqu %xmm1, 16(%rdi)
 ; SSE-NEXT:    movups %xmm0, 32(%rdi)
-; SSE-NEXT:    movd {{.*#+}} xmm0 = mem[0],zero,zero,zero
-; SSE-NEXT:    pshufd {{.*#+}} xmm0 = xmm0[0,0,0,0]
-; SSE-NEXT:    movdqu %xmm0, 16(%rdi)
-; SSE-NEXT:    movdqu %xmm0, (%rdi)
 ; SSE-NEXT:    retq
 ;
 ; AVX2-LABEL: dependent_value:

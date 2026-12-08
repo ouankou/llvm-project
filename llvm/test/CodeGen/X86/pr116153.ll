@@ -31,8 +31,8 @@ define void @_test_func(<16 x half> %0) #0 {
 ; CHECK-NEXT:    vpunpcklwd {{.*#+}} xmm0 = xmm0[0,0,1,1,2,2,3,3]
 ; CHECK-NEXT:    vxorps %xmm1, %xmm1, %xmm1
 ; CHECK-NEXT:    vpackssdw %xmm1, %xmm0, %xmm0
-; CHECK-NEXT:    vmovdqu %xmm1, 16
 ; CHECK-NEXT:    vmovdqu %xmm0, 0
+; CHECK-NEXT:    vmovdqu %xmm1, 16
 ; CHECK-NEXT:    vzeroupper
 ; CHECK-NEXT:    retq
   %2 = fcmp ord <16 x half> %0, zeroinitializer

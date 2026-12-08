@@ -3062,60 +3062,60 @@ define void @store_i8_stride3_vf32(ptr %in.vecptr0, ptr %in.vecptr1, ptr %in.vec
 ; SSE:       # %bb.0:
 ; SSE-NEXT:    movdqa (%rdi), %xmm1
 ; SSE-NEXT:    movdqa 16(%rdi), %xmm0
-; SSE-NEXT:    movdqa (%rsi), %xmm3
+; SSE-NEXT:    movdqa (%rsi), %xmm4
 ; SSE-NEXT:    movdqa 16(%rsi), %xmm7
-; SSE-NEXT:    movdqa (%rdx), %xmm2
+; SSE-NEXT:    movdqa (%rdx), %xmm3
 ; SSE-NEXT:    movdqa 16(%rdx), %xmm6
 ; SSE-NEXT:    movdqa %xmm6, -{{[0-9]+}}(%rsp)
 ; SSE-NEXT:    movdqa %xmm7, -{{[0-9]+}}(%rsp)
 ; SSE-NEXT:    movdqa %xmm0, -{{[0-9]+}}(%rsp)
-; SSE-NEXT:    movdqa %xmm2, -{{[0-9]+}}(%rsp)
-; SSE-NEXT:    movdqa %xmm3, -{{[0-9]+}}(%rsp)
+; SSE-NEXT:    movdqa %xmm4, -{{[0-9]+}}(%rsp)
 ; SSE-NEXT:    movdqa %xmm1, -{{[0-9]+}}(%rsp)
+; SSE-NEXT:    movdqa %xmm3, -{{[0-9]+}}(%rsp)
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm4
+; SSE-NEXT:    movd %eax, %xmm2
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
 ; SSE-NEXT:    movd %eax, %xmm5
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm5 = xmm5[0],xmm4[0],xmm5[1],xmm4[1],xmm5[2],xmm4[2],xmm5[3],xmm4[3],xmm5[4],xmm4[4],xmm5[5],xmm4[5],xmm5[6],xmm4[6],xmm5[7],xmm4[7]
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm5 = xmm5[0],xmm2[0],xmm5[1],xmm2[1],xmm5[2],xmm2[2],xmm5[3],xmm2[3],xmm5[4],xmm2[4],xmm5[5],xmm2[5],xmm5[6],xmm2[6],xmm5[7],xmm2[7]
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm4
+; SSE-NEXT:    movd %eax, %xmm2
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
 ; SSE-NEXT:    movd %eax, %xmm8
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm8 = xmm8[0],xmm4[0],xmm8[1],xmm4[1],xmm8[2],xmm4[2],xmm8[3],xmm4[3],xmm8[4],xmm4[4],xmm8[5],xmm4[5],xmm8[6],xmm4[6],xmm8[7],xmm4[7]
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm8 = xmm8[0],xmm2[0],xmm8[1],xmm2[1],xmm8[2],xmm2[2],xmm8[3],xmm2[3],xmm8[4],xmm2[4],xmm8[5],xmm2[5],xmm8[6],xmm2[6],xmm8[7],xmm2[7]
 ; SSE-NEXT:    punpcklwd {{.*#+}} xmm8 = xmm8[0],xmm5[0],xmm8[1],xmm5[1],xmm8[2],xmm5[2],xmm8[3],xmm5[3]
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm4
+; SSE-NEXT:    movd %eax, %xmm2
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
 ; SSE-NEXT:    movd %eax, %xmm5
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm5 = xmm5[0],xmm4[0],xmm5[1],xmm4[1],xmm5[2],xmm4[2],xmm5[3],xmm4[3],xmm5[4],xmm4[4],xmm5[5],xmm4[5],xmm5[6],xmm4[6],xmm5[7],xmm4[7]
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm5 = xmm5[0],xmm2[0],xmm5[1],xmm2[1],xmm5[2],xmm2[2],xmm5[3],xmm2[3],xmm5[4],xmm2[4],xmm5[5],xmm2[5],xmm5[6],xmm2[6],xmm5[7],xmm2[7]
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm4
+; SSE-NEXT:    movd %eax, %xmm2
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
 ; SSE-NEXT:    movd %eax, %xmm9
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm9 = xmm9[0],xmm4[0],xmm9[1],xmm4[1],xmm9[2],xmm4[2],xmm9[3],xmm4[3],xmm9[4],xmm4[4],xmm9[5],xmm4[5],xmm9[6],xmm4[6],xmm9[7],xmm4[7]
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm9 = xmm9[0],xmm2[0],xmm9[1],xmm2[1],xmm9[2],xmm2[2],xmm9[3],xmm2[3],xmm9[4],xmm2[4],xmm9[5],xmm2[5],xmm9[6],xmm2[6],xmm9[7],xmm2[7]
 ; SSE-NEXT:    punpcklwd {{.*#+}} xmm9 = xmm9[0],xmm5[0],xmm9[1],xmm5[1],xmm9[2],xmm5[2],xmm9[3],xmm5[3]
 ; SSE-NEXT:    punpckldq {{.*#+}} xmm9 = xmm9[0],xmm8[0],xmm9[1],xmm8[1]
-; SSE-NEXT:    movd {{.*#+}} xmm4 = mem[0],zero,zero,zero
+; SSE-NEXT:    movd {{.*#+}} xmm2 = mem[0],zero,zero,zero
 ; SSE-NEXT:    movd {{.*#+}} xmm5 = mem[0],zero,zero,zero
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm5 = xmm5[0],xmm4[0],xmm5[1],xmm4[1],xmm5[2],xmm4[2],xmm5[3],xmm4[3],xmm5[4],xmm4[4],xmm5[5],xmm4[5],xmm5[6],xmm4[6],xmm5[7],xmm4[7]
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm5 = xmm5[0],xmm2[0],xmm5[1],xmm2[1],xmm5[2],xmm2[2],xmm5[3],xmm2[3],xmm5[4],xmm2[4],xmm5[5],xmm2[5],xmm5[6],xmm2[6],xmm5[7],xmm2[7]
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm4
+; SSE-NEXT:    movd %eax, %xmm2
 ; SSE-NEXT:    movd {{.*#+}} xmm8 = mem[0],zero,zero,zero
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm8 = xmm8[0],xmm4[0],xmm8[1],xmm4[1],xmm8[2],xmm4[2],xmm8[3],xmm4[3],xmm8[4],xmm4[4],xmm8[5],xmm4[5],xmm8[6],xmm4[6],xmm8[7],xmm4[7]
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm8 = xmm8[0],xmm2[0],xmm8[1],xmm2[1],xmm8[2],xmm2[2],xmm8[3],xmm2[3],xmm8[4],xmm2[4],xmm8[5],xmm2[5],xmm8[6],xmm2[6],xmm8[7],xmm2[7]
 ; SSE-NEXT:    punpcklwd {{.*#+}} xmm5 = xmm5[0],xmm8[0],xmm5[1],xmm8[1],xmm5[2],xmm8[2],xmm5[3],xmm8[3]
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm4
+; SSE-NEXT:    movd %eax, %xmm2
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
 ; SSE-NEXT:    movd %eax, %xmm8
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm8 = xmm8[0],xmm4[0],xmm8[1],xmm4[1],xmm8[2],xmm4[2],xmm8[3],xmm4[3],xmm8[4],xmm4[4],xmm8[5],xmm4[5],xmm8[6],xmm4[6],xmm8[7],xmm4[7]
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm8 = xmm8[0],xmm2[0],xmm8[1],xmm2[1],xmm8[2],xmm2[2],xmm8[3],xmm2[3],xmm8[4],xmm2[4],xmm8[5],xmm2[5],xmm8[6],xmm2[6],xmm8[7],xmm2[7]
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
 ; SSE-NEXT:    movd %eax, %xmm10
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm4
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm4 = xmm4[0],xmm10[0],xmm4[1],xmm10[1],xmm4[2],xmm10[2],xmm4[3],xmm10[3],xmm4[4],xmm10[4],xmm4[5],xmm10[5],xmm4[6],xmm10[6],xmm4[7],xmm10[7]
-; SSE-NEXT:    punpcklwd {{.*#+}} xmm4 = xmm4[0],xmm8[0],xmm4[1],xmm8[1],xmm4[2],xmm8[2],xmm4[3],xmm8[3]
-; SSE-NEXT:    punpckldq {{.*#+}} xmm4 = xmm4[0],xmm5[0],xmm4[1],xmm5[1]
-; SSE-NEXT:    punpcklqdq {{.*#+}} xmm4 = xmm4[0],xmm9[0]
+; SSE-NEXT:    movd %eax, %xmm2
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm2 = xmm2[0],xmm10[0],xmm2[1],xmm10[1],xmm2[2],xmm10[2],xmm2[3],xmm10[3],xmm2[4],xmm10[4],xmm2[5],xmm10[5],xmm2[6],xmm10[6],xmm2[7],xmm10[7]
+; SSE-NEXT:    punpcklwd {{.*#+}} xmm2 = xmm2[0],xmm8[0],xmm2[1],xmm8[1],xmm2[2],xmm8[2],xmm2[3],xmm8[3]
+; SSE-NEXT:    punpckldq {{.*#+}} xmm2 = xmm2[0],xmm5[0],xmm2[1],xmm5[1]
+; SSE-NEXT:    punpcklqdq {{.*#+}} xmm2 = xmm2[0],xmm9[0]
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
 ; SSE-NEXT:    movd %eax, %xmm5
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
@@ -3209,26 +3209,26 @@ define void @store_i8_stride3_vf32(ptr %in.vecptr0, ptr %in.vecptr1, ptr %in.vec
 ; SSE-NEXT:    movd %eax, %xmm8
 ; SSE-NEXT:    punpcklbw {{.*#+}} xmm8 = xmm8[0],xmm6[0],xmm8[1],xmm6[1],xmm8[2],xmm6[2],xmm8[3],xmm6[3],xmm8[4],xmm6[4],xmm8[5],xmm6[5],xmm8[6],xmm6[6],xmm8[7],xmm6[7]
 ; SSE-NEXT:    punpcklwd {{.*#+}} xmm8 = xmm8[0],xmm7[0],xmm8[1],xmm7[1],xmm8[2],xmm7[2],xmm8[3],xmm7[3]
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm6
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm7
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm7 = xmm7[0],xmm6[0],xmm7[1],xmm6[1],xmm7[2],xmm6[2],xmm7[3],xmm6[3],xmm7[4],xmm6[4],xmm7[5],xmm6[5],xmm7[6],xmm6[6],xmm7[7],xmm6[7]
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm6
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm9
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm9 = xmm9[0],xmm6[0],xmm9[1],xmm6[1],xmm9[2],xmm6[2],xmm9[3],xmm6[3],xmm9[4],xmm6[4],xmm9[5],xmm6[5],xmm9[6],xmm6[6],xmm9[7],xmm6[7]
-; SSE-NEXT:    punpcklwd {{.*#+}} xmm9 = xmm9[0],xmm7[0],xmm9[1],xmm7[1],xmm9[2],xmm7[2],xmm9[3],xmm7[3]
-; SSE-NEXT:    punpckldq {{.*#+}} xmm9 = xmm9[0],xmm8[0],xmm9[1],xmm8[1]
 ; SSE-NEXT:    movd {{.*#+}} xmm6 = mem[0],zero,zero,zero
 ; SSE-NEXT:    movd {{.*#+}} xmm7 = mem[0],zero,zero,zero
 ; SSE-NEXT:    punpcklbw {{.*#+}} xmm7 = xmm7[0],xmm6[0],xmm7[1],xmm6[1],xmm7[2],xmm6[2],xmm7[3],xmm6[3],xmm7[4],xmm6[4],xmm7[5],xmm6[5],xmm7[6],xmm6[6],xmm7[7],xmm6[7]
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
 ; SSE-NEXT:    movd %eax, %xmm6
-; SSE-NEXT:    movd {{.*#+}} xmm8 = mem[0],zero,zero,zero
+; SSE-NEXT:    movd {{.*#+}} xmm9 = mem[0],zero,zero,zero
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm9 = xmm9[0],xmm6[0],xmm9[1],xmm6[1],xmm9[2],xmm6[2],xmm9[3],xmm6[3],xmm9[4],xmm6[4],xmm9[5],xmm6[5],xmm9[6],xmm6[6],xmm9[7],xmm6[7]
+; SSE-NEXT:    punpcklwd {{.*#+}} xmm7 = xmm7[0],xmm9[0],xmm7[1],xmm9[1],xmm7[2],xmm9[2],xmm7[3],xmm9[3]
+; SSE-NEXT:    punpckldq {{.*#+}} xmm7 = xmm7[0],xmm8[0],xmm7[1],xmm8[1]
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm6
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm8
 ; SSE-NEXT:    punpcklbw {{.*#+}} xmm8 = xmm8[0],xmm6[0],xmm8[1],xmm6[1],xmm8[2],xmm6[2],xmm8[3],xmm6[3],xmm8[4],xmm6[4],xmm8[5],xmm6[5],xmm8[6],xmm6[6],xmm8[7],xmm6[7]
-; SSE-NEXT:    punpcklwd {{.*#+}} xmm7 = xmm7[0],xmm8[0],xmm7[1],xmm8[1],xmm7[2],xmm8[2],xmm7[3],xmm8[3]
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm6
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm9
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm9 = xmm9[0],xmm6[0],xmm9[1],xmm6[1],xmm9[2],xmm6[2],xmm9[3],xmm6[3],xmm9[4],xmm6[4],xmm9[5],xmm6[5],xmm9[6],xmm6[6],xmm9[7],xmm6[7]
+; SSE-NEXT:    punpcklwd {{.*#+}} xmm9 = xmm9[0],xmm8[0],xmm9[1],xmm8[1],xmm9[2],xmm8[2],xmm9[3],xmm8[3]
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
 ; SSE-NEXT:    movd %eax, %xmm6
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
@@ -3240,8 +3240,28 @@ define void @store_i8_stride3_vf32(ptr %in.vecptr0, ptr %in.vecptr1, ptr %in.vec
 ; SSE-NEXT:    movd %eax, %xmm6
 ; SSE-NEXT:    punpcklbw {{.*#+}} xmm6 = xmm6[0],xmm10[0],xmm6[1],xmm10[1],xmm6[2],xmm10[2],xmm6[3],xmm10[3],xmm6[4],xmm10[4],xmm6[5],xmm10[5],xmm6[6],xmm10[6],xmm6[7],xmm10[7]
 ; SSE-NEXT:    punpcklwd {{.*#+}} xmm6 = xmm6[0],xmm8[0],xmm6[1],xmm8[1],xmm6[2],xmm8[2],xmm6[3],xmm8[3]
-; SSE-NEXT:    punpckldq {{.*#+}} xmm6 = xmm6[0],xmm7[0],xmm6[1],xmm7[1]
-; SSE-NEXT:    punpcklqdq {{.*#+}} xmm6 = xmm6[0],xmm9[0]
+; SSE-NEXT:    punpckldq {{.*#+}} xmm6 = xmm6[0],xmm9[0],xmm6[1],xmm9[1]
+; SSE-NEXT:    punpcklqdq {{.*#+}} xmm6 = xmm6[0],xmm7[0]
+; SSE-NEXT:    movd {{.*#+}} xmm7 = mem[0],zero,zero,zero
+; SSE-NEXT:    movd {{.*#+}} xmm8 = mem[0],zero,zero,zero
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm8 = xmm8[0],xmm7[0],xmm8[1],xmm7[1],xmm8[2],xmm7[2],xmm8[3],xmm7[3],xmm8[4],xmm7[4],xmm8[5],xmm7[5],xmm8[6],xmm7[6],xmm8[7],xmm7[7]
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm7
+; SSE-NEXT:    movd {{.*#+}} xmm9 = mem[0],zero,zero,zero
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm9 = xmm9[0],xmm7[0],xmm9[1],xmm7[1],xmm9[2],xmm7[2],xmm9[3],xmm7[3],xmm9[4],xmm7[4],xmm9[5],xmm7[5],xmm9[6],xmm7[6],xmm9[7],xmm7[7]
+; SSE-NEXT:    punpcklwd {{.*#+}} xmm8 = xmm8[0],xmm9[0],xmm8[1],xmm9[1],xmm8[2],xmm9[2],xmm8[3],xmm9[3]
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm7
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm9
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm9 = xmm9[0],xmm7[0],xmm9[1],xmm7[1],xmm9[2],xmm7[2],xmm9[3],xmm7[3],xmm9[4],xmm7[4],xmm9[5],xmm7[5],xmm9[6],xmm7[6],xmm9[7],xmm7[7]
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm7
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm10
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm10 = xmm10[0],xmm7[0],xmm10[1],xmm7[1],xmm10[2],xmm7[2],xmm10[3],xmm7[3],xmm10[4],xmm7[4],xmm10[5],xmm7[5],xmm10[6],xmm7[6],xmm10[7],xmm7[7]
+; SSE-NEXT:    punpcklwd {{.*#+}} xmm10 = xmm10[0],xmm9[0],xmm10[1],xmm9[1],xmm10[2],xmm9[2],xmm10[3],xmm9[3]
+; SSE-NEXT:    punpckldq {{.*#+}} xmm10 = xmm10[0],xmm8[0],xmm10[1],xmm8[1]
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
 ; SSE-NEXT:    movd %eax, %xmm7
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
@@ -3253,1715 +3273,1695 @@ define void @store_i8_stride3_vf32(ptr %in.vecptr0, ptr %in.vecptr1, ptr %in.vec
 ; SSE-NEXT:    movd %eax, %xmm9
 ; SSE-NEXT:    punpcklbw {{.*#+}} xmm9 = xmm9[0],xmm7[0],xmm9[1],xmm7[1],xmm9[2],xmm7[2],xmm9[3],xmm7[3],xmm9[4],xmm7[4],xmm9[5],xmm7[5],xmm9[6],xmm7[6],xmm9[7],xmm7[7]
 ; SSE-NEXT:    punpcklwd {{.*#+}} xmm9 = xmm9[0],xmm8[0],xmm9[1],xmm8[1],xmm9[2],xmm8[2],xmm9[3],xmm8[3]
-; SSE-NEXT:    movd {{.*#+}} xmm7 = mem[0],zero,zero,zero
-; SSE-NEXT:    movd {{.*#+}} xmm8 = mem[0],zero,zero,zero
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm8 = xmm8[0],xmm7[0],xmm8[1],xmm7[1],xmm8[2],xmm7[2],xmm8[3],xmm7[3],xmm8[4],xmm7[4],xmm8[5],xmm7[5],xmm8[6],xmm7[6],xmm8[7],xmm7[7]
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm1 = xmm1[0],xmm4[0],xmm1[1],xmm4[1],xmm1[2],xmm4[2],xmm1[3],xmm4[3],xmm1[4],xmm4[4],xmm1[5],xmm4[5],xmm1[6],xmm4[6],xmm1[7],xmm4[7]
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm7
-; SSE-NEXT:    movd {{.*#+}} xmm10 = mem[0],zero,zero,zero
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm10 = xmm10[0],xmm7[0],xmm10[1],xmm7[1],xmm10[2],xmm7[2],xmm10[3],xmm7[3],xmm10[4],xmm7[4],xmm10[5],xmm7[5],xmm10[6],xmm7[6],xmm10[7],xmm7[7]
-; SSE-NEXT:    punpcklwd {{.*#+}} xmm8 = xmm8[0],xmm10[0],xmm8[1],xmm10[1],xmm8[2],xmm10[2],xmm8[3],xmm10[3]
-; SSE-NEXT:    punpckldq {{.*#+}} xmm8 = xmm8[0],xmm9[0],xmm8[1],xmm9[1]
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm7
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm9
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm9 = xmm9[0],xmm7[0],xmm9[1],xmm7[1],xmm9[2],xmm7[2],xmm9[3],xmm7[3],xmm9[4],xmm7[4],xmm9[5],xmm7[5],xmm9[6],xmm7[6],xmm9[7],xmm7[7]
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm7
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm10
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm10 = xmm10[0],xmm7[0],xmm10[1],xmm7[1],xmm10[2],xmm7[2],xmm10[3],xmm7[3],xmm10[4],xmm7[4],xmm10[5],xmm7[5],xmm10[6],xmm7[6],xmm10[7],xmm7[7]
-; SSE-NEXT:    punpcklwd {{.*#+}} xmm10 = xmm10[0],xmm9[0],xmm10[1],xmm9[1],xmm10[2],xmm9[2],xmm10[3],xmm9[3]
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm7
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm9
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm9 = xmm9[0],xmm7[0],xmm9[1],xmm7[1],xmm9[2],xmm7[2],xmm9[3],xmm7[3],xmm9[4],xmm7[4],xmm9[5],xmm7[5],xmm9[6],xmm7[6],xmm9[7],xmm7[7]
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm11
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm7
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm7 = xmm7[0],xmm11[0],xmm7[1],xmm11[1],xmm7[2],xmm11[2],xmm7[3],xmm11[3],xmm7[4],xmm11[4],xmm7[5],xmm11[5],xmm7[6],xmm11[6],xmm7[7],xmm11[7]
-; SSE-NEXT:    punpcklwd {{.*#+}} xmm7 = xmm7[0],xmm9[0],xmm7[1],xmm9[1],xmm7[2],xmm9[2],xmm7[3],xmm9[3]
-; SSE-NEXT:    punpckldq {{.*#+}} xmm7 = xmm7[0],xmm10[0],xmm7[1],xmm10[1]
-; SSE-NEXT:    punpcklqdq {{.*#+}} xmm7 = xmm7[0],xmm8[0]
-; SSE-NEXT:    movd {{.*#+}} xmm8 = mem[0],zero,zero,zero
-; SSE-NEXT:    movd {{.*#+}} xmm9 = mem[0],zero,zero,zero
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm9 = xmm9[0],xmm8[0],xmm9[1],xmm8[1],xmm9[2],xmm8[2],xmm9[3],xmm8[3],xmm9[4],xmm8[4],xmm9[5],xmm8[5],xmm9[6],xmm8[6],xmm9[7],xmm8[7]
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm8
-; SSE-NEXT:    movd {{.*#+}} xmm10 = mem[0],zero,zero,zero
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm10 = xmm10[0],xmm8[0],xmm10[1],xmm8[1],xmm10[2],xmm8[2],xmm10[3],xmm8[3],xmm10[4],xmm8[4],xmm10[5],xmm8[5],xmm10[6],xmm8[6],xmm10[7],xmm8[7]
-; SSE-NEXT:    punpcklwd {{.*#+}} xmm9 = xmm9[0],xmm10[0],xmm9[1],xmm10[1],xmm9[2],xmm10[2],xmm9[3],xmm10[3]
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm8
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm10
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm10 = xmm10[0],xmm8[0],xmm10[1],xmm8[1],xmm10[2],xmm8[2],xmm10[3],xmm8[3],xmm10[4],xmm8[4],xmm10[5],xmm8[5],xmm10[6],xmm8[6],xmm10[7],xmm8[7]
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm8
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm11
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm11 = xmm11[0],xmm8[0],xmm11[1],xmm8[1],xmm11[2],xmm8[2],xmm11[3],xmm8[3],xmm11[4],xmm8[4],xmm11[5],xmm8[5],xmm11[6],xmm8[6],xmm11[7],xmm8[7]
-; SSE-NEXT:    punpcklwd {{.*#+}} xmm11 = xmm11[0],xmm10[0],xmm11[1],xmm10[1],xmm11[2],xmm10[2],xmm11[3],xmm10[3]
-; SSE-NEXT:    punpckldq {{.*#+}} xmm11 = xmm11[0],xmm9[0],xmm11[1],xmm9[1]
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm8
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm9
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm9 = xmm9[0],xmm8[0],xmm9[1],xmm8[1],xmm9[2],xmm8[2],xmm9[3],xmm8[3],xmm9[4],xmm8[4],xmm9[5],xmm8[5],xmm9[6],xmm8[6],xmm9[7],xmm8[7]
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm8
-; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
-; SSE-NEXT:    movd %eax, %xmm10
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm10 = xmm10[0],xmm8[0],xmm10[1],xmm8[1],xmm10[2],xmm8[2],xmm10[3],xmm8[3],xmm10[4],xmm8[4],xmm10[5],xmm8[5],xmm10[6],xmm8[6],xmm10[7],xmm8[7]
-; SSE-NEXT:    punpcklwd {{.*#+}} xmm10 = xmm10[0],xmm9[0],xmm10[1],xmm9[1],xmm10[2],xmm9[2],xmm10[3],xmm9[3]
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm1 = xmm1[0],xmm3[0],xmm1[1],xmm3[1],xmm1[2],xmm3[2],xmm1[3],xmm3[3],xmm1[4],xmm3[4],xmm1[5],xmm3[5],xmm1[6],xmm3[6],xmm1[7],xmm3[7]
+; SSE-NEXT:    movd %eax, %xmm4
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm3 = xmm3[0],xmm4[0],xmm3[1],xmm4[1],xmm3[2],xmm4[2],xmm3[3],xmm4[3],xmm3[4],xmm4[4],xmm3[5],xmm4[5],xmm3[6],xmm4[6],xmm3[7],xmm4[7]
+; SSE-NEXT:    punpcklwd {{.*#+}} xmm1 = xmm1[0],xmm3[0],xmm1[1],xmm3[1],xmm1[2],xmm3[2],xmm1[3],xmm3[3]
+; SSE-NEXT:    punpckldq {{.*#+}} xmm1 = xmm1[0],xmm9[0],xmm1[1],xmm9[1]
+; SSE-NEXT:    punpcklqdq {{.*#+}} xmm1 = xmm1[0],xmm10[0]
 ; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
 ; SSE-NEXT:    movd %eax, %xmm3
-; SSE-NEXT:    punpcklbw {{.*#+}} xmm2 = xmm2[0],xmm3[0],xmm2[1],xmm3[1],xmm2[2],xmm3[2],xmm2[3],xmm3[3],xmm2[4],xmm3[4],xmm2[5],xmm3[5],xmm2[6],xmm3[6],xmm2[7],xmm3[7]
-; SSE-NEXT:    punpcklwd {{.*#+}} xmm1 = xmm1[0],xmm2[0],xmm1[1],xmm2[1],xmm1[2],xmm2[2],xmm1[3],xmm2[3]
-; SSE-NEXT:    punpckldq {{.*#+}} xmm1 = xmm1[0],xmm10[0],xmm1[1],xmm10[1]
-; SSE-NEXT:    punpcklqdq {{.*#+}} xmm1 = xmm1[0],xmm11[0]
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm4
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm4 = xmm4[0],xmm3[0],xmm4[1],xmm3[1],xmm4[2],xmm3[2],xmm4[3],xmm3[3],xmm4[4],xmm3[4],xmm4[5],xmm3[5],xmm4[6],xmm3[6],xmm4[7],xmm3[7]
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm3
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm7
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm7 = xmm7[0],xmm3[0],xmm7[1],xmm3[1],xmm7[2],xmm3[2],xmm7[3],xmm3[3],xmm7[4],xmm3[4],xmm7[5],xmm3[5],xmm7[6],xmm3[6],xmm7[7],xmm3[7]
+; SSE-NEXT:    punpcklwd {{.*#+}} xmm7 = xmm7[0],xmm4[0],xmm7[1],xmm4[1],xmm7[2],xmm4[2],xmm7[3],xmm4[3]
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm3
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm4
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm4 = xmm4[0],xmm3[0],xmm4[1],xmm3[1],xmm4[2],xmm3[2],xmm4[3],xmm3[3],xmm4[4],xmm3[4],xmm4[5],xmm3[5],xmm4[6],xmm3[6],xmm4[7],xmm3[7]
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm3
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm8
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm8 = xmm8[0],xmm3[0],xmm8[1],xmm3[1],xmm8[2],xmm3[2],xmm8[3],xmm3[3],xmm8[4],xmm3[4],xmm8[5],xmm3[5],xmm8[6],xmm3[6],xmm8[7],xmm3[7]
+; SSE-NEXT:    punpcklwd {{.*#+}} xmm8 = xmm8[0],xmm4[0],xmm8[1],xmm4[1],xmm8[2],xmm4[2],xmm8[3],xmm4[3]
+; SSE-NEXT:    punpckldq {{.*#+}} xmm8 = xmm8[0],xmm7[0],xmm8[1],xmm7[1]
+; SSE-NEXT:    movd {{.*#+}} xmm3 = mem[0],zero,zero,zero
+; SSE-NEXT:    movd {{.*#+}} xmm4 = mem[0],zero,zero,zero
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm4 = xmm4[0],xmm3[0],xmm4[1],xmm3[1],xmm4[2],xmm3[2],xmm4[3],xmm3[3],xmm4[4],xmm3[4],xmm4[5],xmm3[5],xmm4[6],xmm3[6],xmm4[7],xmm3[7]
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm3
+; SSE-NEXT:    movd {{.*#+}} xmm7 = mem[0],zero,zero,zero
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm7 = xmm7[0],xmm3[0],xmm7[1],xmm3[1],xmm7[2],xmm3[2],xmm7[3],xmm3[3],xmm7[4],xmm3[4],xmm7[5],xmm3[5],xmm7[6],xmm3[6],xmm7[7],xmm3[7]
+; SSE-NEXT:    punpcklwd {{.*#+}} xmm4 = xmm4[0],xmm7[0],xmm4[1],xmm7[1],xmm4[2],xmm7[2],xmm4[3],xmm7[3]
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm3
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm7
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm7 = xmm7[0],xmm3[0],xmm7[1],xmm3[1],xmm7[2],xmm3[2],xmm7[3],xmm3[3],xmm7[4],xmm3[4],xmm7[5],xmm3[5],xmm7[6],xmm3[6],xmm7[7],xmm3[7]
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm3
+; SSE-NEXT:    movzbl -{{[0-9]+}}(%rsp), %eax
+; SSE-NEXT:    movd %eax, %xmm9
+; SSE-NEXT:    punpcklbw {{.*#+}} xmm9 = xmm9[0],xmm3[0],xmm9[1],xmm3[1],xmm9[2],xmm3[2],xmm9[3],xmm3[3],xmm9[4],xmm3[4],xmm9[5],xmm3[5],xmm9[6],xmm3[6],xmm9[7],xmm3[7]
+; SSE-NEXT:    punpcklwd {{.*#+}} xmm9 = xmm9[0],xmm7[0],xmm9[1],xmm7[1],xmm9[2],xmm7[2],xmm9[3],xmm7[3]
+; SSE-NEXT:    punpckldq {{.*#+}} xmm9 = xmm9[0],xmm4[0],xmm9[1],xmm4[1]
+; SSE-NEXT:    punpcklqdq {{.*#+}} xmm9 = xmm9[0],xmm8[0]
+; SSE-NEXT:    movdqa %xmm9, 32(%rcx)
 ; SSE-NEXT:    movdqa %xmm1, (%rcx)
-; SSE-NEXT:    movdqa %xmm7, 16(%rcx)
-; SSE-NEXT:    movdqa %xmm6, 32(%rcx)
+; SSE-NEXT:    movdqa %xmm6, 16(%rcx)
 ; SSE-NEXT:    movdqa %xmm0, 48(%rcx)
 ; SSE-NEXT:    movdqa %xmm5, 64(%rcx)
-; SSE-NEXT:    movdqa %xmm4, 80(%rcx)
+; SSE-NEXT:    movdqa %xmm2, 80(%rcx)
 ; SSE-NEXT:    retq
 ;
 ; AVX-LABEL: store_i8_stride3_vf32:
 ; AVX:       # %bb.0:
-; AVX-NEXT:    vmovdqa (%rdx), %xmm4
-; AVX-NEXT:    vmovdqa 16(%rdx), %xmm0
-; AVX-NEXT:    vpextrb $5, %xmm4, %eax
-; AVX-NEXT:    vmovdqa (%rsi), %xmm5
-; AVX-NEXT:    vmovdqa 16(%rsi), %xmm1
-; AVX-NEXT:    vpextrb $5, %xmm5, %edx
+; AVX-NEXT:    vmovdqa (%rdx), %xmm0
+; AVX-NEXT:    vmovdqa 16(%rdx), %xmm6
+; AVX-NEXT:    vpextrb $5, %xmm0, %eax
+; AVX-NEXT:    vmovdqa (%rsi), %xmm1
+; AVX-NEXT:    vmovdqa 16(%rsi), %xmm5
+; AVX-NEXT:    vpextrb $5, %xmm1, %edx
 ; AVX-NEXT:    vmovd %edx, %xmm2
 ; AVX-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm3
-; AVX-NEXT:    vmovdqa (%rdi), %xmm6
-; AVX-NEXT:    vmovdqa 16(%rdi), %xmm2
-; AVX-NEXT:    vpextrb $6, %xmm6, %eax
+; AVX-NEXT:    vmovdqa (%rdi), %xmm2
+; AVX-NEXT:    vmovdqa 16(%rdi), %xmm7
+; AVX-NEXT:    vpextrb $6, %xmm2, %eax
 ; AVX-NEXT:    vpinsrb $2, %eax, %xmm3, %xmm3
-; AVX-NEXT:    vpextrb $6, %xmm5, %eax
+; AVX-NEXT:    vpextrb $6, %xmm1, %eax
 ; AVX-NEXT:    vpinsrb $3, %eax, %xmm3, %xmm3
-; AVX-NEXT:    vpextrb $6, %xmm4, %eax
+; AVX-NEXT:    vpextrb $6, %xmm0, %eax
 ; AVX-NEXT:    vpinsrb $4, %eax, %xmm3, %xmm3
-; AVX-NEXT:    vpextrb $7, %xmm6, %eax
+; AVX-NEXT:    vpextrb $7, %xmm2, %eax
 ; AVX-NEXT:    vpinsrb $5, %eax, %xmm3, %xmm3
-; AVX-NEXT:    vpextrb $7, %xmm5, %eax
+; AVX-NEXT:    vpextrb $7, %xmm1, %eax
 ; AVX-NEXT:    vpinsrb $6, %eax, %xmm3, %xmm3
-; AVX-NEXT:    vpextrb $7, %xmm4, %eax
+; AVX-NEXT:    vpextrb $7, %xmm0, %eax
 ; AVX-NEXT:    vpinsrb $7, %eax, %xmm3, %xmm3
-; AVX-NEXT:    vpextrb $8, %xmm6, %eax
+; AVX-NEXT:    vpextrb $8, %xmm2, %eax
 ; AVX-NEXT:    vpinsrb $8, %eax, %xmm3, %xmm3
-; AVX-NEXT:    vpextrb $8, %xmm5, %eax
+; AVX-NEXT:    vpextrb $8, %xmm1, %eax
 ; AVX-NEXT:    vpinsrb $9, %eax, %xmm3, %xmm3
-; AVX-NEXT:    vpextrb $8, %xmm4, %eax
+; AVX-NEXT:    vpextrb $8, %xmm0, %eax
 ; AVX-NEXT:    vpinsrb $10, %eax, %xmm3, %xmm3
-; AVX-NEXT:    vpextrb $9, %xmm6, %eax
+; AVX-NEXT:    vpextrb $9, %xmm2, %eax
 ; AVX-NEXT:    vpinsrb $11, %eax, %xmm3, %xmm3
-; AVX-NEXT:    vpextrb $9, %xmm5, %eax
+; AVX-NEXT:    vpextrb $9, %xmm1, %eax
 ; AVX-NEXT:    vpinsrb $12, %eax, %xmm3, %xmm3
-; AVX-NEXT:    vpextrb $9, %xmm4, %eax
+; AVX-NEXT:    vpextrb $9, %xmm0, %eax
 ; AVX-NEXT:    vpinsrb $13, %eax, %xmm3, %xmm3
-; AVX-NEXT:    vpextrb $10, %xmm6, %eax
+; AVX-NEXT:    vpextrb $10, %xmm2, %eax
 ; AVX-NEXT:    vpinsrb $14, %eax, %xmm3, %xmm3
-; AVX-NEXT:    vpextrb $10, %xmm5, %eax
+; AVX-NEXT:    vpextrb $10, %xmm1, %eax
 ; AVX-NEXT:    vpinsrb $15, %eax, %xmm3, %xmm3
-; AVX-NEXT:    vpextrb $11, %xmm6, %eax
-; AVX-NEXT:    vpextrb $10, %xmm4, %edx
-; AVX-NEXT:    vmovd %edx, %xmm7
-; AVX-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $11, %xmm5, %eax
-; AVX-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $11, %xmm4, %eax
-; AVX-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $12, %xmm6, %eax
-; AVX-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $12, %xmm5, %eax
-; AVX-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $12, %xmm4, %eax
-; AVX-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $13, %xmm6, %eax
-; AVX-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $13, %xmm5, %eax
-; AVX-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $13, %xmm4, %eax
-; AVX-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $14, %xmm6, %eax
-; AVX-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $14, %xmm5, %eax
-; AVX-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $14, %xmm4, %eax
-; AVX-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $15, %xmm6, %eax
-; AVX-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $15, %xmm5, %eax
-; AVX-NEXT:    vpinsrb $14, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $15, %xmm4, %eax
-; AVX-NEXT:    vpinsrb $15, %eax, %xmm7, %xmm7
-; AVX-NEXT:    vpextrb $11, %xmm2, %eax
-; AVX-NEXT:    vpextrb $10, %xmm0, %edx
+; AVX-NEXT:    vmovd %xmm5, %eax
+; AVX-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm4
+; AVX-NEXT:    vmovd %xmm6, %eax
+; AVX-NEXT:    vpinsrb $2, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $1, %xmm7, %eax
+; AVX-NEXT:    vpinsrb $3, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $1, %xmm5, %eax
+; AVX-NEXT:    vpinsrb $4, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $1, %xmm6, %eax
+; AVX-NEXT:    vpinsrb $5, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $2, %xmm7, %eax
+; AVX-NEXT:    vpinsrb $6, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $2, %xmm5, %eax
+; AVX-NEXT:    vpinsrb $7, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $2, %xmm6, %eax
+; AVX-NEXT:    vpinsrb $8, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $3, %xmm7, %eax
+; AVX-NEXT:    vpinsrb $9, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $3, %xmm5, %eax
+; AVX-NEXT:    vpinsrb $10, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $3, %xmm6, %eax
+; AVX-NEXT:    vpinsrb $11, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $4, %xmm7, %eax
+; AVX-NEXT:    vpinsrb $12, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $4, %xmm5, %eax
+; AVX-NEXT:    vpinsrb $13, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $4, %xmm6, %eax
+; AVX-NEXT:    vpinsrb $14, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $5, %xmm7, %eax
+; AVX-NEXT:    vpinsrb $15, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $11, %xmm7, %eax
+; AVX-NEXT:    vpextrb $10, %xmm6, %edx
 ; AVX-NEXT:    vmovd %edx, %xmm8
 ; AVX-NEXT:    vpinsrb $1, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX-NEXT:    vpextrb $11, %xmm5, %eax
 ; AVX-NEXT:    vpinsrb $2, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $11, %xmm0, %eax
+; AVX-NEXT:    vpextrb $11, %xmm6, %eax
 ; AVX-NEXT:    vpinsrb $3, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX-NEXT:    vpextrb $12, %xmm7, %eax
 ; AVX-NEXT:    vpinsrb $4, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX-NEXT:    vpextrb $12, %xmm5, %eax
 ; AVX-NEXT:    vpinsrb $5, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX-NEXT:    vpextrb $12, %xmm6, %eax
 ; AVX-NEXT:    vpinsrb $6, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX-NEXT:    vpextrb $13, %xmm7, %eax
 ; AVX-NEXT:    vpinsrb $7, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX-NEXT:    vpextrb $13, %xmm5, %eax
 ; AVX-NEXT:    vpinsrb $8, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX-NEXT:    vpextrb $13, %xmm6, %eax
 ; AVX-NEXT:    vpinsrb $9, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX-NEXT:    vpextrb $14, %xmm7, %eax
 ; AVX-NEXT:    vpinsrb $10, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX-NEXT:    vpextrb $14, %xmm5, %eax
 ; AVX-NEXT:    vpinsrb $11, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX-NEXT:    vpextrb $14, %xmm6, %eax
 ; AVX-NEXT:    vpinsrb $12, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX-NEXT:    vpextrb $15, %xmm7, %eax
 ; AVX-NEXT:    vpinsrb $13, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX-NEXT:    vpextrb $15, %xmm5, %eax
 ; AVX-NEXT:    vpinsrb $14, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX-NEXT:    vpextrb $15, %xmm6, %eax
 ; AVX-NEXT:    vpinsrb $15, %eax, %xmm8, %xmm8
-; AVX-NEXT:    vpextrb $5, %xmm0, %eax
-; AVX-NEXT:    vpextrb $5, %xmm1, %edx
+; AVX-NEXT:    vpextrb $5, %xmm6, %eax
+; AVX-NEXT:    vpextrb $5, %xmm5, %edx
 ; AVX-NEXT:    vmovd %edx, %xmm9
 ; AVX-NEXT:    vpinsrb $1, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vpextrb $6, %xmm2, %eax
+; AVX-NEXT:    vpextrb $6, %xmm7, %eax
 ; AVX-NEXT:    vpinsrb $2, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vpextrb $6, %xmm1, %eax
+; AVX-NEXT:    vpextrb $6, %xmm5, %eax
 ; AVX-NEXT:    vpinsrb $3, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vpextrb $6, %xmm0, %eax
+; AVX-NEXT:    vpextrb $6, %xmm6, %eax
 ; AVX-NEXT:    vpinsrb $4, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vpextrb $7, %xmm2, %eax
+; AVX-NEXT:    vpextrb $7, %xmm7, %eax
 ; AVX-NEXT:    vpinsrb $5, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vpextrb $7, %xmm1, %eax
+; AVX-NEXT:    vpextrb $7, %xmm5, %eax
 ; AVX-NEXT:    vpinsrb $6, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vpextrb $7, %xmm0, %eax
+; AVX-NEXT:    vpextrb $7, %xmm6, %eax
 ; AVX-NEXT:    vpinsrb $7, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vpextrb $8, %xmm2, %eax
+; AVX-NEXT:    vpextrb $8, %xmm7, %eax
 ; AVX-NEXT:    vpinsrb $8, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vpextrb $8, %xmm1, %eax
+; AVX-NEXT:    vpextrb $8, %xmm5, %eax
 ; AVX-NEXT:    vpinsrb $9, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vpextrb $8, %xmm0, %eax
+; AVX-NEXT:    vpextrb $8, %xmm6, %eax
 ; AVX-NEXT:    vpinsrb $10, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vpextrb $9, %xmm2, %eax
+; AVX-NEXT:    vpextrb $9, %xmm7, %eax
 ; AVX-NEXT:    vpinsrb $11, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vpextrb $9, %xmm1, %eax
+; AVX-NEXT:    vpextrb $9, %xmm5, %eax
 ; AVX-NEXT:    vpinsrb $12, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vpextrb $9, %xmm0, %eax
-; AVX-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vpextrb $10, %xmm2, %eax
-; AVX-NEXT:    vpinsrb $14, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vpextrb $10, %xmm1, %eax
-; AVX-NEXT:    vpinsrb $15, %eax, %xmm9, %xmm9
-; AVX-NEXT:    vmovd %xmm5, %eax
-; AVX-NEXT:    vpinsrb $1, %eax, %xmm6, %xmm10
-; AVX-NEXT:    vmovd %xmm4, %eax
-; AVX-NEXT:    vpinsrb $2, %eax, %xmm10, %xmm10
-; AVX-NEXT:    vpextrb $1, %xmm6, %eax
-; AVX-NEXT:    vpinsrb $3, %eax, %xmm10, %xmm10
-; AVX-NEXT:    vpextrb $1, %xmm5, %eax
-; AVX-NEXT:    vpinsrb $4, %eax, %xmm10, %xmm10
-; AVX-NEXT:    vpextrb $1, %xmm4, %eax
-; AVX-NEXT:    vpinsrb $5, %eax, %xmm10, %xmm10
-; AVX-NEXT:    vpextrb $2, %xmm6, %eax
-; AVX-NEXT:    vpinsrb $6, %eax, %xmm10, %xmm10
-; AVX-NEXT:    vpextrb $2, %xmm5, %eax
-; AVX-NEXT:    vpinsrb $7, %eax, %xmm10, %xmm10
-; AVX-NEXT:    vpextrb $2, %xmm4, %eax
-; AVX-NEXT:    vpinsrb $8, %eax, %xmm10, %xmm10
-; AVX-NEXT:    vpextrb $3, %xmm6, %eax
-; AVX-NEXT:    vpinsrb $9, %eax, %xmm10, %xmm10
-; AVX-NEXT:    vpextrb $3, %xmm5, %eax
-; AVX-NEXT:    vpinsrb $10, %eax, %xmm10, %xmm10
-; AVX-NEXT:    vpextrb $3, %xmm4, %eax
-; AVX-NEXT:    vpinsrb $11, %eax, %xmm10, %xmm10
-; AVX-NEXT:    vpextrb $4, %xmm6, %eax
-; AVX-NEXT:    vpinsrb $12, %eax, %xmm10, %xmm10
-; AVX-NEXT:    vpextrb $4, %xmm5, %eax
-; AVX-NEXT:    vpinsrb $13, %eax, %xmm10, %xmm5
-; AVX-NEXT:    vpextrb $4, %xmm4, %eax
-; AVX-NEXT:    vpinsrb $14, %eax, %xmm5, %xmm4
-; AVX-NEXT:    vpextrb $5, %xmm6, %eax
-; AVX-NEXT:    vpinsrb $15, %eax, %xmm4, %xmm4
+; AVX-NEXT:    vpextrb $9, %xmm6, %eax
+; AVX-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm6
+; AVX-NEXT:    vpextrb $10, %xmm7, %eax
+; AVX-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm6
+; AVX-NEXT:    vpextrb $10, %xmm5, %eax
+; AVX-NEXT:    vpinsrb $15, %eax, %xmm6, %xmm5
 ; AVX-NEXT:    vmovd %xmm1, %eax
-; AVX-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm5
+; AVX-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm6
 ; AVX-NEXT:    vmovd %xmm0, %eax
-; AVX-NEXT:    vpinsrb $2, %eax, %xmm5, %xmm5
+; AVX-NEXT:    vpinsrb $2, %eax, %xmm6, %xmm6
 ; AVX-NEXT:    vpextrb $1, %xmm2, %eax
-; AVX-NEXT:    vpinsrb $3, %eax, %xmm5, %xmm5
+; AVX-NEXT:    vpinsrb $3, %eax, %xmm6, %xmm6
 ; AVX-NEXT:    vpextrb $1, %xmm1, %eax
-; AVX-NEXT:    vpinsrb $4, %eax, %xmm5, %xmm5
+; AVX-NEXT:    vpinsrb $4, %eax, %xmm6, %xmm6
 ; AVX-NEXT:    vpextrb $1, %xmm0, %eax
-; AVX-NEXT:    vpinsrb $5, %eax, %xmm5, %xmm5
+; AVX-NEXT:    vpinsrb $5, %eax, %xmm6, %xmm6
 ; AVX-NEXT:    vpextrb $2, %xmm2, %eax
-; AVX-NEXT:    vpinsrb $6, %eax, %xmm5, %xmm5
+; AVX-NEXT:    vpinsrb $6, %eax, %xmm6, %xmm6
 ; AVX-NEXT:    vpextrb $2, %xmm1, %eax
-; AVX-NEXT:    vpinsrb $7, %eax, %xmm5, %xmm5
+; AVX-NEXT:    vpinsrb $7, %eax, %xmm6, %xmm6
 ; AVX-NEXT:    vpextrb $2, %xmm0, %eax
-; AVX-NEXT:    vpinsrb $8, %eax, %xmm5, %xmm5
+; AVX-NEXT:    vpinsrb $8, %eax, %xmm6, %xmm6
 ; AVX-NEXT:    vpextrb $3, %xmm2, %eax
-; AVX-NEXT:    vpinsrb $9, %eax, %xmm5, %xmm5
+; AVX-NEXT:    vpinsrb $9, %eax, %xmm6, %xmm6
 ; AVX-NEXT:    vpextrb $3, %xmm1, %eax
-; AVX-NEXT:    vpinsrb $10, %eax, %xmm5, %xmm5
+; AVX-NEXT:    vpinsrb $10, %eax, %xmm6, %xmm6
 ; AVX-NEXT:    vpextrb $3, %xmm0, %eax
-; AVX-NEXT:    vpinsrb $11, %eax, %xmm5, %xmm5
+; AVX-NEXT:    vpinsrb $11, %eax, %xmm6, %xmm6
 ; AVX-NEXT:    vpextrb $4, %xmm2, %eax
-; AVX-NEXT:    vpinsrb $12, %eax, %xmm5, %xmm5
+; AVX-NEXT:    vpinsrb $12, %eax, %xmm6, %xmm6
 ; AVX-NEXT:    vpextrb $4, %xmm1, %eax
-; AVX-NEXT:    vpinsrb $13, %eax, %xmm5, %xmm1
+; AVX-NEXT:    vpinsrb $13, %eax, %xmm6, %xmm6
 ; AVX-NEXT:    vpextrb $4, %xmm0, %eax
-; AVX-NEXT:    vpinsrb $14, %eax, %xmm1, %xmm0
+; AVX-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm6
 ; AVX-NEXT:    vpextrb $5, %xmm2, %eax
-; AVX-NEXT:    vpinsrb $15, %eax, %xmm0, %xmm0
-; AVX-NEXT:    vmovdqa %xmm0, 48(%rcx)
-; AVX-NEXT:    vmovdqa %xmm4, (%rcx)
-; AVX-NEXT:    vmovdqa %xmm9, 64(%rcx)
+; AVX-NEXT:    vpinsrb $15, %eax, %xmm6, %xmm6
+; AVX-NEXT:    vpextrb $11, %xmm2, %eax
+; AVX-NEXT:    vpextrb $10, %xmm0, %edx
+; AVX-NEXT:    vmovd %edx, %xmm7
+; AVX-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm7
+; AVX-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
+; AVX-NEXT:    vpextrb $11, %xmm0, %eax
+; AVX-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
+; AVX-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
+; AVX-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
+; AVX-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
+; AVX-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
+; AVX-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
+; AVX-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
+; AVX-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
+; AVX-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
+; AVX-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
+; AVX-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm2
+; AVX-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX-NEXT:    vpinsrb $14, %eax, %xmm2, %xmm1
+; AVX-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX-NEXT:    vpinsrb $15, %eax, %xmm1, %xmm0
+; AVX-NEXT:    vmovdqa %xmm0, 32(%rcx)
+; AVX-NEXT:    vmovdqa %xmm6, (%rcx)
+; AVX-NEXT:    vmovdqa %xmm5, 64(%rcx)
 ; AVX-NEXT:    vmovdqa %xmm8, 80(%rcx)
-; AVX-NEXT:    vmovdqa %xmm7, 32(%rcx)
+; AVX-NEXT:    vmovdqa %xmm4, 48(%rcx)
 ; AVX-NEXT:    vmovdqa %xmm3, 16(%rcx)
 ; AVX-NEXT:    retq
 ;
 ; AVX2-LABEL: store_i8_stride3_vf32:
 ; AVX2:       # %bb.0:
-; AVX2-NEXT:    vmovdqa (%rdx), %xmm4
-; AVX2-NEXT:    vmovdqa 16(%rdx), %xmm0
-; AVX2-NEXT:    vpextrb $5, %xmm4, %eax
-; AVX2-NEXT:    vmovdqa (%rsi), %xmm5
-; AVX2-NEXT:    vmovdqa 16(%rsi), %xmm1
-; AVX2-NEXT:    vpextrb $5, %xmm5, %edx
+; AVX2-NEXT:    vmovdqa (%rdx), %xmm0
+; AVX2-NEXT:    vmovdqa 16(%rdx), %xmm6
+; AVX2-NEXT:    vpextrb $5, %xmm0, %eax
+; AVX2-NEXT:    vmovdqa (%rsi), %xmm1
+; AVX2-NEXT:    vmovdqa 16(%rsi), %xmm5
+; AVX2-NEXT:    vpextrb $5, %xmm1, %edx
 ; AVX2-NEXT:    vmovd %edx, %xmm2
 ; AVX2-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm3
-; AVX2-NEXT:    vmovdqa (%rdi), %xmm6
-; AVX2-NEXT:    vmovdqa 16(%rdi), %xmm2
-; AVX2-NEXT:    vpextrb $6, %xmm6, %eax
+; AVX2-NEXT:    vmovdqa (%rdi), %xmm2
+; AVX2-NEXT:    vmovdqa 16(%rdi), %xmm7
+; AVX2-NEXT:    vpextrb $6, %xmm2, %eax
 ; AVX2-NEXT:    vpinsrb $2, %eax, %xmm3, %xmm3
-; AVX2-NEXT:    vpextrb $6, %xmm5, %eax
+; AVX2-NEXT:    vpextrb $6, %xmm1, %eax
 ; AVX2-NEXT:    vpinsrb $3, %eax, %xmm3, %xmm3
-; AVX2-NEXT:    vpextrb $6, %xmm4, %eax
+; AVX2-NEXT:    vpextrb $6, %xmm0, %eax
 ; AVX2-NEXT:    vpinsrb $4, %eax, %xmm3, %xmm3
-; AVX2-NEXT:    vpextrb $7, %xmm6, %eax
+; AVX2-NEXT:    vpextrb $7, %xmm2, %eax
 ; AVX2-NEXT:    vpinsrb $5, %eax, %xmm3, %xmm3
-; AVX2-NEXT:    vpextrb $7, %xmm5, %eax
+; AVX2-NEXT:    vpextrb $7, %xmm1, %eax
 ; AVX2-NEXT:    vpinsrb $6, %eax, %xmm3, %xmm3
-; AVX2-NEXT:    vpextrb $7, %xmm4, %eax
+; AVX2-NEXT:    vpextrb $7, %xmm0, %eax
 ; AVX2-NEXT:    vpinsrb $7, %eax, %xmm3, %xmm3
-; AVX2-NEXT:    vpextrb $8, %xmm6, %eax
+; AVX2-NEXT:    vpextrb $8, %xmm2, %eax
 ; AVX2-NEXT:    vpinsrb $8, %eax, %xmm3, %xmm3
-; AVX2-NEXT:    vpextrb $8, %xmm5, %eax
+; AVX2-NEXT:    vpextrb $8, %xmm1, %eax
 ; AVX2-NEXT:    vpinsrb $9, %eax, %xmm3, %xmm3
-; AVX2-NEXT:    vpextrb $8, %xmm4, %eax
+; AVX2-NEXT:    vpextrb $8, %xmm0, %eax
 ; AVX2-NEXT:    vpinsrb $10, %eax, %xmm3, %xmm3
-; AVX2-NEXT:    vpextrb $9, %xmm6, %eax
+; AVX2-NEXT:    vpextrb $9, %xmm2, %eax
 ; AVX2-NEXT:    vpinsrb $11, %eax, %xmm3, %xmm3
-; AVX2-NEXT:    vpextrb $9, %xmm5, %eax
+; AVX2-NEXT:    vpextrb $9, %xmm1, %eax
 ; AVX2-NEXT:    vpinsrb $12, %eax, %xmm3, %xmm3
-; AVX2-NEXT:    vpextrb $9, %xmm4, %eax
+; AVX2-NEXT:    vpextrb $9, %xmm0, %eax
 ; AVX2-NEXT:    vpinsrb $13, %eax, %xmm3, %xmm3
-; AVX2-NEXT:    vpextrb $10, %xmm6, %eax
+; AVX2-NEXT:    vpextrb $10, %xmm2, %eax
 ; AVX2-NEXT:    vpinsrb $14, %eax, %xmm3, %xmm3
-; AVX2-NEXT:    vpextrb $10, %xmm5, %eax
+; AVX2-NEXT:    vpextrb $10, %xmm1, %eax
 ; AVX2-NEXT:    vpinsrb $15, %eax, %xmm3, %xmm3
-; AVX2-NEXT:    vpextrb $11, %xmm6, %eax
-; AVX2-NEXT:    vpextrb $10, %xmm4, %edx
-; AVX2-NEXT:    vmovd %edx, %xmm7
-; AVX2-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $11, %xmm5, %eax
-; AVX2-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $11, %xmm4, %eax
-; AVX2-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $12, %xmm6, %eax
-; AVX2-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $12, %xmm5, %eax
-; AVX2-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $12, %xmm4, %eax
-; AVX2-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $13, %xmm6, %eax
-; AVX2-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $13, %xmm5, %eax
-; AVX2-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $13, %xmm4, %eax
-; AVX2-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $14, %xmm6, %eax
-; AVX2-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $14, %xmm5, %eax
-; AVX2-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $14, %xmm4, %eax
-; AVX2-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $15, %xmm6, %eax
-; AVX2-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $15, %xmm5, %eax
-; AVX2-NEXT:    vpinsrb $14, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $15, %xmm4, %eax
-; AVX2-NEXT:    vpinsrb $15, %eax, %xmm7, %xmm7
-; AVX2-NEXT:    vpextrb $11, %xmm2, %eax
-; AVX2-NEXT:    vpextrb $10, %xmm0, %edx
+; AVX2-NEXT:    vmovd %xmm5, %eax
+; AVX2-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm4
+; AVX2-NEXT:    vmovd %xmm6, %eax
+; AVX2-NEXT:    vpinsrb $2, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $1, %xmm7, %eax
+; AVX2-NEXT:    vpinsrb $3, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $1, %xmm5, %eax
+; AVX2-NEXT:    vpinsrb $4, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $1, %xmm6, %eax
+; AVX2-NEXT:    vpinsrb $5, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $2, %xmm7, %eax
+; AVX2-NEXT:    vpinsrb $6, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $2, %xmm5, %eax
+; AVX2-NEXT:    vpinsrb $7, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $2, %xmm6, %eax
+; AVX2-NEXT:    vpinsrb $8, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $3, %xmm7, %eax
+; AVX2-NEXT:    vpinsrb $9, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $3, %xmm5, %eax
+; AVX2-NEXT:    vpinsrb $10, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $3, %xmm6, %eax
+; AVX2-NEXT:    vpinsrb $11, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $4, %xmm7, %eax
+; AVX2-NEXT:    vpinsrb $12, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $4, %xmm5, %eax
+; AVX2-NEXT:    vpinsrb $13, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $4, %xmm6, %eax
+; AVX2-NEXT:    vpinsrb $14, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $5, %xmm7, %eax
+; AVX2-NEXT:    vpinsrb $15, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $11, %xmm7, %eax
+; AVX2-NEXT:    vpextrb $10, %xmm6, %edx
 ; AVX2-NEXT:    vmovd %edx, %xmm8
 ; AVX2-NEXT:    vpinsrb $1, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX2-NEXT:    vpextrb $11, %xmm5, %eax
 ; AVX2-NEXT:    vpinsrb $2, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $11, %xmm0, %eax
+; AVX2-NEXT:    vpextrb $11, %xmm6, %eax
 ; AVX2-NEXT:    vpinsrb $3, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX2-NEXT:    vpextrb $12, %xmm7, %eax
 ; AVX2-NEXT:    vpinsrb $4, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX2-NEXT:    vpextrb $12, %xmm5, %eax
 ; AVX2-NEXT:    vpinsrb $5, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX2-NEXT:    vpextrb $12, %xmm6, %eax
 ; AVX2-NEXT:    vpinsrb $6, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX2-NEXT:    vpextrb $13, %xmm7, %eax
 ; AVX2-NEXT:    vpinsrb $7, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX2-NEXT:    vpextrb $13, %xmm5, %eax
 ; AVX2-NEXT:    vpinsrb $8, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX2-NEXT:    vpextrb $13, %xmm6, %eax
 ; AVX2-NEXT:    vpinsrb $9, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX2-NEXT:    vpextrb $14, %xmm7, %eax
 ; AVX2-NEXT:    vpinsrb $10, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX2-NEXT:    vpextrb $14, %xmm5, %eax
 ; AVX2-NEXT:    vpinsrb $11, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX2-NEXT:    vpextrb $14, %xmm6, %eax
 ; AVX2-NEXT:    vpinsrb $12, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX2-NEXT:    vpextrb $15, %xmm7, %eax
 ; AVX2-NEXT:    vpinsrb $13, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX2-NEXT:    vpextrb $15, %xmm5, %eax
 ; AVX2-NEXT:    vpinsrb $14, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX2-NEXT:    vpextrb $15, %xmm6, %eax
 ; AVX2-NEXT:    vpinsrb $15, %eax, %xmm8, %xmm8
-; AVX2-NEXT:    vpextrb $5, %xmm0, %eax
-; AVX2-NEXT:    vpextrb $5, %xmm1, %edx
+; AVX2-NEXT:    vpextrb $5, %xmm6, %eax
+; AVX2-NEXT:    vpextrb $5, %xmm5, %edx
 ; AVX2-NEXT:    vmovd %edx, %xmm9
 ; AVX2-NEXT:    vpinsrb $1, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vpextrb $6, %xmm2, %eax
+; AVX2-NEXT:    vpextrb $6, %xmm7, %eax
 ; AVX2-NEXT:    vpinsrb $2, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vpextrb $6, %xmm1, %eax
+; AVX2-NEXT:    vpextrb $6, %xmm5, %eax
 ; AVX2-NEXT:    vpinsrb $3, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vpextrb $6, %xmm0, %eax
+; AVX2-NEXT:    vpextrb $6, %xmm6, %eax
 ; AVX2-NEXT:    vpinsrb $4, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vpextrb $7, %xmm2, %eax
+; AVX2-NEXT:    vpextrb $7, %xmm7, %eax
 ; AVX2-NEXT:    vpinsrb $5, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vpextrb $7, %xmm1, %eax
+; AVX2-NEXT:    vpextrb $7, %xmm5, %eax
 ; AVX2-NEXT:    vpinsrb $6, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vpextrb $7, %xmm0, %eax
+; AVX2-NEXT:    vpextrb $7, %xmm6, %eax
 ; AVX2-NEXT:    vpinsrb $7, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vpextrb $8, %xmm2, %eax
+; AVX2-NEXT:    vpextrb $8, %xmm7, %eax
 ; AVX2-NEXT:    vpinsrb $8, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vpextrb $8, %xmm1, %eax
+; AVX2-NEXT:    vpextrb $8, %xmm5, %eax
 ; AVX2-NEXT:    vpinsrb $9, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vpextrb $8, %xmm0, %eax
+; AVX2-NEXT:    vpextrb $8, %xmm6, %eax
 ; AVX2-NEXT:    vpinsrb $10, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vpextrb $9, %xmm2, %eax
+; AVX2-NEXT:    vpextrb $9, %xmm7, %eax
 ; AVX2-NEXT:    vpinsrb $11, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vpextrb $9, %xmm1, %eax
+; AVX2-NEXT:    vpextrb $9, %xmm5, %eax
 ; AVX2-NEXT:    vpinsrb $12, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vpextrb $9, %xmm0, %eax
-; AVX2-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vpextrb $10, %xmm2, %eax
-; AVX2-NEXT:    vpinsrb $14, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vpextrb $10, %xmm1, %eax
-; AVX2-NEXT:    vpinsrb $15, %eax, %xmm9, %xmm9
-; AVX2-NEXT:    vmovd %xmm5, %eax
-; AVX2-NEXT:    vpinsrb $1, %eax, %xmm6, %xmm10
-; AVX2-NEXT:    vmovd %xmm4, %eax
-; AVX2-NEXT:    vpinsrb $2, %eax, %xmm10, %xmm10
-; AVX2-NEXT:    vpextrb $1, %xmm6, %eax
-; AVX2-NEXT:    vpinsrb $3, %eax, %xmm10, %xmm10
-; AVX2-NEXT:    vpextrb $1, %xmm5, %eax
-; AVX2-NEXT:    vpinsrb $4, %eax, %xmm10, %xmm10
-; AVX2-NEXT:    vpextrb $1, %xmm4, %eax
-; AVX2-NEXT:    vpinsrb $5, %eax, %xmm10, %xmm10
-; AVX2-NEXT:    vpextrb $2, %xmm6, %eax
-; AVX2-NEXT:    vpinsrb $6, %eax, %xmm10, %xmm10
-; AVX2-NEXT:    vpextrb $2, %xmm5, %eax
-; AVX2-NEXT:    vpinsrb $7, %eax, %xmm10, %xmm10
-; AVX2-NEXT:    vpextrb $2, %xmm4, %eax
-; AVX2-NEXT:    vpinsrb $8, %eax, %xmm10, %xmm10
-; AVX2-NEXT:    vpextrb $3, %xmm6, %eax
-; AVX2-NEXT:    vpinsrb $9, %eax, %xmm10, %xmm10
-; AVX2-NEXT:    vpextrb $3, %xmm5, %eax
-; AVX2-NEXT:    vpinsrb $10, %eax, %xmm10, %xmm10
-; AVX2-NEXT:    vpextrb $3, %xmm4, %eax
-; AVX2-NEXT:    vpinsrb $11, %eax, %xmm10, %xmm10
-; AVX2-NEXT:    vpextrb $4, %xmm6, %eax
-; AVX2-NEXT:    vpinsrb $12, %eax, %xmm10, %xmm10
-; AVX2-NEXT:    vpextrb $4, %xmm5, %eax
-; AVX2-NEXT:    vpinsrb $13, %eax, %xmm10, %xmm5
-; AVX2-NEXT:    vpextrb $4, %xmm4, %eax
-; AVX2-NEXT:    vpinsrb $14, %eax, %xmm5, %xmm4
-; AVX2-NEXT:    vpextrb $5, %xmm6, %eax
-; AVX2-NEXT:    vpinsrb $15, %eax, %xmm4, %xmm4
+; AVX2-NEXT:    vpextrb $9, %xmm6, %eax
+; AVX2-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm6
+; AVX2-NEXT:    vpextrb $10, %xmm7, %eax
+; AVX2-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm6
+; AVX2-NEXT:    vpextrb $10, %xmm5, %eax
+; AVX2-NEXT:    vpinsrb $15, %eax, %xmm6, %xmm5
 ; AVX2-NEXT:    vmovd %xmm1, %eax
-; AVX2-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm5
+; AVX2-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm6
 ; AVX2-NEXT:    vmovd %xmm0, %eax
-; AVX2-NEXT:    vpinsrb $2, %eax, %xmm5, %xmm5
+; AVX2-NEXT:    vpinsrb $2, %eax, %xmm6, %xmm6
 ; AVX2-NEXT:    vpextrb $1, %xmm2, %eax
-; AVX2-NEXT:    vpinsrb $3, %eax, %xmm5, %xmm5
+; AVX2-NEXT:    vpinsrb $3, %eax, %xmm6, %xmm6
 ; AVX2-NEXT:    vpextrb $1, %xmm1, %eax
-; AVX2-NEXT:    vpinsrb $4, %eax, %xmm5, %xmm5
+; AVX2-NEXT:    vpinsrb $4, %eax, %xmm6, %xmm6
 ; AVX2-NEXT:    vpextrb $1, %xmm0, %eax
-; AVX2-NEXT:    vpinsrb $5, %eax, %xmm5, %xmm5
+; AVX2-NEXT:    vpinsrb $5, %eax, %xmm6, %xmm6
 ; AVX2-NEXT:    vpextrb $2, %xmm2, %eax
-; AVX2-NEXT:    vpinsrb $6, %eax, %xmm5, %xmm5
+; AVX2-NEXT:    vpinsrb $6, %eax, %xmm6, %xmm6
 ; AVX2-NEXT:    vpextrb $2, %xmm1, %eax
-; AVX2-NEXT:    vpinsrb $7, %eax, %xmm5, %xmm5
+; AVX2-NEXT:    vpinsrb $7, %eax, %xmm6, %xmm6
 ; AVX2-NEXT:    vpextrb $2, %xmm0, %eax
-; AVX2-NEXT:    vpinsrb $8, %eax, %xmm5, %xmm5
+; AVX2-NEXT:    vpinsrb $8, %eax, %xmm6, %xmm6
 ; AVX2-NEXT:    vpextrb $3, %xmm2, %eax
-; AVX2-NEXT:    vpinsrb $9, %eax, %xmm5, %xmm5
+; AVX2-NEXT:    vpinsrb $9, %eax, %xmm6, %xmm6
 ; AVX2-NEXT:    vpextrb $3, %xmm1, %eax
-; AVX2-NEXT:    vpinsrb $10, %eax, %xmm5, %xmm5
+; AVX2-NEXT:    vpinsrb $10, %eax, %xmm6, %xmm6
 ; AVX2-NEXT:    vpextrb $3, %xmm0, %eax
-; AVX2-NEXT:    vpinsrb $11, %eax, %xmm5, %xmm5
+; AVX2-NEXT:    vpinsrb $11, %eax, %xmm6, %xmm6
 ; AVX2-NEXT:    vpextrb $4, %xmm2, %eax
-; AVX2-NEXT:    vpinsrb $12, %eax, %xmm5, %xmm5
+; AVX2-NEXT:    vpinsrb $12, %eax, %xmm6, %xmm6
 ; AVX2-NEXT:    vpextrb $4, %xmm1, %eax
-; AVX2-NEXT:    vpinsrb $13, %eax, %xmm5, %xmm1
+; AVX2-NEXT:    vpinsrb $13, %eax, %xmm6, %xmm6
 ; AVX2-NEXT:    vpextrb $4, %xmm0, %eax
-; AVX2-NEXT:    vpinsrb $14, %eax, %xmm1, %xmm0
+; AVX2-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm6
 ; AVX2-NEXT:    vpextrb $5, %xmm2, %eax
-; AVX2-NEXT:    vpinsrb $15, %eax, %xmm0, %xmm0
-; AVX2-NEXT:    vmovdqa %xmm0, 48(%rcx)
-; AVX2-NEXT:    vmovdqa %xmm4, (%rcx)
-; AVX2-NEXT:    vmovdqa %xmm9, 64(%rcx)
+; AVX2-NEXT:    vpinsrb $15, %eax, %xmm6, %xmm6
+; AVX2-NEXT:    vpextrb $11, %xmm2, %eax
+; AVX2-NEXT:    vpextrb $10, %xmm0, %edx
+; AVX2-NEXT:    vmovd %edx, %xmm7
+; AVX2-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm7
+; AVX2-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX2-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
+; AVX2-NEXT:    vpextrb $11, %xmm0, %eax
+; AVX2-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
+; AVX2-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX2-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
+; AVX2-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX2-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
+; AVX2-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX2-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
+; AVX2-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX2-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
+; AVX2-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX2-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
+; AVX2-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX2-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
+; AVX2-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX2-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
+; AVX2-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX2-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
+; AVX2-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX2-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
+; AVX2-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX2-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm2
+; AVX2-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX2-NEXT:    vpinsrb $14, %eax, %xmm2, %xmm1
+; AVX2-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX2-NEXT:    vpinsrb $15, %eax, %xmm1, %xmm0
+; AVX2-NEXT:    vmovdqa %xmm0, 32(%rcx)
+; AVX2-NEXT:    vmovdqa %xmm6, (%rcx)
+; AVX2-NEXT:    vmovdqa %xmm5, 64(%rcx)
 ; AVX2-NEXT:    vmovdqa %xmm8, 80(%rcx)
-; AVX2-NEXT:    vmovdqa %xmm7, 32(%rcx)
+; AVX2-NEXT:    vmovdqa %xmm4, 48(%rcx)
 ; AVX2-NEXT:    vmovdqa %xmm3, 16(%rcx)
 ; AVX2-NEXT:    retq
 ;
 ; AVX2-FP-LABEL: store_i8_stride3_vf32:
 ; AVX2-FP:       # %bb.0:
-; AVX2-FP-NEXT:    vmovdqa (%rdx), %xmm4
-; AVX2-FP-NEXT:    vmovdqa 16(%rdx), %xmm0
-; AVX2-FP-NEXT:    vpextrb $5, %xmm4, %eax
-; AVX2-FP-NEXT:    vmovdqa (%rsi), %xmm5
-; AVX2-FP-NEXT:    vmovdqa 16(%rsi), %xmm1
-; AVX2-FP-NEXT:    vpextrb $5, %xmm5, %edx
+; AVX2-FP-NEXT:    vmovdqa (%rdx), %xmm0
+; AVX2-FP-NEXT:    vmovdqa 16(%rdx), %xmm6
+; AVX2-FP-NEXT:    vpextrb $5, %xmm0, %eax
+; AVX2-FP-NEXT:    vmovdqa (%rsi), %xmm1
+; AVX2-FP-NEXT:    vmovdqa 16(%rsi), %xmm5
+; AVX2-FP-NEXT:    vpextrb $5, %xmm1, %edx
 ; AVX2-FP-NEXT:    vmovd %edx, %xmm2
 ; AVX2-FP-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm3
-; AVX2-FP-NEXT:    vmovdqa (%rdi), %xmm6
-; AVX2-FP-NEXT:    vmovdqa 16(%rdi), %xmm2
-; AVX2-FP-NEXT:    vpextrb $6, %xmm6, %eax
+; AVX2-FP-NEXT:    vmovdqa (%rdi), %xmm2
+; AVX2-FP-NEXT:    vmovdqa 16(%rdi), %xmm7
+; AVX2-FP-NEXT:    vpextrb $6, %xmm2, %eax
 ; AVX2-FP-NEXT:    vpinsrb $2, %eax, %xmm3, %xmm3
-; AVX2-FP-NEXT:    vpextrb $6, %xmm5, %eax
+; AVX2-FP-NEXT:    vpextrb $6, %xmm1, %eax
 ; AVX2-FP-NEXT:    vpinsrb $3, %eax, %xmm3, %xmm3
-; AVX2-FP-NEXT:    vpextrb $6, %xmm4, %eax
+; AVX2-FP-NEXT:    vpextrb $6, %xmm0, %eax
 ; AVX2-FP-NEXT:    vpinsrb $4, %eax, %xmm3, %xmm3
-; AVX2-FP-NEXT:    vpextrb $7, %xmm6, %eax
+; AVX2-FP-NEXT:    vpextrb $7, %xmm2, %eax
 ; AVX2-FP-NEXT:    vpinsrb $5, %eax, %xmm3, %xmm3
-; AVX2-FP-NEXT:    vpextrb $7, %xmm5, %eax
+; AVX2-FP-NEXT:    vpextrb $7, %xmm1, %eax
 ; AVX2-FP-NEXT:    vpinsrb $6, %eax, %xmm3, %xmm3
-; AVX2-FP-NEXT:    vpextrb $7, %xmm4, %eax
+; AVX2-FP-NEXT:    vpextrb $7, %xmm0, %eax
 ; AVX2-FP-NEXT:    vpinsrb $7, %eax, %xmm3, %xmm3
-; AVX2-FP-NEXT:    vpextrb $8, %xmm6, %eax
+; AVX2-FP-NEXT:    vpextrb $8, %xmm2, %eax
 ; AVX2-FP-NEXT:    vpinsrb $8, %eax, %xmm3, %xmm3
-; AVX2-FP-NEXT:    vpextrb $8, %xmm5, %eax
+; AVX2-FP-NEXT:    vpextrb $8, %xmm1, %eax
 ; AVX2-FP-NEXT:    vpinsrb $9, %eax, %xmm3, %xmm3
-; AVX2-FP-NEXT:    vpextrb $8, %xmm4, %eax
+; AVX2-FP-NEXT:    vpextrb $8, %xmm0, %eax
 ; AVX2-FP-NEXT:    vpinsrb $10, %eax, %xmm3, %xmm3
-; AVX2-FP-NEXT:    vpextrb $9, %xmm6, %eax
+; AVX2-FP-NEXT:    vpextrb $9, %xmm2, %eax
 ; AVX2-FP-NEXT:    vpinsrb $11, %eax, %xmm3, %xmm3
-; AVX2-FP-NEXT:    vpextrb $9, %xmm5, %eax
+; AVX2-FP-NEXT:    vpextrb $9, %xmm1, %eax
 ; AVX2-FP-NEXT:    vpinsrb $12, %eax, %xmm3, %xmm3
-; AVX2-FP-NEXT:    vpextrb $9, %xmm4, %eax
+; AVX2-FP-NEXT:    vpextrb $9, %xmm0, %eax
 ; AVX2-FP-NEXT:    vpinsrb $13, %eax, %xmm3, %xmm3
-; AVX2-FP-NEXT:    vpextrb $10, %xmm6, %eax
+; AVX2-FP-NEXT:    vpextrb $10, %xmm2, %eax
 ; AVX2-FP-NEXT:    vpinsrb $14, %eax, %xmm3, %xmm3
-; AVX2-FP-NEXT:    vpextrb $10, %xmm5, %eax
+; AVX2-FP-NEXT:    vpextrb $10, %xmm1, %eax
 ; AVX2-FP-NEXT:    vpinsrb $15, %eax, %xmm3, %xmm3
-; AVX2-FP-NEXT:    vpextrb $11, %xmm6, %eax
-; AVX2-FP-NEXT:    vpextrb $10, %xmm4, %edx
-; AVX2-FP-NEXT:    vmovd %edx, %xmm7
-; AVX2-FP-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $11, %xmm5, %eax
-; AVX2-FP-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $11, %xmm4, %eax
-; AVX2-FP-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $12, %xmm6, %eax
-; AVX2-FP-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $12, %xmm5, %eax
-; AVX2-FP-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $12, %xmm4, %eax
-; AVX2-FP-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $13, %xmm6, %eax
-; AVX2-FP-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $13, %xmm5, %eax
-; AVX2-FP-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $13, %xmm4, %eax
-; AVX2-FP-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $14, %xmm6, %eax
-; AVX2-FP-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $14, %xmm5, %eax
-; AVX2-FP-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $14, %xmm4, %eax
-; AVX2-FP-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $15, %xmm6, %eax
-; AVX2-FP-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $15, %xmm5, %eax
-; AVX2-FP-NEXT:    vpinsrb $14, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $15, %xmm4, %eax
-; AVX2-FP-NEXT:    vpinsrb $15, %eax, %xmm7, %xmm7
-; AVX2-FP-NEXT:    vpextrb $11, %xmm2, %eax
-; AVX2-FP-NEXT:    vpextrb $10, %xmm0, %edx
+; AVX2-FP-NEXT:    vmovd %xmm5, %eax
+; AVX2-FP-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm4
+; AVX2-FP-NEXT:    vmovd %xmm6, %eax
+; AVX2-FP-NEXT:    vpinsrb $2, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $1, %xmm7, %eax
+; AVX2-FP-NEXT:    vpinsrb $3, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $1, %xmm5, %eax
+; AVX2-FP-NEXT:    vpinsrb $4, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $1, %xmm6, %eax
+; AVX2-FP-NEXT:    vpinsrb $5, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $2, %xmm7, %eax
+; AVX2-FP-NEXT:    vpinsrb $6, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $2, %xmm5, %eax
+; AVX2-FP-NEXT:    vpinsrb $7, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $2, %xmm6, %eax
+; AVX2-FP-NEXT:    vpinsrb $8, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $3, %xmm7, %eax
+; AVX2-FP-NEXT:    vpinsrb $9, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $3, %xmm5, %eax
+; AVX2-FP-NEXT:    vpinsrb $10, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $3, %xmm6, %eax
+; AVX2-FP-NEXT:    vpinsrb $11, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $4, %xmm7, %eax
+; AVX2-FP-NEXT:    vpinsrb $12, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $4, %xmm5, %eax
+; AVX2-FP-NEXT:    vpinsrb $13, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $4, %xmm6, %eax
+; AVX2-FP-NEXT:    vpinsrb $14, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $5, %xmm7, %eax
+; AVX2-FP-NEXT:    vpinsrb $15, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $11, %xmm7, %eax
+; AVX2-FP-NEXT:    vpextrb $10, %xmm6, %edx
 ; AVX2-FP-NEXT:    vmovd %edx, %xmm8
 ; AVX2-FP-NEXT:    vpinsrb $1, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX2-FP-NEXT:    vpextrb $11, %xmm5, %eax
 ; AVX2-FP-NEXT:    vpinsrb $2, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $11, %xmm0, %eax
+; AVX2-FP-NEXT:    vpextrb $11, %xmm6, %eax
 ; AVX2-FP-NEXT:    vpinsrb $3, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX2-FP-NEXT:    vpextrb $12, %xmm7, %eax
 ; AVX2-FP-NEXT:    vpinsrb $4, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX2-FP-NEXT:    vpextrb $12, %xmm5, %eax
 ; AVX2-FP-NEXT:    vpinsrb $5, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX2-FP-NEXT:    vpextrb $12, %xmm6, %eax
 ; AVX2-FP-NEXT:    vpinsrb $6, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX2-FP-NEXT:    vpextrb $13, %xmm7, %eax
 ; AVX2-FP-NEXT:    vpinsrb $7, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX2-FP-NEXT:    vpextrb $13, %xmm5, %eax
 ; AVX2-FP-NEXT:    vpinsrb $8, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX2-FP-NEXT:    vpextrb $13, %xmm6, %eax
 ; AVX2-FP-NEXT:    vpinsrb $9, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX2-FP-NEXT:    vpextrb $14, %xmm7, %eax
 ; AVX2-FP-NEXT:    vpinsrb $10, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX2-FP-NEXT:    vpextrb $14, %xmm5, %eax
 ; AVX2-FP-NEXT:    vpinsrb $11, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX2-FP-NEXT:    vpextrb $14, %xmm6, %eax
 ; AVX2-FP-NEXT:    vpinsrb $12, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX2-FP-NEXT:    vpextrb $15, %xmm7, %eax
 ; AVX2-FP-NEXT:    vpinsrb $13, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX2-FP-NEXT:    vpextrb $15, %xmm5, %eax
 ; AVX2-FP-NEXT:    vpinsrb $14, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX2-FP-NEXT:    vpextrb $15, %xmm6, %eax
 ; AVX2-FP-NEXT:    vpinsrb $15, %eax, %xmm8, %xmm8
-; AVX2-FP-NEXT:    vpextrb $5, %xmm0, %eax
-; AVX2-FP-NEXT:    vpextrb $5, %xmm1, %edx
+; AVX2-FP-NEXT:    vpextrb $5, %xmm6, %eax
+; AVX2-FP-NEXT:    vpextrb $5, %xmm5, %edx
 ; AVX2-FP-NEXT:    vmovd %edx, %xmm9
 ; AVX2-FP-NEXT:    vpinsrb $1, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vpextrb $6, %xmm2, %eax
+; AVX2-FP-NEXT:    vpextrb $6, %xmm7, %eax
 ; AVX2-FP-NEXT:    vpinsrb $2, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vpextrb $6, %xmm1, %eax
+; AVX2-FP-NEXT:    vpextrb $6, %xmm5, %eax
 ; AVX2-FP-NEXT:    vpinsrb $3, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vpextrb $6, %xmm0, %eax
+; AVX2-FP-NEXT:    vpextrb $6, %xmm6, %eax
 ; AVX2-FP-NEXT:    vpinsrb $4, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vpextrb $7, %xmm2, %eax
+; AVX2-FP-NEXT:    vpextrb $7, %xmm7, %eax
 ; AVX2-FP-NEXT:    vpinsrb $5, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vpextrb $7, %xmm1, %eax
+; AVX2-FP-NEXT:    vpextrb $7, %xmm5, %eax
 ; AVX2-FP-NEXT:    vpinsrb $6, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vpextrb $7, %xmm0, %eax
+; AVX2-FP-NEXT:    vpextrb $7, %xmm6, %eax
 ; AVX2-FP-NEXT:    vpinsrb $7, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vpextrb $8, %xmm2, %eax
+; AVX2-FP-NEXT:    vpextrb $8, %xmm7, %eax
 ; AVX2-FP-NEXT:    vpinsrb $8, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vpextrb $8, %xmm1, %eax
+; AVX2-FP-NEXT:    vpextrb $8, %xmm5, %eax
 ; AVX2-FP-NEXT:    vpinsrb $9, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vpextrb $8, %xmm0, %eax
+; AVX2-FP-NEXT:    vpextrb $8, %xmm6, %eax
 ; AVX2-FP-NEXT:    vpinsrb $10, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vpextrb $9, %xmm2, %eax
+; AVX2-FP-NEXT:    vpextrb $9, %xmm7, %eax
 ; AVX2-FP-NEXT:    vpinsrb $11, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vpextrb $9, %xmm1, %eax
+; AVX2-FP-NEXT:    vpextrb $9, %xmm5, %eax
 ; AVX2-FP-NEXT:    vpinsrb $12, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vpextrb $9, %xmm0, %eax
-; AVX2-FP-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vpextrb $10, %xmm2, %eax
-; AVX2-FP-NEXT:    vpinsrb $14, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vpextrb $10, %xmm1, %eax
-; AVX2-FP-NEXT:    vpinsrb $15, %eax, %xmm9, %xmm9
-; AVX2-FP-NEXT:    vmovd %xmm5, %eax
-; AVX2-FP-NEXT:    vpinsrb $1, %eax, %xmm6, %xmm10
-; AVX2-FP-NEXT:    vmovd %xmm4, %eax
-; AVX2-FP-NEXT:    vpinsrb $2, %eax, %xmm10, %xmm10
-; AVX2-FP-NEXT:    vpextrb $1, %xmm6, %eax
-; AVX2-FP-NEXT:    vpinsrb $3, %eax, %xmm10, %xmm10
-; AVX2-FP-NEXT:    vpextrb $1, %xmm5, %eax
-; AVX2-FP-NEXT:    vpinsrb $4, %eax, %xmm10, %xmm10
-; AVX2-FP-NEXT:    vpextrb $1, %xmm4, %eax
-; AVX2-FP-NEXT:    vpinsrb $5, %eax, %xmm10, %xmm10
-; AVX2-FP-NEXT:    vpextrb $2, %xmm6, %eax
-; AVX2-FP-NEXT:    vpinsrb $6, %eax, %xmm10, %xmm10
-; AVX2-FP-NEXT:    vpextrb $2, %xmm5, %eax
-; AVX2-FP-NEXT:    vpinsrb $7, %eax, %xmm10, %xmm10
-; AVX2-FP-NEXT:    vpextrb $2, %xmm4, %eax
-; AVX2-FP-NEXT:    vpinsrb $8, %eax, %xmm10, %xmm10
-; AVX2-FP-NEXT:    vpextrb $3, %xmm6, %eax
-; AVX2-FP-NEXT:    vpinsrb $9, %eax, %xmm10, %xmm10
-; AVX2-FP-NEXT:    vpextrb $3, %xmm5, %eax
-; AVX2-FP-NEXT:    vpinsrb $10, %eax, %xmm10, %xmm10
-; AVX2-FP-NEXT:    vpextrb $3, %xmm4, %eax
-; AVX2-FP-NEXT:    vpinsrb $11, %eax, %xmm10, %xmm10
-; AVX2-FP-NEXT:    vpextrb $4, %xmm6, %eax
-; AVX2-FP-NEXT:    vpinsrb $12, %eax, %xmm10, %xmm10
-; AVX2-FP-NEXT:    vpextrb $4, %xmm5, %eax
-; AVX2-FP-NEXT:    vpinsrb $13, %eax, %xmm10, %xmm5
-; AVX2-FP-NEXT:    vpextrb $4, %xmm4, %eax
-; AVX2-FP-NEXT:    vpinsrb $14, %eax, %xmm5, %xmm4
-; AVX2-FP-NEXT:    vpextrb $5, %xmm6, %eax
-; AVX2-FP-NEXT:    vpinsrb $15, %eax, %xmm4, %xmm4
+; AVX2-FP-NEXT:    vpextrb $9, %xmm6, %eax
+; AVX2-FP-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm6
+; AVX2-FP-NEXT:    vpextrb $10, %xmm7, %eax
+; AVX2-FP-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm6
+; AVX2-FP-NEXT:    vpextrb $10, %xmm5, %eax
+; AVX2-FP-NEXT:    vpinsrb $15, %eax, %xmm6, %xmm5
 ; AVX2-FP-NEXT:    vmovd %xmm1, %eax
-; AVX2-FP-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm5
+; AVX2-FP-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm6
 ; AVX2-FP-NEXT:    vmovd %xmm0, %eax
-; AVX2-FP-NEXT:    vpinsrb $2, %eax, %xmm5, %xmm5
+; AVX2-FP-NEXT:    vpinsrb $2, %eax, %xmm6, %xmm6
 ; AVX2-FP-NEXT:    vpextrb $1, %xmm2, %eax
-; AVX2-FP-NEXT:    vpinsrb $3, %eax, %xmm5, %xmm5
+; AVX2-FP-NEXT:    vpinsrb $3, %eax, %xmm6, %xmm6
 ; AVX2-FP-NEXT:    vpextrb $1, %xmm1, %eax
-; AVX2-FP-NEXT:    vpinsrb $4, %eax, %xmm5, %xmm5
+; AVX2-FP-NEXT:    vpinsrb $4, %eax, %xmm6, %xmm6
 ; AVX2-FP-NEXT:    vpextrb $1, %xmm0, %eax
-; AVX2-FP-NEXT:    vpinsrb $5, %eax, %xmm5, %xmm5
+; AVX2-FP-NEXT:    vpinsrb $5, %eax, %xmm6, %xmm6
 ; AVX2-FP-NEXT:    vpextrb $2, %xmm2, %eax
-; AVX2-FP-NEXT:    vpinsrb $6, %eax, %xmm5, %xmm5
+; AVX2-FP-NEXT:    vpinsrb $6, %eax, %xmm6, %xmm6
 ; AVX2-FP-NEXT:    vpextrb $2, %xmm1, %eax
-; AVX2-FP-NEXT:    vpinsrb $7, %eax, %xmm5, %xmm5
+; AVX2-FP-NEXT:    vpinsrb $7, %eax, %xmm6, %xmm6
 ; AVX2-FP-NEXT:    vpextrb $2, %xmm0, %eax
-; AVX2-FP-NEXT:    vpinsrb $8, %eax, %xmm5, %xmm5
+; AVX2-FP-NEXT:    vpinsrb $8, %eax, %xmm6, %xmm6
 ; AVX2-FP-NEXT:    vpextrb $3, %xmm2, %eax
-; AVX2-FP-NEXT:    vpinsrb $9, %eax, %xmm5, %xmm5
+; AVX2-FP-NEXT:    vpinsrb $9, %eax, %xmm6, %xmm6
 ; AVX2-FP-NEXT:    vpextrb $3, %xmm1, %eax
-; AVX2-FP-NEXT:    vpinsrb $10, %eax, %xmm5, %xmm5
+; AVX2-FP-NEXT:    vpinsrb $10, %eax, %xmm6, %xmm6
 ; AVX2-FP-NEXT:    vpextrb $3, %xmm0, %eax
-; AVX2-FP-NEXT:    vpinsrb $11, %eax, %xmm5, %xmm5
+; AVX2-FP-NEXT:    vpinsrb $11, %eax, %xmm6, %xmm6
 ; AVX2-FP-NEXT:    vpextrb $4, %xmm2, %eax
-; AVX2-FP-NEXT:    vpinsrb $12, %eax, %xmm5, %xmm5
+; AVX2-FP-NEXT:    vpinsrb $12, %eax, %xmm6, %xmm6
 ; AVX2-FP-NEXT:    vpextrb $4, %xmm1, %eax
-; AVX2-FP-NEXT:    vpinsrb $13, %eax, %xmm5, %xmm1
+; AVX2-FP-NEXT:    vpinsrb $13, %eax, %xmm6, %xmm6
 ; AVX2-FP-NEXT:    vpextrb $4, %xmm0, %eax
-; AVX2-FP-NEXT:    vpinsrb $14, %eax, %xmm1, %xmm0
+; AVX2-FP-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm6
 ; AVX2-FP-NEXT:    vpextrb $5, %xmm2, %eax
-; AVX2-FP-NEXT:    vpinsrb $15, %eax, %xmm0, %xmm0
-; AVX2-FP-NEXT:    vmovdqa %xmm0, 48(%rcx)
-; AVX2-FP-NEXT:    vmovdqa %xmm4, (%rcx)
-; AVX2-FP-NEXT:    vmovdqa %xmm9, 64(%rcx)
+; AVX2-FP-NEXT:    vpinsrb $15, %eax, %xmm6, %xmm6
+; AVX2-FP-NEXT:    vpextrb $11, %xmm2, %eax
+; AVX2-FP-NEXT:    vpextrb $10, %xmm0, %edx
+; AVX2-FP-NEXT:    vmovd %edx, %xmm7
+; AVX2-FP-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm7
+; AVX2-FP-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX2-FP-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
+; AVX2-FP-NEXT:    vpextrb $11, %xmm0, %eax
+; AVX2-FP-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
+; AVX2-FP-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX2-FP-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
+; AVX2-FP-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX2-FP-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
+; AVX2-FP-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX2-FP-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
+; AVX2-FP-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX2-FP-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
+; AVX2-FP-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX2-FP-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
+; AVX2-FP-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX2-FP-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
+; AVX2-FP-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX2-FP-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
+; AVX2-FP-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX2-FP-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
+; AVX2-FP-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX2-FP-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
+; AVX2-FP-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX2-FP-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm2
+; AVX2-FP-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX2-FP-NEXT:    vpinsrb $14, %eax, %xmm2, %xmm1
+; AVX2-FP-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX2-FP-NEXT:    vpinsrb $15, %eax, %xmm1, %xmm0
+; AVX2-FP-NEXT:    vmovdqa %xmm0, 32(%rcx)
+; AVX2-FP-NEXT:    vmovdqa %xmm6, (%rcx)
+; AVX2-FP-NEXT:    vmovdqa %xmm5, 64(%rcx)
 ; AVX2-FP-NEXT:    vmovdqa %xmm8, 80(%rcx)
-; AVX2-FP-NEXT:    vmovdqa %xmm7, 32(%rcx)
+; AVX2-FP-NEXT:    vmovdqa %xmm4, 48(%rcx)
 ; AVX2-FP-NEXT:    vmovdqa %xmm3, 16(%rcx)
 ; AVX2-FP-NEXT:    retq
 ;
 ; AVX2-FCP-LABEL: store_i8_stride3_vf32:
 ; AVX2-FCP:       # %bb.0:
-; AVX2-FCP-NEXT:    vmovdqa (%rdx), %xmm4
-; AVX2-FCP-NEXT:    vmovdqa 16(%rdx), %xmm0
-; AVX2-FCP-NEXT:    vpextrb $5, %xmm4, %eax
-; AVX2-FCP-NEXT:    vmovdqa (%rsi), %xmm5
-; AVX2-FCP-NEXT:    vmovdqa 16(%rsi), %xmm1
-; AVX2-FCP-NEXT:    vpextrb $5, %xmm5, %edx
+; AVX2-FCP-NEXT:    vmovdqa (%rdx), %xmm0
+; AVX2-FCP-NEXT:    vmovdqa 16(%rdx), %xmm6
+; AVX2-FCP-NEXT:    vpextrb $5, %xmm0, %eax
+; AVX2-FCP-NEXT:    vmovdqa (%rsi), %xmm1
+; AVX2-FCP-NEXT:    vmovdqa 16(%rsi), %xmm5
+; AVX2-FCP-NEXT:    vpextrb $5, %xmm1, %edx
 ; AVX2-FCP-NEXT:    vmovd %edx, %xmm2
 ; AVX2-FCP-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm3
-; AVX2-FCP-NEXT:    vmovdqa (%rdi), %xmm6
-; AVX2-FCP-NEXT:    vmovdqa 16(%rdi), %xmm2
-; AVX2-FCP-NEXT:    vpextrb $6, %xmm6, %eax
+; AVX2-FCP-NEXT:    vmovdqa (%rdi), %xmm2
+; AVX2-FCP-NEXT:    vmovdqa 16(%rdi), %xmm7
+; AVX2-FCP-NEXT:    vpextrb $6, %xmm2, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $2, %eax, %xmm3, %xmm3
-; AVX2-FCP-NEXT:    vpextrb $6, %xmm5, %eax
+; AVX2-FCP-NEXT:    vpextrb $6, %xmm1, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $3, %eax, %xmm3, %xmm3
-; AVX2-FCP-NEXT:    vpextrb $6, %xmm4, %eax
+; AVX2-FCP-NEXT:    vpextrb $6, %xmm0, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $4, %eax, %xmm3, %xmm3
-; AVX2-FCP-NEXT:    vpextrb $7, %xmm6, %eax
+; AVX2-FCP-NEXT:    vpextrb $7, %xmm2, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $5, %eax, %xmm3, %xmm3
-; AVX2-FCP-NEXT:    vpextrb $7, %xmm5, %eax
+; AVX2-FCP-NEXT:    vpextrb $7, %xmm1, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $6, %eax, %xmm3, %xmm3
-; AVX2-FCP-NEXT:    vpextrb $7, %xmm4, %eax
+; AVX2-FCP-NEXT:    vpextrb $7, %xmm0, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $7, %eax, %xmm3, %xmm3
-; AVX2-FCP-NEXT:    vpextrb $8, %xmm6, %eax
+; AVX2-FCP-NEXT:    vpextrb $8, %xmm2, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $8, %eax, %xmm3, %xmm3
-; AVX2-FCP-NEXT:    vpextrb $8, %xmm5, %eax
+; AVX2-FCP-NEXT:    vpextrb $8, %xmm1, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $9, %eax, %xmm3, %xmm3
-; AVX2-FCP-NEXT:    vpextrb $8, %xmm4, %eax
+; AVX2-FCP-NEXT:    vpextrb $8, %xmm0, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $10, %eax, %xmm3, %xmm3
-; AVX2-FCP-NEXT:    vpextrb $9, %xmm6, %eax
+; AVX2-FCP-NEXT:    vpextrb $9, %xmm2, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $11, %eax, %xmm3, %xmm3
-; AVX2-FCP-NEXT:    vpextrb $9, %xmm5, %eax
+; AVX2-FCP-NEXT:    vpextrb $9, %xmm1, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $12, %eax, %xmm3, %xmm3
-; AVX2-FCP-NEXT:    vpextrb $9, %xmm4, %eax
+; AVX2-FCP-NEXT:    vpextrb $9, %xmm0, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $13, %eax, %xmm3, %xmm3
-; AVX2-FCP-NEXT:    vpextrb $10, %xmm6, %eax
+; AVX2-FCP-NEXT:    vpextrb $10, %xmm2, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $14, %eax, %xmm3, %xmm3
-; AVX2-FCP-NEXT:    vpextrb $10, %xmm5, %eax
+; AVX2-FCP-NEXT:    vpextrb $10, %xmm1, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $15, %eax, %xmm3, %xmm3
-; AVX2-FCP-NEXT:    vpextrb $11, %xmm6, %eax
-; AVX2-FCP-NEXT:    vpextrb $10, %xmm4, %edx
-; AVX2-FCP-NEXT:    vmovd %edx, %xmm7
-; AVX2-FCP-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $11, %xmm5, %eax
-; AVX2-FCP-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $11, %xmm4, %eax
-; AVX2-FCP-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $12, %xmm6, %eax
-; AVX2-FCP-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $12, %xmm5, %eax
-; AVX2-FCP-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $12, %xmm4, %eax
-; AVX2-FCP-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $13, %xmm6, %eax
-; AVX2-FCP-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $13, %xmm5, %eax
-; AVX2-FCP-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $13, %xmm4, %eax
-; AVX2-FCP-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $14, %xmm6, %eax
-; AVX2-FCP-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $14, %xmm5, %eax
-; AVX2-FCP-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $14, %xmm4, %eax
-; AVX2-FCP-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $15, %xmm6, %eax
-; AVX2-FCP-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $15, %xmm5, %eax
-; AVX2-FCP-NEXT:    vpinsrb $14, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $15, %xmm4, %eax
-; AVX2-FCP-NEXT:    vpinsrb $15, %eax, %xmm7, %xmm7
-; AVX2-FCP-NEXT:    vpextrb $11, %xmm2, %eax
-; AVX2-FCP-NEXT:    vpextrb $10, %xmm0, %edx
+; AVX2-FCP-NEXT:    vmovd %xmm5, %eax
+; AVX2-FCP-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm4
+; AVX2-FCP-NEXT:    vmovd %xmm6, %eax
+; AVX2-FCP-NEXT:    vpinsrb $2, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $1, %xmm7, %eax
+; AVX2-FCP-NEXT:    vpinsrb $3, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $1, %xmm5, %eax
+; AVX2-FCP-NEXT:    vpinsrb $4, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $1, %xmm6, %eax
+; AVX2-FCP-NEXT:    vpinsrb $5, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $2, %xmm7, %eax
+; AVX2-FCP-NEXT:    vpinsrb $6, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $2, %xmm5, %eax
+; AVX2-FCP-NEXT:    vpinsrb $7, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $2, %xmm6, %eax
+; AVX2-FCP-NEXT:    vpinsrb $8, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $3, %xmm7, %eax
+; AVX2-FCP-NEXT:    vpinsrb $9, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $3, %xmm5, %eax
+; AVX2-FCP-NEXT:    vpinsrb $10, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $3, %xmm6, %eax
+; AVX2-FCP-NEXT:    vpinsrb $11, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $4, %xmm7, %eax
+; AVX2-FCP-NEXT:    vpinsrb $12, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $4, %xmm5, %eax
+; AVX2-FCP-NEXT:    vpinsrb $13, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $4, %xmm6, %eax
+; AVX2-FCP-NEXT:    vpinsrb $14, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $5, %xmm7, %eax
+; AVX2-FCP-NEXT:    vpinsrb $15, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $11, %xmm7, %eax
+; AVX2-FCP-NEXT:    vpextrb $10, %xmm6, %edx
 ; AVX2-FCP-NEXT:    vmovd %edx, %xmm8
 ; AVX2-FCP-NEXT:    vpinsrb $1, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX2-FCP-NEXT:    vpextrb $11, %xmm5, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $2, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $11, %xmm0, %eax
+; AVX2-FCP-NEXT:    vpextrb $11, %xmm6, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $3, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX2-FCP-NEXT:    vpextrb $12, %xmm7, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $4, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX2-FCP-NEXT:    vpextrb $12, %xmm5, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $5, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX2-FCP-NEXT:    vpextrb $12, %xmm6, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $6, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX2-FCP-NEXT:    vpextrb $13, %xmm7, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $7, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX2-FCP-NEXT:    vpextrb $13, %xmm5, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $8, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX2-FCP-NEXT:    vpextrb $13, %xmm6, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $9, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX2-FCP-NEXT:    vpextrb $14, %xmm7, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $10, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX2-FCP-NEXT:    vpextrb $14, %xmm5, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $11, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX2-FCP-NEXT:    vpextrb $14, %xmm6, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $12, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX2-FCP-NEXT:    vpextrb $15, %xmm7, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $13, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX2-FCP-NEXT:    vpextrb $15, %xmm5, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $14, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX2-FCP-NEXT:    vpextrb $15, %xmm6, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $15, %eax, %xmm8, %xmm8
-; AVX2-FCP-NEXT:    vpextrb $5, %xmm0, %eax
-; AVX2-FCP-NEXT:    vpextrb $5, %xmm1, %edx
+; AVX2-FCP-NEXT:    vpextrb $5, %xmm6, %eax
+; AVX2-FCP-NEXT:    vpextrb $5, %xmm5, %edx
 ; AVX2-FCP-NEXT:    vmovd %edx, %xmm9
 ; AVX2-FCP-NEXT:    vpinsrb $1, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vpextrb $6, %xmm2, %eax
+; AVX2-FCP-NEXT:    vpextrb $6, %xmm7, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $2, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vpextrb $6, %xmm1, %eax
+; AVX2-FCP-NEXT:    vpextrb $6, %xmm5, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $3, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vpextrb $6, %xmm0, %eax
+; AVX2-FCP-NEXT:    vpextrb $6, %xmm6, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $4, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vpextrb $7, %xmm2, %eax
+; AVX2-FCP-NEXT:    vpextrb $7, %xmm7, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $5, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vpextrb $7, %xmm1, %eax
+; AVX2-FCP-NEXT:    vpextrb $7, %xmm5, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $6, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vpextrb $7, %xmm0, %eax
+; AVX2-FCP-NEXT:    vpextrb $7, %xmm6, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $7, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vpextrb $8, %xmm2, %eax
+; AVX2-FCP-NEXT:    vpextrb $8, %xmm7, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $8, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vpextrb $8, %xmm1, %eax
+; AVX2-FCP-NEXT:    vpextrb $8, %xmm5, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $9, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vpextrb $8, %xmm0, %eax
+; AVX2-FCP-NEXT:    vpextrb $8, %xmm6, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $10, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vpextrb $9, %xmm2, %eax
+; AVX2-FCP-NEXT:    vpextrb $9, %xmm7, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $11, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vpextrb $9, %xmm1, %eax
+; AVX2-FCP-NEXT:    vpextrb $9, %xmm5, %eax
 ; AVX2-FCP-NEXT:    vpinsrb $12, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vpextrb $9, %xmm0, %eax
-; AVX2-FCP-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vpextrb $10, %xmm2, %eax
-; AVX2-FCP-NEXT:    vpinsrb $14, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vpextrb $10, %xmm1, %eax
-; AVX2-FCP-NEXT:    vpinsrb $15, %eax, %xmm9, %xmm9
-; AVX2-FCP-NEXT:    vmovd %xmm5, %eax
-; AVX2-FCP-NEXT:    vpinsrb $1, %eax, %xmm6, %xmm10
-; AVX2-FCP-NEXT:    vmovd %xmm4, %eax
-; AVX2-FCP-NEXT:    vpinsrb $2, %eax, %xmm10, %xmm10
-; AVX2-FCP-NEXT:    vpextrb $1, %xmm6, %eax
-; AVX2-FCP-NEXT:    vpinsrb $3, %eax, %xmm10, %xmm10
-; AVX2-FCP-NEXT:    vpextrb $1, %xmm5, %eax
-; AVX2-FCP-NEXT:    vpinsrb $4, %eax, %xmm10, %xmm10
-; AVX2-FCP-NEXT:    vpextrb $1, %xmm4, %eax
-; AVX2-FCP-NEXT:    vpinsrb $5, %eax, %xmm10, %xmm10
-; AVX2-FCP-NEXT:    vpextrb $2, %xmm6, %eax
-; AVX2-FCP-NEXT:    vpinsrb $6, %eax, %xmm10, %xmm10
-; AVX2-FCP-NEXT:    vpextrb $2, %xmm5, %eax
-; AVX2-FCP-NEXT:    vpinsrb $7, %eax, %xmm10, %xmm10
-; AVX2-FCP-NEXT:    vpextrb $2, %xmm4, %eax
-; AVX2-FCP-NEXT:    vpinsrb $8, %eax, %xmm10, %xmm10
-; AVX2-FCP-NEXT:    vpextrb $3, %xmm6, %eax
-; AVX2-FCP-NEXT:    vpinsrb $9, %eax, %xmm10, %xmm10
-; AVX2-FCP-NEXT:    vpextrb $3, %xmm5, %eax
-; AVX2-FCP-NEXT:    vpinsrb $10, %eax, %xmm10, %xmm10
-; AVX2-FCP-NEXT:    vpextrb $3, %xmm4, %eax
-; AVX2-FCP-NEXT:    vpinsrb $11, %eax, %xmm10, %xmm10
-; AVX2-FCP-NEXT:    vpextrb $4, %xmm6, %eax
-; AVX2-FCP-NEXT:    vpinsrb $12, %eax, %xmm10, %xmm10
-; AVX2-FCP-NEXT:    vpextrb $4, %xmm5, %eax
-; AVX2-FCP-NEXT:    vpinsrb $13, %eax, %xmm10, %xmm5
-; AVX2-FCP-NEXT:    vpextrb $4, %xmm4, %eax
-; AVX2-FCP-NEXT:    vpinsrb $14, %eax, %xmm5, %xmm4
-; AVX2-FCP-NEXT:    vpextrb $5, %xmm6, %eax
-; AVX2-FCP-NEXT:    vpinsrb $15, %eax, %xmm4, %xmm4
+; AVX2-FCP-NEXT:    vpextrb $9, %xmm6, %eax
+; AVX2-FCP-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm6
+; AVX2-FCP-NEXT:    vpextrb $10, %xmm7, %eax
+; AVX2-FCP-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm6
+; AVX2-FCP-NEXT:    vpextrb $10, %xmm5, %eax
+; AVX2-FCP-NEXT:    vpinsrb $15, %eax, %xmm6, %xmm5
 ; AVX2-FCP-NEXT:    vmovd %xmm1, %eax
-; AVX2-FCP-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm5
+; AVX2-FCP-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm6
 ; AVX2-FCP-NEXT:    vmovd %xmm0, %eax
-; AVX2-FCP-NEXT:    vpinsrb $2, %eax, %xmm5, %xmm5
+; AVX2-FCP-NEXT:    vpinsrb $2, %eax, %xmm6, %xmm6
 ; AVX2-FCP-NEXT:    vpextrb $1, %xmm2, %eax
-; AVX2-FCP-NEXT:    vpinsrb $3, %eax, %xmm5, %xmm5
+; AVX2-FCP-NEXT:    vpinsrb $3, %eax, %xmm6, %xmm6
 ; AVX2-FCP-NEXT:    vpextrb $1, %xmm1, %eax
-; AVX2-FCP-NEXT:    vpinsrb $4, %eax, %xmm5, %xmm5
+; AVX2-FCP-NEXT:    vpinsrb $4, %eax, %xmm6, %xmm6
 ; AVX2-FCP-NEXT:    vpextrb $1, %xmm0, %eax
-; AVX2-FCP-NEXT:    vpinsrb $5, %eax, %xmm5, %xmm5
+; AVX2-FCP-NEXT:    vpinsrb $5, %eax, %xmm6, %xmm6
 ; AVX2-FCP-NEXT:    vpextrb $2, %xmm2, %eax
-; AVX2-FCP-NEXT:    vpinsrb $6, %eax, %xmm5, %xmm5
+; AVX2-FCP-NEXT:    vpinsrb $6, %eax, %xmm6, %xmm6
 ; AVX2-FCP-NEXT:    vpextrb $2, %xmm1, %eax
-; AVX2-FCP-NEXT:    vpinsrb $7, %eax, %xmm5, %xmm5
+; AVX2-FCP-NEXT:    vpinsrb $7, %eax, %xmm6, %xmm6
 ; AVX2-FCP-NEXT:    vpextrb $2, %xmm0, %eax
-; AVX2-FCP-NEXT:    vpinsrb $8, %eax, %xmm5, %xmm5
+; AVX2-FCP-NEXT:    vpinsrb $8, %eax, %xmm6, %xmm6
 ; AVX2-FCP-NEXT:    vpextrb $3, %xmm2, %eax
-; AVX2-FCP-NEXT:    vpinsrb $9, %eax, %xmm5, %xmm5
+; AVX2-FCP-NEXT:    vpinsrb $9, %eax, %xmm6, %xmm6
 ; AVX2-FCP-NEXT:    vpextrb $3, %xmm1, %eax
-; AVX2-FCP-NEXT:    vpinsrb $10, %eax, %xmm5, %xmm5
+; AVX2-FCP-NEXT:    vpinsrb $10, %eax, %xmm6, %xmm6
 ; AVX2-FCP-NEXT:    vpextrb $3, %xmm0, %eax
-; AVX2-FCP-NEXT:    vpinsrb $11, %eax, %xmm5, %xmm5
+; AVX2-FCP-NEXT:    vpinsrb $11, %eax, %xmm6, %xmm6
 ; AVX2-FCP-NEXT:    vpextrb $4, %xmm2, %eax
-; AVX2-FCP-NEXT:    vpinsrb $12, %eax, %xmm5, %xmm5
+; AVX2-FCP-NEXT:    vpinsrb $12, %eax, %xmm6, %xmm6
 ; AVX2-FCP-NEXT:    vpextrb $4, %xmm1, %eax
-; AVX2-FCP-NEXT:    vpinsrb $13, %eax, %xmm5, %xmm1
+; AVX2-FCP-NEXT:    vpinsrb $13, %eax, %xmm6, %xmm6
 ; AVX2-FCP-NEXT:    vpextrb $4, %xmm0, %eax
-; AVX2-FCP-NEXT:    vpinsrb $14, %eax, %xmm1, %xmm0
+; AVX2-FCP-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm6
 ; AVX2-FCP-NEXT:    vpextrb $5, %xmm2, %eax
-; AVX2-FCP-NEXT:    vpinsrb $15, %eax, %xmm0, %xmm0
-; AVX2-FCP-NEXT:    vmovdqa %xmm0, 48(%rcx)
-; AVX2-FCP-NEXT:    vmovdqa %xmm4, (%rcx)
-; AVX2-FCP-NEXT:    vmovdqa %xmm9, 64(%rcx)
+; AVX2-FCP-NEXT:    vpinsrb $15, %eax, %xmm6, %xmm6
+; AVX2-FCP-NEXT:    vpextrb $11, %xmm2, %eax
+; AVX2-FCP-NEXT:    vpextrb $10, %xmm0, %edx
+; AVX2-FCP-NEXT:    vmovd %edx, %xmm7
+; AVX2-FCP-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm7
+; AVX2-FCP-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX2-FCP-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
+; AVX2-FCP-NEXT:    vpextrb $11, %xmm0, %eax
+; AVX2-FCP-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
+; AVX2-FCP-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX2-FCP-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
+; AVX2-FCP-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX2-FCP-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
+; AVX2-FCP-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX2-FCP-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
+; AVX2-FCP-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX2-FCP-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
+; AVX2-FCP-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX2-FCP-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
+; AVX2-FCP-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX2-FCP-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
+; AVX2-FCP-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX2-FCP-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
+; AVX2-FCP-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX2-FCP-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
+; AVX2-FCP-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX2-FCP-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
+; AVX2-FCP-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX2-FCP-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm2
+; AVX2-FCP-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX2-FCP-NEXT:    vpinsrb $14, %eax, %xmm2, %xmm1
+; AVX2-FCP-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX2-FCP-NEXT:    vpinsrb $15, %eax, %xmm1, %xmm0
+; AVX2-FCP-NEXT:    vmovdqa %xmm0, 32(%rcx)
+; AVX2-FCP-NEXT:    vmovdqa %xmm6, (%rcx)
+; AVX2-FCP-NEXT:    vmovdqa %xmm5, 64(%rcx)
 ; AVX2-FCP-NEXT:    vmovdqa %xmm8, 80(%rcx)
-; AVX2-FCP-NEXT:    vmovdqa %xmm7, 32(%rcx)
+; AVX2-FCP-NEXT:    vmovdqa %xmm4, 48(%rcx)
 ; AVX2-FCP-NEXT:    vmovdqa %xmm3, 16(%rcx)
 ; AVX2-FCP-NEXT:    retq
 ;
 ; AVX512-LABEL: store_i8_stride3_vf32:
 ; AVX512:       # %bb.0:
 ; AVX512-NEXT:    vmovdqa (%rdi), %xmm0
-; AVX512-NEXT:    vmovdqa 16(%rdi), %xmm4
-; AVX512-NEXT:    vpextrb $11, %xmm0, %eax
-; AVX512-NEXT:    vmovdqa (%rdx), %xmm1
-; AVX512-NEXT:    vmovdqa 16(%rdx), %xmm5
-; AVX512-NEXT:    vpextrb $10, %xmm1, %edx
-; AVX512-NEXT:    vmovd %edx, %xmm2
-; AVX512-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm3
-; AVX512-NEXT:    vmovdqa (%rsi), %xmm2
+; AVX512-NEXT:    vmovdqa 16(%rdi), %xmm5
+; AVX512-NEXT:    vmovdqa (%rsi), %xmm1
 ; AVX512-NEXT:    vmovdqa 16(%rsi), %xmm6
-; AVX512-NEXT:    vpextrb $11, %xmm2, %eax
+; AVX512-NEXT:    vmovd %xmm6, %eax
+; AVX512-NEXT:    vpinsrb $1, %eax, %xmm5, %xmm3
+; AVX512-NEXT:    vmovdqa (%rdx), %xmm2
+; AVX512-NEXT:    vmovdqa 16(%rdx), %xmm7
+; AVX512-NEXT:    vmovd %xmm7, %eax
 ; AVX512-NEXT:    vpinsrb $2, %eax, %xmm3, %xmm3
-; AVX512-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX512-NEXT:    vpextrb $1, %xmm5, %eax
 ; AVX512-NEXT:    vpinsrb $3, %eax, %xmm3, %xmm3
-; AVX512-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX512-NEXT:    vpextrb $1, %xmm6, %eax
 ; AVX512-NEXT:    vpinsrb $4, %eax, %xmm3, %xmm3
-; AVX512-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX512-NEXT:    vpextrb $1, %xmm7, %eax
 ; AVX512-NEXT:    vpinsrb $5, %eax, %xmm3, %xmm3
-; AVX512-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX512-NEXT:    vpextrb $2, %xmm5, %eax
 ; AVX512-NEXT:    vpinsrb $6, %eax, %xmm3, %xmm3
-; AVX512-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX512-NEXT:    vpextrb $2, %xmm6, %eax
 ; AVX512-NEXT:    vpinsrb $7, %eax, %xmm3, %xmm3
-; AVX512-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX512-NEXT:    vpextrb $2, %xmm7, %eax
 ; AVX512-NEXT:    vpinsrb $8, %eax, %xmm3, %xmm3
-; AVX512-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX512-NEXT:    vpextrb $3, %xmm5, %eax
 ; AVX512-NEXT:    vpinsrb $9, %eax, %xmm3, %xmm3
-; AVX512-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX512-NEXT:    vpextrb $3, %xmm6, %eax
 ; AVX512-NEXT:    vpinsrb $10, %eax, %xmm3, %xmm3
-; AVX512-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX512-NEXT:    vpextrb $3, %xmm7, %eax
 ; AVX512-NEXT:    vpinsrb $11, %eax, %xmm3, %xmm3
-; AVX512-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX512-NEXT:    vpextrb $4, %xmm5, %eax
 ; AVX512-NEXT:    vpinsrb $12, %eax, %xmm3, %xmm3
-; AVX512-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX512-NEXT:    vpextrb $4, %xmm6, %eax
 ; AVX512-NEXT:    vpinsrb $13, %eax, %xmm3, %xmm3
-; AVX512-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX512-NEXT:    vpextrb $4, %xmm7, %eax
 ; AVX512-NEXT:    vpinsrb $14, %eax, %xmm3, %xmm3
-; AVX512-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX512-NEXT:    vpextrb $5, %xmm5, %eax
 ; AVX512-NEXT:    vpinsrb $15, %eax, %xmm3, %xmm3
-; AVX512-NEXT:    vpextrb $5, %xmm1, %eax
-; AVX512-NEXT:    vpextrb $5, %xmm2, %edx
-; AVX512-NEXT:    vmovd %edx, %xmm7
-; AVX512-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm7
+; AVX512-NEXT:    vpextrb $5, %xmm2, %eax
+; AVX512-NEXT:    vpextrb $5, %xmm1, %edx
+; AVX512-NEXT:    vmovd %edx, %xmm4
+; AVX512-NEXT:    vpinsrb $1, %eax, %xmm4, %xmm4
 ; AVX512-NEXT:    vpextrb $6, %xmm0, %eax
-; AVX512-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
-; AVX512-NEXT:    vpextrb $6, %xmm2, %eax
-; AVX512-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
+; AVX512-NEXT:    vpinsrb $2, %eax, %xmm4, %xmm4
 ; AVX512-NEXT:    vpextrb $6, %xmm1, %eax
-; AVX512-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
+; AVX512-NEXT:    vpinsrb $3, %eax, %xmm4, %xmm4
+; AVX512-NEXT:    vpextrb $6, %xmm2, %eax
+; AVX512-NEXT:    vpinsrb $4, %eax, %xmm4, %xmm4
 ; AVX512-NEXT:    vpextrb $7, %xmm0, %eax
-; AVX512-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
-; AVX512-NEXT:    vpextrb $7, %xmm2, %eax
-; AVX512-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
+; AVX512-NEXT:    vpinsrb $5, %eax, %xmm4, %xmm4
 ; AVX512-NEXT:    vpextrb $7, %xmm1, %eax
-; AVX512-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
+; AVX512-NEXT:    vpinsrb $6, %eax, %xmm4, %xmm4
+; AVX512-NEXT:    vpextrb $7, %xmm2, %eax
+; AVX512-NEXT:    vpinsrb $7, %eax, %xmm4, %xmm4
 ; AVX512-NEXT:    vpextrb $8, %xmm0, %eax
-; AVX512-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
-; AVX512-NEXT:    vpextrb $8, %xmm2, %eax
-; AVX512-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
+; AVX512-NEXT:    vpinsrb $8, %eax, %xmm4, %xmm4
 ; AVX512-NEXT:    vpextrb $8, %xmm1, %eax
-; AVX512-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
+; AVX512-NEXT:    vpinsrb $9, %eax, %xmm4, %xmm4
+; AVX512-NEXT:    vpextrb $8, %xmm2, %eax
+; AVX512-NEXT:    vpinsrb $10, %eax, %xmm4, %xmm4
 ; AVX512-NEXT:    vpextrb $9, %xmm0, %eax
-; AVX512-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
-; AVX512-NEXT:    vpextrb $9, %xmm2, %eax
-; AVX512-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
+; AVX512-NEXT:    vpinsrb $11, %eax, %xmm4, %xmm4
 ; AVX512-NEXT:    vpextrb $9, %xmm1, %eax
-; AVX512-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm7
+; AVX512-NEXT:    vpinsrb $12, %eax, %xmm4, %xmm4
+; AVX512-NEXT:    vpextrb $9, %xmm2, %eax
+; AVX512-NEXT:    vpinsrb $13, %eax, %xmm4, %xmm4
 ; AVX512-NEXT:    vpextrb $10, %xmm0, %eax
-; AVX512-NEXT:    vpinsrb $14, %eax, %xmm7, %xmm7
-; AVX512-NEXT:    vpextrb $10, %xmm2, %eax
-; AVX512-NEXT:    vpinsrb $15, %eax, %xmm7, %xmm7
-; AVX512-NEXT:    vpextrb $11, %xmm4, %eax
-; AVX512-NEXT:    vpextrb $10, %xmm5, %edx
+; AVX512-NEXT:    vpinsrb $14, %eax, %xmm4, %xmm4
+; AVX512-NEXT:    vpextrb $10, %xmm1, %eax
+; AVX512-NEXT:    vpinsrb $15, %eax, %xmm4, %xmm4
+; AVX512-NEXT:    vpextrb $11, %xmm5, %eax
+; AVX512-NEXT:    vpextrb $10, %xmm7, %edx
 ; AVX512-NEXT:    vmovd %edx, %xmm8
 ; AVX512-NEXT:    vpinsrb $1, %eax, %xmm8, %xmm8
 ; AVX512-NEXT:    vpextrb $11, %xmm6, %eax
 ; AVX512-NEXT:    vpinsrb $2, %eax, %xmm8, %xmm8
-; AVX512-NEXT:    vpextrb $11, %xmm5, %eax
+; AVX512-NEXT:    vpextrb $11, %xmm7, %eax
 ; AVX512-NEXT:    vpinsrb $3, %eax, %xmm8, %xmm8
-; AVX512-NEXT:    vpextrb $12, %xmm4, %eax
+; AVX512-NEXT:    vpextrb $12, %xmm5, %eax
 ; AVX512-NEXT:    vpinsrb $4, %eax, %xmm8, %xmm8
 ; AVX512-NEXT:    vpextrb $12, %xmm6, %eax
 ; AVX512-NEXT:    vpinsrb $5, %eax, %xmm8, %xmm8
-; AVX512-NEXT:    vpextrb $12, %xmm5, %eax
+; AVX512-NEXT:    vpextrb $12, %xmm7, %eax
 ; AVX512-NEXT:    vpinsrb $6, %eax, %xmm8, %xmm8
-; AVX512-NEXT:    vpextrb $13, %xmm4, %eax
+; AVX512-NEXT:    vpextrb $13, %xmm5, %eax
 ; AVX512-NEXT:    vpinsrb $7, %eax, %xmm8, %xmm8
 ; AVX512-NEXT:    vpextrb $13, %xmm6, %eax
 ; AVX512-NEXT:    vpinsrb $8, %eax, %xmm8, %xmm8
-; AVX512-NEXT:    vpextrb $13, %xmm5, %eax
+; AVX512-NEXT:    vpextrb $13, %xmm7, %eax
 ; AVX512-NEXT:    vpinsrb $9, %eax, %xmm8, %xmm8
-; AVX512-NEXT:    vpextrb $14, %xmm4, %eax
+; AVX512-NEXT:    vpextrb $14, %xmm5, %eax
 ; AVX512-NEXT:    vpinsrb $10, %eax, %xmm8, %xmm8
 ; AVX512-NEXT:    vpextrb $14, %xmm6, %eax
 ; AVX512-NEXT:    vpinsrb $11, %eax, %xmm8, %xmm8
-; AVX512-NEXT:    vpextrb $14, %xmm5, %eax
+; AVX512-NEXT:    vpextrb $14, %xmm7, %eax
 ; AVX512-NEXT:    vpinsrb $12, %eax, %xmm8, %xmm8
-; AVX512-NEXT:    vpextrb $15, %xmm4, %eax
+; AVX512-NEXT:    vpextrb $15, %xmm5, %eax
 ; AVX512-NEXT:    vpinsrb $13, %eax, %xmm8, %xmm8
 ; AVX512-NEXT:    vpextrb $15, %xmm6, %eax
 ; AVX512-NEXT:    vpinsrb $14, %eax, %xmm8, %xmm8
-; AVX512-NEXT:    vpextrb $15, %xmm5, %eax
+; AVX512-NEXT:    vpextrb $15, %xmm7, %eax
 ; AVX512-NEXT:    vpinsrb $15, %eax, %xmm8, %xmm8
-; AVX512-NEXT:    vpextrb $5, %xmm5, %eax
+; AVX512-NEXT:    vpextrb $5, %xmm7, %eax
 ; AVX512-NEXT:    vpextrb $5, %xmm6, %edx
 ; AVX512-NEXT:    vmovd %edx, %xmm9
 ; AVX512-NEXT:    vpinsrb $1, %eax, %xmm9, %xmm9
-; AVX512-NEXT:    vpextrb $6, %xmm4, %eax
+; AVX512-NEXT:    vpextrb $6, %xmm5, %eax
 ; AVX512-NEXT:    vpinsrb $2, %eax, %xmm9, %xmm9
 ; AVX512-NEXT:    vpextrb $6, %xmm6, %eax
 ; AVX512-NEXT:    vpinsrb $3, %eax, %xmm9, %xmm9
-; AVX512-NEXT:    vpextrb $6, %xmm5, %eax
+; AVX512-NEXT:    vpextrb $6, %xmm7, %eax
 ; AVX512-NEXT:    vpinsrb $4, %eax, %xmm9, %xmm9
-; AVX512-NEXT:    vpextrb $7, %xmm4, %eax
+; AVX512-NEXT:    vpextrb $7, %xmm5, %eax
 ; AVX512-NEXT:    vpinsrb $5, %eax, %xmm9, %xmm9
 ; AVX512-NEXT:    vpextrb $7, %xmm6, %eax
 ; AVX512-NEXT:    vpinsrb $6, %eax, %xmm9, %xmm9
-; AVX512-NEXT:    vpextrb $7, %xmm5, %eax
+; AVX512-NEXT:    vpextrb $7, %xmm7, %eax
 ; AVX512-NEXT:    vpinsrb $7, %eax, %xmm9, %xmm9
-; AVX512-NEXT:    vpextrb $8, %xmm4, %eax
+; AVX512-NEXT:    vpextrb $8, %xmm5, %eax
 ; AVX512-NEXT:    vpinsrb $8, %eax, %xmm9, %xmm9
 ; AVX512-NEXT:    vpextrb $8, %xmm6, %eax
 ; AVX512-NEXT:    vpinsrb $9, %eax, %xmm9, %xmm9
-; AVX512-NEXT:    vpextrb $8, %xmm5, %eax
+; AVX512-NEXT:    vpextrb $8, %xmm7, %eax
 ; AVX512-NEXT:    vpinsrb $10, %eax, %xmm9, %xmm9
-; AVX512-NEXT:    vpextrb $9, %xmm4, %eax
+; AVX512-NEXT:    vpextrb $9, %xmm5, %eax
 ; AVX512-NEXT:    vpinsrb $11, %eax, %xmm9, %xmm9
 ; AVX512-NEXT:    vpextrb $9, %xmm6, %eax
 ; AVX512-NEXT:    vpinsrb $12, %eax, %xmm9, %xmm9
-; AVX512-NEXT:    vpextrb $9, %xmm5, %eax
-; AVX512-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm9
-; AVX512-NEXT:    vpextrb $10, %xmm4, %eax
-; AVX512-NEXT:    vpinsrb $14, %eax, %xmm9, %xmm9
+; AVX512-NEXT:    vpextrb $9, %xmm7, %eax
+; AVX512-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm7
+; AVX512-NEXT:    vpextrb $10, %xmm5, %eax
+; AVX512-NEXT:    vpinsrb $14, %eax, %xmm7, %xmm5
 ; AVX512-NEXT:    vpextrb $10, %xmm6, %eax
-; AVX512-NEXT:    vpinsrb $15, %eax, %xmm9, %xmm9
-; AVX512-NEXT:    vmovd %xmm6, %eax
-; AVX512-NEXT:    vpinsrb $1, %eax, %xmm4, %xmm10
-; AVX512-NEXT:    vmovd %xmm5, %eax
-; AVX512-NEXT:    vpinsrb $2, %eax, %xmm10, %xmm10
-; AVX512-NEXT:    vpextrb $1, %xmm4, %eax
-; AVX512-NEXT:    vpinsrb $3, %eax, %xmm10, %xmm10
-; AVX512-NEXT:    vpextrb $1, %xmm6, %eax
-; AVX512-NEXT:    vpinsrb $4, %eax, %xmm10, %xmm10
-; AVX512-NEXT:    vpextrb $1, %xmm5, %eax
-; AVX512-NEXT:    vpinsrb $5, %eax, %xmm10, %xmm10
-; AVX512-NEXT:    vpextrb $2, %xmm4, %eax
-; AVX512-NEXT:    vpinsrb $6, %eax, %xmm10, %xmm10
-; AVX512-NEXT:    vpextrb $2, %xmm6, %eax
-; AVX512-NEXT:    vpinsrb $7, %eax, %xmm10, %xmm10
-; AVX512-NEXT:    vpextrb $2, %xmm5, %eax
-; AVX512-NEXT:    vpinsrb $8, %eax, %xmm10, %xmm10
-; AVX512-NEXT:    vpextrb $3, %xmm4, %eax
-; AVX512-NEXT:    vpinsrb $9, %eax, %xmm10, %xmm10
-; AVX512-NEXT:    vpextrb $3, %xmm6, %eax
-; AVX512-NEXT:    vpinsrb $10, %eax, %xmm10, %xmm10
-; AVX512-NEXT:    vpextrb $3, %xmm5, %eax
-; AVX512-NEXT:    vpinsrb $11, %eax, %xmm10, %xmm10
-; AVX512-NEXT:    vpextrb $4, %xmm4, %eax
-; AVX512-NEXT:    vpinsrb $12, %eax, %xmm10, %xmm10
-; AVX512-NEXT:    vpextrb $4, %xmm6, %eax
-; AVX512-NEXT:    vpinsrb $13, %eax, %xmm10, %xmm6
-; AVX512-NEXT:    vpextrb $4, %xmm5, %eax
-; AVX512-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm5
-; AVX512-NEXT:    vpextrb $5, %xmm4, %eax
-; AVX512-NEXT:    vpinsrb $15, %eax, %xmm5, %xmm4
-; AVX512-NEXT:    vmovd %xmm2, %eax
-; AVX512-NEXT:    vpinsrb $1, %eax, %xmm0, %xmm5
+; AVX512-NEXT:    vpinsrb $15, %eax, %xmm5, %xmm5
+; AVX512-NEXT:    vpextrb $11, %xmm0, %eax
+; AVX512-NEXT:    vpextrb $10, %xmm2, %edx
+; AVX512-NEXT:    vmovd %edx, %xmm6
+; AVX512-NEXT:    vpinsrb $1, %eax, %xmm6, %xmm6
+; AVX512-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX512-NEXT:    vpinsrb $2, %eax, %xmm6, %xmm6
+; AVX512-NEXT:    vpextrb $11, %xmm2, %eax
+; AVX512-NEXT:    vpinsrb $3, %eax, %xmm6, %xmm6
+; AVX512-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX512-NEXT:    vpinsrb $4, %eax, %xmm6, %xmm6
+; AVX512-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX512-NEXT:    vpinsrb $5, %eax, %xmm6, %xmm6
+; AVX512-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX512-NEXT:    vpinsrb $6, %eax, %xmm6, %xmm6
+; AVX512-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX512-NEXT:    vpinsrb $7, %eax, %xmm6, %xmm6
+; AVX512-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX512-NEXT:    vpinsrb $8, %eax, %xmm6, %xmm6
+; AVX512-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX512-NEXT:    vpinsrb $9, %eax, %xmm6, %xmm6
+; AVX512-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX512-NEXT:    vpinsrb $10, %eax, %xmm6, %xmm6
+; AVX512-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX512-NEXT:    vpinsrb $11, %eax, %xmm6, %xmm6
+; AVX512-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX512-NEXT:    vpinsrb $12, %eax, %xmm6, %xmm6
+; AVX512-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX512-NEXT:    vpinsrb $13, %eax, %xmm6, %xmm6
+; AVX512-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX512-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm6
+; AVX512-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX512-NEXT:    vpinsrb $15, %eax, %xmm6, %xmm6
 ; AVX512-NEXT:    vmovd %xmm1, %eax
-; AVX512-NEXT:    vpinsrb $2, %eax, %xmm5, %xmm5
+; AVX512-NEXT:    vpinsrb $1, %eax, %xmm0, %xmm7
+; AVX512-NEXT:    vmovd %xmm2, %eax
+; AVX512-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
 ; AVX512-NEXT:    vpextrb $1, %xmm0, %eax
-; AVX512-NEXT:    vpinsrb $3, %eax, %xmm5, %xmm5
-; AVX512-NEXT:    vpextrb $1, %xmm2, %eax
-; AVX512-NEXT:    vpinsrb $4, %eax, %xmm5, %xmm5
+; AVX512-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
 ; AVX512-NEXT:    vpextrb $1, %xmm1, %eax
-; AVX512-NEXT:    vpinsrb $5, %eax, %xmm5, %xmm5
+; AVX512-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
+; AVX512-NEXT:    vpextrb $1, %xmm2, %eax
+; AVX512-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
 ; AVX512-NEXT:    vpextrb $2, %xmm0, %eax
-; AVX512-NEXT:    vpinsrb $6, %eax, %xmm5, %xmm5
-; AVX512-NEXT:    vpextrb $2, %xmm2, %eax
-; AVX512-NEXT:    vpinsrb $7, %eax, %xmm5, %xmm5
+; AVX512-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
 ; AVX512-NEXT:    vpextrb $2, %xmm1, %eax
-; AVX512-NEXT:    vpinsrb $8, %eax, %xmm5, %xmm5
+; AVX512-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
+; AVX512-NEXT:    vpextrb $2, %xmm2, %eax
+; AVX512-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
 ; AVX512-NEXT:    vpextrb $3, %xmm0, %eax
-; AVX512-NEXT:    vpinsrb $9, %eax, %xmm5, %xmm5
-; AVX512-NEXT:    vpextrb $3, %xmm2, %eax
-; AVX512-NEXT:    vpinsrb $10, %eax, %xmm5, %xmm5
+; AVX512-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
 ; AVX512-NEXT:    vpextrb $3, %xmm1, %eax
-; AVX512-NEXT:    vpinsrb $11, %eax, %xmm5, %xmm5
+; AVX512-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
+; AVX512-NEXT:    vpextrb $3, %xmm2, %eax
+; AVX512-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
 ; AVX512-NEXT:    vpextrb $4, %xmm0, %eax
-; AVX512-NEXT:    vpinsrb $12, %eax, %xmm5, %xmm5
-; AVX512-NEXT:    vpextrb $4, %xmm2, %eax
-; AVX512-NEXT:    vpinsrb $13, %eax, %xmm5, %xmm2
+; AVX512-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
 ; AVX512-NEXT:    vpextrb $4, %xmm1, %eax
-; AVX512-NEXT:    vpinsrb $14, %eax, %xmm2, %xmm1
+; AVX512-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm1
+; AVX512-NEXT:    vpextrb $4, %xmm2, %eax
+; AVX512-NEXT:    vpinsrb $14, %eax, %xmm1, %xmm1
 ; AVX512-NEXT:    vpextrb $5, %xmm0, %eax
 ; AVX512-NEXT:    vpinsrb $15, %eax, %xmm1, %xmm0
 ; AVX512-NEXT:    vmovdqa %xmm0, (%rcx)
-; AVX512-NEXT:    vmovdqa %xmm4, 48(%rcx)
-; AVX512-NEXT:    vmovdqa %xmm9, 64(%rcx)
+; AVX512-NEXT:    vmovdqa %xmm6, 32(%rcx)
+; AVX512-NEXT:    vmovdqa %xmm5, 64(%rcx)
 ; AVX512-NEXT:    vmovdqa %xmm8, 80(%rcx)
-; AVX512-NEXT:    vmovdqa %xmm7, 16(%rcx)
-; AVX512-NEXT:    vmovdqa %xmm3, 32(%rcx)
+; AVX512-NEXT:    vmovdqa %xmm4, 16(%rcx)
+; AVX512-NEXT:    vmovdqa %xmm3, 48(%rcx)
 ; AVX512-NEXT:    retq
 ;
 ; AVX512-FCP-LABEL: store_i8_stride3_vf32:
 ; AVX512-FCP:       # %bb.0:
 ; AVX512-FCP-NEXT:    vmovdqa (%rdi), %xmm0
-; AVX512-FCP-NEXT:    vmovdqa 16(%rdi), %xmm4
-; AVX512-FCP-NEXT:    vpextrb $11, %xmm0, %eax
-; AVX512-FCP-NEXT:    vmovdqa (%rdx), %xmm1
-; AVX512-FCP-NEXT:    vmovdqa 16(%rdx), %xmm5
-; AVX512-FCP-NEXT:    vpextrb $10, %xmm1, %edx
-; AVX512-FCP-NEXT:    vmovd %edx, %xmm2
-; AVX512-FCP-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm3
-; AVX512-FCP-NEXT:    vmovdqa (%rsi), %xmm2
+; AVX512-FCP-NEXT:    vmovdqa 16(%rdi), %xmm5
+; AVX512-FCP-NEXT:    vmovdqa (%rsi), %xmm1
 ; AVX512-FCP-NEXT:    vmovdqa 16(%rsi), %xmm6
-; AVX512-FCP-NEXT:    vpextrb $11, %xmm2, %eax
+; AVX512-FCP-NEXT:    vmovd %xmm6, %eax
+; AVX512-FCP-NEXT:    vpinsrb $1, %eax, %xmm5, %xmm3
+; AVX512-FCP-NEXT:    vmovdqa (%rdx), %xmm2
+; AVX512-FCP-NEXT:    vmovdqa 16(%rdx), %xmm7
+; AVX512-FCP-NEXT:    vmovd %xmm7, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $2, %eax, %xmm3, %xmm3
-; AVX512-FCP-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX512-FCP-NEXT:    vpextrb $1, %xmm5, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $3, %eax, %xmm3, %xmm3
-; AVX512-FCP-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX512-FCP-NEXT:    vpextrb $1, %xmm6, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $4, %eax, %xmm3, %xmm3
-; AVX512-FCP-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpextrb $1, %xmm7, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $5, %eax, %xmm3, %xmm3
-; AVX512-FCP-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX512-FCP-NEXT:    vpextrb $2, %xmm5, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $6, %eax, %xmm3, %xmm3
-; AVX512-FCP-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX512-FCP-NEXT:    vpextrb $2, %xmm6, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $7, %eax, %xmm3, %xmm3
-; AVX512-FCP-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpextrb $2, %xmm7, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $8, %eax, %xmm3, %xmm3
-; AVX512-FCP-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX512-FCP-NEXT:    vpextrb $3, %xmm5, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $9, %eax, %xmm3, %xmm3
-; AVX512-FCP-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX512-FCP-NEXT:    vpextrb $3, %xmm6, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $10, %eax, %xmm3, %xmm3
-; AVX512-FCP-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpextrb $3, %xmm7, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $11, %eax, %xmm3, %xmm3
-; AVX512-FCP-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX512-FCP-NEXT:    vpextrb $4, %xmm5, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $12, %eax, %xmm3, %xmm3
-; AVX512-FCP-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX512-FCP-NEXT:    vpextrb $4, %xmm6, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $13, %eax, %xmm3, %xmm3
-; AVX512-FCP-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpextrb $4, %xmm7, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $14, %eax, %xmm3, %xmm3
-; AVX512-FCP-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX512-FCP-NEXT:    vpextrb $5, %xmm5, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $15, %eax, %xmm3, %xmm3
-; AVX512-FCP-NEXT:    vpextrb $5, %xmm1, %eax
-; AVX512-FCP-NEXT:    vpextrb $5, %xmm2, %edx
-; AVX512-FCP-NEXT:    vmovd %edx, %xmm7
-; AVX512-FCP-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm7
+; AVX512-FCP-NEXT:    vpextrb $5, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpextrb $5, %xmm1, %edx
+; AVX512-FCP-NEXT:    vmovd %edx, %xmm4
+; AVX512-FCP-NEXT:    vpinsrb $1, %eax, %xmm4, %xmm4
 ; AVX512-FCP-NEXT:    vpextrb $6, %xmm0, %eax
-; AVX512-FCP-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
-; AVX512-FCP-NEXT:    vpextrb $6, %xmm2, %eax
-; AVX512-FCP-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
+; AVX512-FCP-NEXT:    vpinsrb $2, %eax, %xmm4, %xmm4
 ; AVX512-FCP-NEXT:    vpextrb $6, %xmm1, %eax
-; AVX512-FCP-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
+; AVX512-FCP-NEXT:    vpinsrb $3, %eax, %xmm4, %xmm4
+; AVX512-FCP-NEXT:    vpextrb $6, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpinsrb $4, %eax, %xmm4, %xmm4
 ; AVX512-FCP-NEXT:    vpextrb $7, %xmm0, %eax
-; AVX512-FCP-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
-; AVX512-FCP-NEXT:    vpextrb $7, %xmm2, %eax
-; AVX512-FCP-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
+; AVX512-FCP-NEXT:    vpinsrb $5, %eax, %xmm4, %xmm4
 ; AVX512-FCP-NEXT:    vpextrb $7, %xmm1, %eax
-; AVX512-FCP-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
+; AVX512-FCP-NEXT:    vpinsrb $6, %eax, %xmm4, %xmm4
+; AVX512-FCP-NEXT:    vpextrb $7, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpinsrb $7, %eax, %xmm4, %xmm4
 ; AVX512-FCP-NEXT:    vpextrb $8, %xmm0, %eax
-; AVX512-FCP-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
-; AVX512-FCP-NEXT:    vpextrb $8, %xmm2, %eax
-; AVX512-FCP-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
+; AVX512-FCP-NEXT:    vpinsrb $8, %eax, %xmm4, %xmm4
 ; AVX512-FCP-NEXT:    vpextrb $8, %xmm1, %eax
-; AVX512-FCP-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
+; AVX512-FCP-NEXT:    vpinsrb $9, %eax, %xmm4, %xmm4
+; AVX512-FCP-NEXT:    vpextrb $8, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpinsrb $10, %eax, %xmm4, %xmm4
 ; AVX512-FCP-NEXT:    vpextrb $9, %xmm0, %eax
-; AVX512-FCP-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
-; AVX512-FCP-NEXT:    vpextrb $9, %xmm2, %eax
-; AVX512-FCP-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
+; AVX512-FCP-NEXT:    vpinsrb $11, %eax, %xmm4, %xmm4
 ; AVX512-FCP-NEXT:    vpextrb $9, %xmm1, %eax
-; AVX512-FCP-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm7
+; AVX512-FCP-NEXT:    vpinsrb $12, %eax, %xmm4, %xmm4
+; AVX512-FCP-NEXT:    vpextrb $9, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpinsrb $13, %eax, %xmm4, %xmm4
 ; AVX512-FCP-NEXT:    vpextrb $10, %xmm0, %eax
-; AVX512-FCP-NEXT:    vpinsrb $14, %eax, %xmm7, %xmm7
-; AVX512-FCP-NEXT:    vpextrb $10, %xmm2, %eax
-; AVX512-FCP-NEXT:    vpinsrb $15, %eax, %xmm7, %xmm7
-; AVX512-FCP-NEXT:    vpextrb $11, %xmm4, %eax
-; AVX512-FCP-NEXT:    vpextrb $10, %xmm5, %edx
+; AVX512-FCP-NEXT:    vpinsrb $14, %eax, %xmm4, %xmm4
+; AVX512-FCP-NEXT:    vpextrb $10, %xmm1, %eax
+; AVX512-FCP-NEXT:    vpinsrb $15, %eax, %xmm4, %xmm4
+; AVX512-FCP-NEXT:    vpextrb $11, %xmm5, %eax
+; AVX512-FCP-NEXT:    vpextrb $10, %xmm7, %edx
 ; AVX512-FCP-NEXT:    vmovd %edx, %xmm8
 ; AVX512-FCP-NEXT:    vpinsrb $1, %eax, %xmm8, %xmm8
 ; AVX512-FCP-NEXT:    vpextrb $11, %xmm6, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $2, %eax, %xmm8, %xmm8
-; AVX512-FCP-NEXT:    vpextrb $11, %xmm5, %eax
+; AVX512-FCP-NEXT:    vpextrb $11, %xmm7, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $3, %eax, %xmm8, %xmm8
-; AVX512-FCP-NEXT:    vpextrb $12, %xmm4, %eax
+; AVX512-FCP-NEXT:    vpextrb $12, %xmm5, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $4, %eax, %xmm8, %xmm8
 ; AVX512-FCP-NEXT:    vpextrb $12, %xmm6, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $5, %eax, %xmm8, %xmm8
-; AVX512-FCP-NEXT:    vpextrb $12, %xmm5, %eax
+; AVX512-FCP-NEXT:    vpextrb $12, %xmm7, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $6, %eax, %xmm8, %xmm8
-; AVX512-FCP-NEXT:    vpextrb $13, %xmm4, %eax
+; AVX512-FCP-NEXT:    vpextrb $13, %xmm5, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $7, %eax, %xmm8, %xmm8
 ; AVX512-FCP-NEXT:    vpextrb $13, %xmm6, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $8, %eax, %xmm8, %xmm8
-; AVX512-FCP-NEXT:    vpextrb $13, %xmm5, %eax
+; AVX512-FCP-NEXT:    vpextrb $13, %xmm7, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $9, %eax, %xmm8, %xmm8
-; AVX512-FCP-NEXT:    vpextrb $14, %xmm4, %eax
+; AVX512-FCP-NEXT:    vpextrb $14, %xmm5, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $10, %eax, %xmm8, %xmm8
 ; AVX512-FCP-NEXT:    vpextrb $14, %xmm6, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $11, %eax, %xmm8, %xmm8
-; AVX512-FCP-NEXT:    vpextrb $14, %xmm5, %eax
+; AVX512-FCP-NEXT:    vpextrb $14, %xmm7, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $12, %eax, %xmm8, %xmm8
-; AVX512-FCP-NEXT:    vpextrb $15, %xmm4, %eax
+; AVX512-FCP-NEXT:    vpextrb $15, %xmm5, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $13, %eax, %xmm8, %xmm8
 ; AVX512-FCP-NEXT:    vpextrb $15, %xmm6, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $14, %eax, %xmm8, %xmm8
-; AVX512-FCP-NEXT:    vpextrb $15, %xmm5, %eax
+; AVX512-FCP-NEXT:    vpextrb $15, %xmm7, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $15, %eax, %xmm8, %xmm8
-; AVX512-FCP-NEXT:    vpextrb $5, %xmm5, %eax
+; AVX512-FCP-NEXT:    vpextrb $5, %xmm7, %eax
 ; AVX512-FCP-NEXT:    vpextrb $5, %xmm6, %edx
 ; AVX512-FCP-NEXT:    vmovd %edx, %xmm9
 ; AVX512-FCP-NEXT:    vpinsrb $1, %eax, %xmm9, %xmm9
-; AVX512-FCP-NEXT:    vpextrb $6, %xmm4, %eax
+; AVX512-FCP-NEXT:    vpextrb $6, %xmm5, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $2, %eax, %xmm9, %xmm9
 ; AVX512-FCP-NEXT:    vpextrb $6, %xmm6, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $3, %eax, %xmm9, %xmm9
-; AVX512-FCP-NEXT:    vpextrb $6, %xmm5, %eax
+; AVX512-FCP-NEXT:    vpextrb $6, %xmm7, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $4, %eax, %xmm9, %xmm9
-; AVX512-FCP-NEXT:    vpextrb $7, %xmm4, %eax
+; AVX512-FCP-NEXT:    vpextrb $7, %xmm5, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $5, %eax, %xmm9, %xmm9
 ; AVX512-FCP-NEXT:    vpextrb $7, %xmm6, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $6, %eax, %xmm9, %xmm9
-; AVX512-FCP-NEXT:    vpextrb $7, %xmm5, %eax
+; AVX512-FCP-NEXT:    vpextrb $7, %xmm7, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $7, %eax, %xmm9, %xmm9
-; AVX512-FCP-NEXT:    vpextrb $8, %xmm4, %eax
+; AVX512-FCP-NEXT:    vpextrb $8, %xmm5, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $8, %eax, %xmm9, %xmm9
 ; AVX512-FCP-NEXT:    vpextrb $8, %xmm6, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $9, %eax, %xmm9, %xmm9
-; AVX512-FCP-NEXT:    vpextrb $8, %xmm5, %eax
+; AVX512-FCP-NEXT:    vpextrb $8, %xmm7, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $10, %eax, %xmm9, %xmm9
-; AVX512-FCP-NEXT:    vpextrb $9, %xmm4, %eax
+; AVX512-FCP-NEXT:    vpextrb $9, %xmm5, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $11, %eax, %xmm9, %xmm9
 ; AVX512-FCP-NEXT:    vpextrb $9, %xmm6, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $12, %eax, %xmm9, %xmm9
-; AVX512-FCP-NEXT:    vpextrb $9, %xmm5, %eax
-; AVX512-FCP-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm9
-; AVX512-FCP-NEXT:    vpextrb $10, %xmm4, %eax
-; AVX512-FCP-NEXT:    vpinsrb $14, %eax, %xmm9, %xmm9
+; AVX512-FCP-NEXT:    vpextrb $9, %xmm7, %eax
+; AVX512-FCP-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm7
+; AVX512-FCP-NEXT:    vpextrb $10, %xmm5, %eax
+; AVX512-FCP-NEXT:    vpinsrb $14, %eax, %xmm7, %xmm5
 ; AVX512-FCP-NEXT:    vpextrb $10, %xmm6, %eax
-; AVX512-FCP-NEXT:    vpinsrb $15, %eax, %xmm9, %xmm9
-; AVX512-FCP-NEXT:    vmovd %xmm6, %eax
-; AVX512-FCP-NEXT:    vpinsrb $1, %eax, %xmm4, %xmm10
-; AVX512-FCP-NEXT:    vmovd %xmm5, %eax
-; AVX512-FCP-NEXT:    vpinsrb $2, %eax, %xmm10, %xmm10
-; AVX512-FCP-NEXT:    vpextrb $1, %xmm4, %eax
-; AVX512-FCP-NEXT:    vpinsrb $3, %eax, %xmm10, %xmm10
-; AVX512-FCP-NEXT:    vpextrb $1, %xmm6, %eax
-; AVX512-FCP-NEXT:    vpinsrb $4, %eax, %xmm10, %xmm10
-; AVX512-FCP-NEXT:    vpextrb $1, %xmm5, %eax
-; AVX512-FCP-NEXT:    vpinsrb $5, %eax, %xmm10, %xmm10
-; AVX512-FCP-NEXT:    vpextrb $2, %xmm4, %eax
-; AVX512-FCP-NEXT:    vpinsrb $6, %eax, %xmm10, %xmm10
-; AVX512-FCP-NEXT:    vpextrb $2, %xmm6, %eax
-; AVX512-FCP-NEXT:    vpinsrb $7, %eax, %xmm10, %xmm10
-; AVX512-FCP-NEXT:    vpextrb $2, %xmm5, %eax
-; AVX512-FCP-NEXT:    vpinsrb $8, %eax, %xmm10, %xmm10
-; AVX512-FCP-NEXT:    vpextrb $3, %xmm4, %eax
-; AVX512-FCP-NEXT:    vpinsrb $9, %eax, %xmm10, %xmm10
-; AVX512-FCP-NEXT:    vpextrb $3, %xmm6, %eax
-; AVX512-FCP-NEXT:    vpinsrb $10, %eax, %xmm10, %xmm10
-; AVX512-FCP-NEXT:    vpextrb $3, %xmm5, %eax
-; AVX512-FCP-NEXT:    vpinsrb $11, %eax, %xmm10, %xmm10
-; AVX512-FCP-NEXT:    vpextrb $4, %xmm4, %eax
-; AVX512-FCP-NEXT:    vpinsrb $12, %eax, %xmm10, %xmm10
-; AVX512-FCP-NEXT:    vpextrb $4, %xmm6, %eax
-; AVX512-FCP-NEXT:    vpinsrb $13, %eax, %xmm10, %xmm6
-; AVX512-FCP-NEXT:    vpextrb $4, %xmm5, %eax
-; AVX512-FCP-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm5
-; AVX512-FCP-NEXT:    vpextrb $5, %xmm4, %eax
-; AVX512-FCP-NEXT:    vpinsrb $15, %eax, %xmm5, %xmm4
-; AVX512-FCP-NEXT:    vmovd %xmm2, %eax
-; AVX512-FCP-NEXT:    vpinsrb $1, %eax, %xmm0, %xmm5
+; AVX512-FCP-NEXT:    vpinsrb $15, %eax, %xmm5, %xmm5
+; AVX512-FCP-NEXT:    vpextrb $11, %xmm0, %eax
+; AVX512-FCP-NEXT:    vpextrb $10, %xmm2, %edx
+; AVX512-FCP-NEXT:    vmovd %edx, %xmm6
+; AVX512-FCP-NEXT:    vpinsrb $1, %eax, %xmm6, %xmm6
+; AVX512-FCP-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX512-FCP-NEXT:    vpinsrb $2, %eax, %xmm6, %xmm6
+; AVX512-FCP-NEXT:    vpextrb $11, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpinsrb $3, %eax, %xmm6, %xmm6
+; AVX512-FCP-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX512-FCP-NEXT:    vpinsrb $4, %eax, %xmm6, %xmm6
+; AVX512-FCP-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX512-FCP-NEXT:    vpinsrb $5, %eax, %xmm6, %xmm6
+; AVX512-FCP-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpinsrb $6, %eax, %xmm6, %xmm6
+; AVX512-FCP-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX512-FCP-NEXT:    vpinsrb $7, %eax, %xmm6, %xmm6
+; AVX512-FCP-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX512-FCP-NEXT:    vpinsrb $8, %eax, %xmm6, %xmm6
+; AVX512-FCP-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpinsrb $9, %eax, %xmm6, %xmm6
+; AVX512-FCP-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX512-FCP-NEXT:    vpinsrb $10, %eax, %xmm6, %xmm6
+; AVX512-FCP-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX512-FCP-NEXT:    vpinsrb $11, %eax, %xmm6, %xmm6
+; AVX512-FCP-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpinsrb $12, %eax, %xmm6, %xmm6
+; AVX512-FCP-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX512-FCP-NEXT:    vpinsrb $13, %eax, %xmm6, %xmm6
+; AVX512-FCP-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX512-FCP-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm6
+; AVX512-FCP-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpinsrb $15, %eax, %xmm6, %xmm6
 ; AVX512-FCP-NEXT:    vmovd %xmm1, %eax
-; AVX512-FCP-NEXT:    vpinsrb $2, %eax, %xmm5, %xmm5
+; AVX512-FCP-NEXT:    vpinsrb $1, %eax, %xmm0, %xmm7
+; AVX512-FCP-NEXT:    vmovd %xmm2, %eax
+; AVX512-FCP-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
 ; AVX512-FCP-NEXT:    vpextrb $1, %xmm0, %eax
-; AVX512-FCP-NEXT:    vpinsrb $3, %eax, %xmm5, %xmm5
-; AVX512-FCP-NEXT:    vpextrb $1, %xmm2, %eax
-; AVX512-FCP-NEXT:    vpinsrb $4, %eax, %xmm5, %xmm5
+; AVX512-FCP-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
 ; AVX512-FCP-NEXT:    vpextrb $1, %xmm1, %eax
-; AVX512-FCP-NEXT:    vpinsrb $5, %eax, %xmm5, %xmm5
+; AVX512-FCP-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
+; AVX512-FCP-NEXT:    vpextrb $1, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
 ; AVX512-FCP-NEXT:    vpextrb $2, %xmm0, %eax
-; AVX512-FCP-NEXT:    vpinsrb $6, %eax, %xmm5, %xmm5
-; AVX512-FCP-NEXT:    vpextrb $2, %xmm2, %eax
-; AVX512-FCP-NEXT:    vpinsrb $7, %eax, %xmm5, %xmm5
+; AVX512-FCP-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
 ; AVX512-FCP-NEXT:    vpextrb $2, %xmm1, %eax
-; AVX512-FCP-NEXT:    vpinsrb $8, %eax, %xmm5, %xmm5
+; AVX512-FCP-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
+; AVX512-FCP-NEXT:    vpextrb $2, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
 ; AVX512-FCP-NEXT:    vpextrb $3, %xmm0, %eax
-; AVX512-FCP-NEXT:    vpinsrb $9, %eax, %xmm5, %xmm5
-; AVX512-FCP-NEXT:    vpextrb $3, %xmm2, %eax
-; AVX512-FCP-NEXT:    vpinsrb $10, %eax, %xmm5, %xmm5
+; AVX512-FCP-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
 ; AVX512-FCP-NEXT:    vpextrb $3, %xmm1, %eax
-; AVX512-FCP-NEXT:    vpinsrb $11, %eax, %xmm5, %xmm5
+; AVX512-FCP-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
+; AVX512-FCP-NEXT:    vpextrb $3, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
 ; AVX512-FCP-NEXT:    vpextrb $4, %xmm0, %eax
-; AVX512-FCP-NEXT:    vpinsrb $12, %eax, %xmm5, %xmm5
-; AVX512-FCP-NEXT:    vpextrb $4, %xmm2, %eax
-; AVX512-FCP-NEXT:    vpinsrb $13, %eax, %xmm5, %xmm2
+; AVX512-FCP-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
 ; AVX512-FCP-NEXT:    vpextrb $4, %xmm1, %eax
-; AVX512-FCP-NEXT:    vpinsrb $14, %eax, %xmm2, %xmm1
+; AVX512-FCP-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm1
+; AVX512-FCP-NEXT:    vpextrb $4, %xmm2, %eax
+; AVX512-FCP-NEXT:    vpinsrb $14, %eax, %xmm1, %xmm1
 ; AVX512-FCP-NEXT:    vpextrb $5, %xmm0, %eax
 ; AVX512-FCP-NEXT:    vpinsrb $15, %eax, %xmm1, %xmm0
 ; AVX512-FCP-NEXT:    vmovdqa %xmm0, (%rcx)
-; AVX512-FCP-NEXT:    vmovdqa %xmm4, 48(%rcx)
-; AVX512-FCP-NEXT:    vmovdqa %xmm9, 64(%rcx)
+; AVX512-FCP-NEXT:    vmovdqa %xmm6, 32(%rcx)
+; AVX512-FCP-NEXT:    vmovdqa %xmm5, 64(%rcx)
 ; AVX512-FCP-NEXT:    vmovdqa %xmm8, 80(%rcx)
-; AVX512-FCP-NEXT:    vmovdqa %xmm7, 16(%rcx)
-; AVX512-FCP-NEXT:    vmovdqa %xmm3, 32(%rcx)
+; AVX512-FCP-NEXT:    vmovdqa %xmm4, 16(%rcx)
+; AVX512-FCP-NEXT:    vmovdqa %xmm3, 48(%rcx)
 ; AVX512-FCP-NEXT:    retq
 ;
 ; AVX512DQ-LABEL: store_i8_stride3_vf32:
 ; AVX512DQ:       # %bb.0:
 ; AVX512DQ-NEXT:    vmovdqa (%rdi), %xmm0
-; AVX512DQ-NEXT:    vmovdqa 16(%rdi), %xmm4
-; AVX512DQ-NEXT:    vpextrb $11, %xmm0, %eax
-; AVX512DQ-NEXT:    vmovdqa (%rdx), %xmm1
-; AVX512DQ-NEXT:    vmovdqa 16(%rdx), %xmm5
-; AVX512DQ-NEXT:    vpextrb $10, %xmm1, %edx
-; AVX512DQ-NEXT:    vmovd %edx, %xmm2
-; AVX512DQ-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm3
-; AVX512DQ-NEXT:    vmovdqa (%rsi), %xmm2
+; AVX512DQ-NEXT:    vmovdqa 16(%rdi), %xmm5
+; AVX512DQ-NEXT:    vmovdqa (%rsi), %xmm1
 ; AVX512DQ-NEXT:    vmovdqa 16(%rsi), %xmm6
-; AVX512DQ-NEXT:    vpextrb $11, %xmm2, %eax
+; AVX512DQ-NEXT:    vmovd %xmm6, %eax
+; AVX512DQ-NEXT:    vpinsrb $1, %eax, %xmm5, %xmm3
+; AVX512DQ-NEXT:    vmovdqa (%rdx), %xmm2
+; AVX512DQ-NEXT:    vmovdqa 16(%rdx), %xmm7
+; AVX512DQ-NEXT:    vmovd %xmm7, %eax
 ; AVX512DQ-NEXT:    vpinsrb $2, %eax, %xmm3, %xmm3
-; AVX512DQ-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX512DQ-NEXT:    vpextrb $1, %xmm5, %eax
 ; AVX512DQ-NEXT:    vpinsrb $3, %eax, %xmm3, %xmm3
-; AVX512DQ-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX512DQ-NEXT:    vpextrb $1, %xmm6, %eax
 ; AVX512DQ-NEXT:    vpinsrb $4, %eax, %xmm3, %xmm3
-; AVX512DQ-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX512DQ-NEXT:    vpextrb $1, %xmm7, %eax
 ; AVX512DQ-NEXT:    vpinsrb $5, %eax, %xmm3, %xmm3
-; AVX512DQ-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX512DQ-NEXT:    vpextrb $2, %xmm5, %eax
 ; AVX512DQ-NEXT:    vpinsrb $6, %eax, %xmm3, %xmm3
-; AVX512DQ-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX512DQ-NEXT:    vpextrb $2, %xmm6, %eax
 ; AVX512DQ-NEXT:    vpinsrb $7, %eax, %xmm3, %xmm3
-; AVX512DQ-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX512DQ-NEXT:    vpextrb $2, %xmm7, %eax
 ; AVX512DQ-NEXT:    vpinsrb $8, %eax, %xmm3, %xmm3
-; AVX512DQ-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX512DQ-NEXT:    vpextrb $3, %xmm5, %eax
 ; AVX512DQ-NEXT:    vpinsrb $9, %eax, %xmm3, %xmm3
-; AVX512DQ-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX512DQ-NEXT:    vpextrb $3, %xmm6, %eax
 ; AVX512DQ-NEXT:    vpinsrb $10, %eax, %xmm3, %xmm3
-; AVX512DQ-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX512DQ-NEXT:    vpextrb $3, %xmm7, %eax
 ; AVX512DQ-NEXT:    vpinsrb $11, %eax, %xmm3, %xmm3
-; AVX512DQ-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX512DQ-NEXT:    vpextrb $4, %xmm5, %eax
 ; AVX512DQ-NEXT:    vpinsrb $12, %eax, %xmm3, %xmm3
-; AVX512DQ-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX512DQ-NEXT:    vpextrb $4, %xmm6, %eax
 ; AVX512DQ-NEXT:    vpinsrb $13, %eax, %xmm3, %xmm3
-; AVX512DQ-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX512DQ-NEXT:    vpextrb $4, %xmm7, %eax
 ; AVX512DQ-NEXT:    vpinsrb $14, %eax, %xmm3, %xmm3
-; AVX512DQ-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX512DQ-NEXT:    vpextrb $5, %xmm5, %eax
 ; AVX512DQ-NEXT:    vpinsrb $15, %eax, %xmm3, %xmm3
-; AVX512DQ-NEXT:    vpextrb $5, %xmm1, %eax
-; AVX512DQ-NEXT:    vpextrb $5, %xmm2, %edx
-; AVX512DQ-NEXT:    vmovd %edx, %xmm7
-; AVX512DQ-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm7
+; AVX512DQ-NEXT:    vpextrb $5, %xmm2, %eax
+; AVX512DQ-NEXT:    vpextrb $5, %xmm1, %edx
+; AVX512DQ-NEXT:    vmovd %edx, %xmm4
+; AVX512DQ-NEXT:    vpinsrb $1, %eax, %xmm4, %xmm4
 ; AVX512DQ-NEXT:    vpextrb $6, %xmm0, %eax
-; AVX512DQ-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
-; AVX512DQ-NEXT:    vpextrb $6, %xmm2, %eax
-; AVX512DQ-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
+; AVX512DQ-NEXT:    vpinsrb $2, %eax, %xmm4, %xmm4
 ; AVX512DQ-NEXT:    vpextrb $6, %xmm1, %eax
-; AVX512DQ-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
+; AVX512DQ-NEXT:    vpinsrb $3, %eax, %xmm4, %xmm4
+; AVX512DQ-NEXT:    vpextrb $6, %xmm2, %eax
+; AVX512DQ-NEXT:    vpinsrb $4, %eax, %xmm4, %xmm4
 ; AVX512DQ-NEXT:    vpextrb $7, %xmm0, %eax
-; AVX512DQ-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
-; AVX512DQ-NEXT:    vpextrb $7, %xmm2, %eax
-; AVX512DQ-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
+; AVX512DQ-NEXT:    vpinsrb $5, %eax, %xmm4, %xmm4
 ; AVX512DQ-NEXT:    vpextrb $7, %xmm1, %eax
-; AVX512DQ-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
+; AVX512DQ-NEXT:    vpinsrb $6, %eax, %xmm4, %xmm4
+; AVX512DQ-NEXT:    vpextrb $7, %xmm2, %eax
+; AVX512DQ-NEXT:    vpinsrb $7, %eax, %xmm4, %xmm4
 ; AVX512DQ-NEXT:    vpextrb $8, %xmm0, %eax
-; AVX512DQ-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
-; AVX512DQ-NEXT:    vpextrb $8, %xmm2, %eax
-; AVX512DQ-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
+; AVX512DQ-NEXT:    vpinsrb $8, %eax, %xmm4, %xmm4
 ; AVX512DQ-NEXT:    vpextrb $8, %xmm1, %eax
-; AVX512DQ-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
+; AVX512DQ-NEXT:    vpinsrb $9, %eax, %xmm4, %xmm4
+; AVX512DQ-NEXT:    vpextrb $8, %xmm2, %eax
+; AVX512DQ-NEXT:    vpinsrb $10, %eax, %xmm4, %xmm4
 ; AVX512DQ-NEXT:    vpextrb $9, %xmm0, %eax
-; AVX512DQ-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
-; AVX512DQ-NEXT:    vpextrb $9, %xmm2, %eax
-; AVX512DQ-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
+; AVX512DQ-NEXT:    vpinsrb $11, %eax, %xmm4, %xmm4
 ; AVX512DQ-NEXT:    vpextrb $9, %xmm1, %eax
-; AVX512DQ-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm7
+; AVX512DQ-NEXT:    vpinsrb $12, %eax, %xmm4, %xmm4
+; AVX512DQ-NEXT:    vpextrb $9, %xmm2, %eax
+; AVX512DQ-NEXT:    vpinsrb $13, %eax, %xmm4, %xmm4
 ; AVX512DQ-NEXT:    vpextrb $10, %xmm0, %eax
-; AVX512DQ-NEXT:    vpinsrb $14, %eax, %xmm7, %xmm7
-; AVX512DQ-NEXT:    vpextrb $10, %xmm2, %eax
-; AVX512DQ-NEXT:    vpinsrb $15, %eax, %xmm7, %xmm7
-; AVX512DQ-NEXT:    vpextrb $11, %xmm4, %eax
-; AVX512DQ-NEXT:    vpextrb $10, %xmm5, %edx
+; AVX512DQ-NEXT:    vpinsrb $14, %eax, %xmm4, %xmm4
+; AVX512DQ-NEXT:    vpextrb $10, %xmm1, %eax
+; AVX512DQ-NEXT:    vpinsrb $15, %eax, %xmm4, %xmm4
+; AVX512DQ-NEXT:    vpextrb $11, %xmm5, %eax
+; AVX512DQ-NEXT:    vpextrb $10, %xmm7, %edx
 ; AVX512DQ-NEXT:    vmovd %edx, %xmm8
 ; AVX512DQ-NEXT:    vpinsrb $1, %eax, %xmm8, %xmm8
 ; AVX512DQ-NEXT:    vpextrb $11, %xmm6, %eax
 ; AVX512DQ-NEXT:    vpinsrb $2, %eax, %xmm8, %xmm8
-; AVX512DQ-NEXT:    vpextrb $11, %xmm5, %eax
+; AVX512DQ-NEXT:    vpextrb $11, %xmm7, %eax
 ; AVX512DQ-NEXT:    vpinsrb $3, %eax, %xmm8, %xmm8
-; AVX512DQ-NEXT:    vpextrb $12, %xmm4, %eax
+; AVX512DQ-NEXT:    vpextrb $12, %xmm5, %eax
 ; AVX512DQ-NEXT:    vpinsrb $4, %eax, %xmm8, %xmm8
 ; AVX512DQ-NEXT:    vpextrb $12, %xmm6, %eax
 ; AVX512DQ-NEXT:    vpinsrb $5, %eax, %xmm8, %xmm8
-; AVX512DQ-NEXT:    vpextrb $12, %xmm5, %eax
+; AVX512DQ-NEXT:    vpextrb $12, %xmm7, %eax
 ; AVX512DQ-NEXT:    vpinsrb $6, %eax, %xmm8, %xmm8
-; AVX512DQ-NEXT:    vpextrb $13, %xmm4, %eax
+; AVX512DQ-NEXT:    vpextrb $13, %xmm5, %eax
 ; AVX512DQ-NEXT:    vpinsrb $7, %eax, %xmm8, %xmm8
 ; AVX512DQ-NEXT:    vpextrb $13, %xmm6, %eax
 ; AVX512DQ-NEXT:    vpinsrb $8, %eax, %xmm8, %xmm8
-; AVX512DQ-NEXT:    vpextrb $13, %xmm5, %eax
+; AVX512DQ-NEXT:    vpextrb $13, %xmm7, %eax
 ; AVX512DQ-NEXT:    vpinsrb $9, %eax, %xmm8, %xmm8
-; AVX512DQ-NEXT:    vpextrb $14, %xmm4, %eax
+; AVX512DQ-NEXT:    vpextrb $14, %xmm5, %eax
 ; AVX512DQ-NEXT:    vpinsrb $10, %eax, %xmm8, %xmm8
 ; AVX512DQ-NEXT:    vpextrb $14, %xmm6, %eax
 ; AVX512DQ-NEXT:    vpinsrb $11, %eax, %xmm8, %xmm8
-; AVX512DQ-NEXT:    vpextrb $14, %xmm5, %eax
+; AVX512DQ-NEXT:    vpextrb $14, %xmm7, %eax
 ; AVX512DQ-NEXT:    vpinsrb $12, %eax, %xmm8, %xmm8
-; AVX512DQ-NEXT:    vpextrb $15, %xmm4, %eax
+; AVX512DQ-NEXT:    vpextrb $15, %xmm5, %eax
 ; AVX512DQ-NEXT:    vpinsrb $13, %eax, %xmm8, %xmm8
 ; AVX512DQ-NEXT:    vpextrb $15, %xmm6, %eax
 ; AVX512DQ-NEXT:    vpinsrb $14, %eax, %xmm8, %xmm8
-; AVX512DQ-NEXT:    vpextrb $15, %xmm5, %eax
+; AVX512DQ-NEXT:    vpextrb $15, %xmm7, %eax
 ; AVX512DQ-NEXT:    vpinsrb $15, %eax, %xmm8, %xmm8
-; AVX512DQ-NEXT:    vpextrb $5, %xmm5, %eax
+; AVX512DQ-NEXT:    vpextrb $5, %xmm7, %eax
 ; AVX512DQ-NEXT:    vpextrb $5, %xmm6, %edx
 ; AVX512DQ-NEXT:    vmovd %edx, %xmm9
 ; AVX512DQ-NEXT:    vpinsrb $1, %eax, %xmm9, %xmm9
-; AVX512DQ-NEXT:    vpextrb $6, %xmm4, %eax
+; AVX512DQ-NEXT:    vpextrb $6, %xmm5, %eax
 ; AVX512DQ-NEXT:    vpinsrb $2, %eax, %xmm9, %xmm9
 ; AVX512DQ-NEXT:    vpextrb $6, %xmm6, %eax
 ; AVX512DQ-NEXT:    vpinsrb $3, %eax, %xmm9, %xmm9
-; AVX512DQ-NEXT:    vpextrb $6, %xmm5, %eax
+; AVX512DQ-NEXT:    vpextrb $6, %xmm7, %eax
 ; AVX512DQ-NEXT:    vpinsrb $4, %eax, %xmm9, %xmm9
-; AVX512DQ-NEXT:    vpextrb $7, %xmm4, %eax
+; AVX512DQ-NEXT:    vpextrb $7, %xmm5, %eax
 ; AVX512DQ-NEXT:    vpinsrb $5, %eax, %xmm9, %xmm9
 ; AVX512DQ-NEXT:    vpextrb $7, %xmm6, %eax
 ; AVX512DQ-NEXT:    vpinsrb $6, %eax, %xmm9, %xmm9
-; AVX512DQ-NEXT:    vpextrb $7, %xmm5, %eax
+; AVX512DQ-NEXT:    vpextrb $7, %xmm7, %eax
 ; AVX512DQ-NEXT:    vpinsrb $7, %eax, %xmm9, %xmm9
-; AVX512DQ-NEXT:    vpextrb $8, %xmm4, %eax
+; AVX512DQ-NEXT:    vpextrb $8, %xmm5, %eax
 ; AVX512DQ-NEXT:    vpinsrb $8, %eax, %xmm9, %xmm9
 ; AVX512DQ-NEXT:    vpextrb $8, %xmm6, %eax
 ; AVX512DQ-NEXT:    vpinsrb $9, %eax, %xmm9, %xmm9
-; AVX512DQ-NEXT:    vpextrb $8, %xmm5, %eax
+; AVX512DQ-NEXT:    vpextrb $8, %xmm7, %eax
 ; AVX512DQ-NEXT:    vpinsrb $10, %eax, %xmm9, %xmm9
-; AVX512DQ-NEXT:    vpextrb $9, %xmm4, %eax
+; AVX512DQ-NEXT:    vpextrb $9, %xmm5, %eax
 ; AVX512DQ-NEXT:    vpinsrb $11, %eax, %xmm9, %xmm9
 ; AVX512DQ-NEXT:    vpextrb $9, %xmm6, %eax
 ; AVX512DQ-NEXT:    vpinsrb $12, %eax, %xmm9, %xmm9
-; AVX512DQ-NEXT:    vpextrb $9, %xmm5, %eax
-; AVX512DQ-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm9
-; AVX512DQ-NEXT:    vpextrb $10, %xmm4, %eax
-; AVX512DQ-NEXT:    vpinsrb $14, %eax, %xmm9, %xmm9
+; AVX512DQ-NEXT:    vpextrb $9, %xmm7, %eax
+; AVX512DQ-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm7
+; AVX512DQ-NEXT:    vpextrb $10, %xmm5, %eax
+; AVX512DQ-NEXT:    vpinsrb $14, %eax, %xmm7, %xmm5
 ; AVX512DQ-NEXT:    vpextrb $10, %xmm6, %eax
-; AVX512DQ-NEXT:    vpinsrb $15, %eax, %xmm9, %xmm9
-; AVX512DQ-NEXT:    vmovd %xmm6, %eax
-; AVX512DQ-NEXT:    vpinsrb $1, %eax, %xmm4, %xmm10
-; AVX512DQ-NEXT:    vmovd %xmm5, %eax
-; AVX512DQ-NEXT:    vpinsrb $2, %eax, %xmm10, %xmm10
-; AVX512DQ-NEXT:    vpextrb $1, %xmm4, %eax
-; AVX512DQ-NEXT:    vpinsrb $3, %eax, %xmm10, %xmm10
-; AVX512DQ-NEXT:    vpextrb $1, %xmm6, %eax
-; AVX512DQ-NEXT:    vpinsrb $4, %eax, %xmm10, %xmm10
-; AVX512DQ-NEXT:    vpextrb $1, %xmm5, %eax
-; AVX512DQ-NEXT:    vpinsrb $5, %eax, %xmm10, %xmm10
-; AVX512DQ-NEXT:    vpextrb $2, %xmm4, %eax
-; AVX512DQ-NEXT:    vpinsrb $6, %eax, %xmm10, %xmm10
-; AVX512DQ-NEXT:    vpextrb $2, %xmm6, %eax
-; AVX512DQ-NEXT:    vpinsrb $7, %eax, %xmm10, %xmm10
-; AVX512DQ-NEXT:    vpextrb $2, %xmm5, %eax
-; AVX512DQ-NEXT:    vpinsrb $8, %eax, %xmm10, %xmm10
-; AVX512DQ-NEXT:    vpextrb $3, %xmm4, %eax
-; AVX512DQ-NEXT:    vpinsrb $9, %eax, %xmm10, %xmm10
-; AVX512DQ-NEXT:    vpextrb $3, %xmm6, %eax
-; AVX512DQ-NEXT:    vpinsrb $10, %eax, %xmm10, %xmm10
-; AVX512DQ-NEXT:    vpextrb $3, %xmm5, %eax
-; AVX512DQ-NEXT:    vpinsrb $11, %eax, %xmm10, %xmm10
-; AVX512DQ-NEXT:    vpextrb $4, %xmm4, %eax
-; AVX512DQ-NEXT:    vpinsrb $12, %eax, %xmm10, %xmm10
-; AVX512DQ-NEXT:    vpextrb $4, %xmm6, %eax
-; AVX512DQ-NEXT:    vpinsrb $13, %eax, %xmm10, %xmm6
-; AVX512DQ-NEXT:    vpextrb $4, %xmm5, %eax
-; AVX512DQ-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm5
-; AVX512DQ-NEXT:    vpextrb $5, %xmm4, %eax
-; AVX512DQ-NEXT:    vpinsrb $15, %eax, %xmm5, %xmm4
-; AVX512DQ-NEXT:    vmovd %xmm2, %eax
-; AVX512DQ-NEXT:    vpinsrb $1, %eax, %xmm0, %xmm5
+; AVX512DQ-NEXT:    vpinsrb $15, %eax, %xmm5, %xmm5
+; AVX512DQ-NEXT:    vpextrb $11, %xmm0, %eax
+; AVX512DQ-NEXT:    vpextrb $10, %xmm2, %edx
+; AVX512DQ-NEXT:    vmovd %edx, %xmm6
+; AVX512DQ-NEXT:    vpinsrb $1, %eax, %xmm6, %xmm6
+; AVX512DQ-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX512DQ-NEXT:    vpinsrb $2, %eax, %xmm6, %xmm6
+; AVX512DQ-NEXT:    vpextrb $11, %xmm2, %eax
+; AVX512DQ-NEXT:    vpinsrb $3, %eax, %xmm6, %xmm6
+; AVX512DQ-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX512DQ-NEXT:    vpinsrb $4, %eax, %xmm6, %xmm6
+; AVX512DQ-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX512DQ-NEXT:    vpinsrb $5, %eax, %xmm6, %xmm6
+; AVX512DQ-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX512DQ-NEXT:    vpinsrb $6, %eax, %xmm6, %xmm6
+; AVX512DQ-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX512DQ-NEXT:    vpinsrb $7, %eax, %xmm6, %xmm6
+; AVX512DQ-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX512DQ-NEXT:    vpinsrb $8, %eax, %xmm6, %xmm6
+; AVX512DQ-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX512DQ-NEXT:    vpinsrb $9, %eax, %xmm6, %xmm6
+; AVX512DQ-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX512DQ-NEXT:    vpinsrb $10, %eax, %xmm6, %xmm6
+; AVX512DQ-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX512DQ-NEXT:    vpinsrb $11, %eax, %xmm6, %xmm6
+; AVX512DQ-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX512DQ-NEXT:    vpinsrb $12, %eax, %xmm6, %xmm6
+; AVX512DQ-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX512DQ-NEXT:    vpinsrb $13, %eax, %xmm6, %xmm6
+; AVX512DQ-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX512DQ-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm6
+; AVX512DQ-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX512DQ-NEXT:    vpinsrb $15, %eax, %xmm6, %xmm6
 ; AVX512DQ-NEXT:    vmovd %xmm1, %eax
-; AVX512DQ-NEXT:    vpinsrb $2, %eax, %xmm5, %xmm5
+; AVX512DQ-NEXT:    vpinsrb $1, %eax, %xmm0, %xmm7
+; AVX512DQ-NEXT:    vmovd %xmm2, %eax
+; AVX512DQ-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
 ; AVX512DQ-NEXT:    vpextrb $1, %xmm0, %eax
-; AVX512DQ-NEXT:    vpinsrb $3, %eax, %xmm5, %xmm5
-; AVX512DQ-NEXT:    vpextrb $1, %xmm2, %eax
-; AVX512DQ-NEXT:    vpinsrb $4, %eax, %xmm5, %xmm5
+; AVX512DQ-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
 ; AVX512DQ-NEXT:    vpextrb $1, %xmm1, %eax
-; AVX512DQ-NEXT:    vpinsrb $5, %eax, %xmm5, %xmm5
+; AVX512DQ-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
+; AVX512DQ-NEXT:    vpextrb $1, %xmm2, %eax
+; AVX512DQ-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
 ; AVX512DQ-NEXT:    vpextrb $2, %xmm0, %eax
-; AVX512DQ-NEXT:    vpinsrb $6, %eax, %xmm5, %xmm5
-; AVX512DQ-NEXT:    vpextrb $2, %xmm2, %eax
-; AVX512DQ-NEXT:    vpinsrb $7, %eax, %xmm5, %xmm5
+; AVX512DQ-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
 ; AVX512DQ-NEXT:    vpextrb $2, %xmm1, %eax
-; AVX512DQ-NEXT:    vpinsrb $8, %eax, %xmm5, %xmm5
+; AVX512DQ-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
+; AVX512DQ-NEXT:    vpextrb $2, %xmm2, %eax
+; AVX512DQ-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
 ; AVX512DQ-NEXT:    vpextrb $3, %xmm0, %eax
-; AVX512DQ-NEXT:    vpinsrb $9, %eax, %xmm5, %xmm5
-; AVX512DQ-NEXT:    vpextrb $3, %xmm2, %eax
-; AVX512DQ-NEXT:    vpinsrb $10, %eax, %xmm5, %xmm5
+; AVX512DQ-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
 ; AVX512DQ-NEXT:    vpextrb $3, %xmm1, %eax
-; AVX512DQ-NEXT:    vpinsrb $11, %eax, %xmm5, %xmm5
+; AVX512DQ-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
+; AVX512DQ-NEXT:    vpextrb $3, %xmm2, %eax
+; AVX512DQ-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
 ; AVX512DQ-NEXT:    vpextrb $4, %xmm0, %eax
-; AVX512DQ-NEXT:    vpinsrb $12, %eax, %xmm5, %xmm5
-; AVX512DQ-NEXT:    vpextrb $4, %xmm2, %eax
-; AVX512DQ-NEXT:    vpinsrb $13, %eax, %xmm5, %xmm2
+; AVX512DQ-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
 ; AVX512DQ-NEXT:    vpextrb $4, %xmm1, %eax
-; AVX512DQ-NEXT:    vpinsrb $14, %eax, %xmm2, %xmm1
+; AVX512DQ-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm1
+; AVX512DQ-NEXT:    vpextrb $4, %xmm2, %eax
+; AVX512DQ-NEXT:    vpinsrb $14, %eax, %xmm1, %xmm1
 ; AVX512DQ-NEXT:    vpextrb $5, %xmm0, %eax
 ; AVX512DQ-NEXT:    vpinsrb $15, %eax, %xmm1, %xmm0
 ; AVX512DQ-NEXT:    vmovdqa %xmm0, (%rcx)
-; AVX512DQ-NEXT:    vmovdqa %xmm4, 48(%rcx)
-; AVX512DQ-NEXT:    vmovdqa %xmm9, 64(%rcx)
+; AVX512DQ-NEXT:    vmovdqa %xmm6, 32(%rcx)
+; AVX512DQ-NEXT:    vmovdqa %xmm5, 64(%rcx)
 ; AVX512DQ-NEXT:    vmovdqa %xmm8, 80(%rcx)
-; AVX512DQ-NEXT:    vmovdqa %xmm7, 16(%rcx)
-; AVX512DQ-NEXT:    vmovdqa %xmm3, 32(%rcx)
+; AVX512DQ-NEXT:    vmovdqa %xmm4, 16(%rcx)
+; AVX512DQ-NEXT:    vmovdqa %xmm3, 48(%rcx)
 ; AVX512DQ-NEXT:    retq
 ;
 ; AVX512DQ-FCP-LABEL: store_i8_stride3_vf32:
 ; AVX512DQ-FCP:       # %bb.0:
 ; AVX512DQ-FCP-NEXT:    vmovdqa (%rdi), %xmm0
-; AVX512DQ-FCP-NEXT:    vmovdqa 16(%rdi), %xmm4
-; AVX512DQ-FCP-NEXT:    vpextrb $11, %xmm0, %eax
-; AVX512DQ-FCP-NEXT:    vmovdqa (%rdx), %xmm1
-; AVX512DQ-FCP-NEXT:    vmovdqa 16(%rdx), %xmm5
-; AVX512DQ-FCP-NEXT:    vpextrb $10, %xmm1, %edx
-; AVX512DQ-FCP-NEXT:    vmovd %edx, %xmm2
-; AVX512DQ-FCP-NEXT:    vpinsrb $1, %eax, %xmm2, %xmm3
-; AVX512DQ-FCP-NEXT:    vmovdqa (%rsi), %xmm2
+; AVX512DQ-FCP-NEXT:    vmovdqa 16(%rdi), %xmm5
+; AVX512DQ-FCP-NEXT:    vmovdqa (%rsi), %xmm1
 ; AVX512DQ-FCP-NEXT:    vmovdqa 16(%rsi), %xmm6
-; AVX512DQ-FCP-NEXT:    vpextrb $11, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vmovd %xmm6, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $1, %eax, %xmm5, %xmm3
+; AVX512DQ-FCP-NEXT:    vmovdqa (%rdx), %xmm2
+; AVX512DQ-FCP-NEXT:    vmovdqa 16(%rdx), %xmm7
+; AVX512DQ-FCP-NEXT:    vmovd %xmm7, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $2, %eax, %xmm3, %xmm3
-; AVX512DQ-FCP-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $1, %xmm5, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $3, %eax, %xmm3, %xmm3
-; AVX512DQ-FCP-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $1, %xmm6, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $4, %eax, %xmm3, %xmm3
-; AVX512DQ-FCP-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $1, %xmm7, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $5, %eax, %xmm3, %xmm3
-; AVX512DQ-FCP-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $2, %xmm5, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $6, %eax, %xmm3, %xmm3
-; AVX512DQ-FCP-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $2, %xmm6, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $7, %eax, %xmm3, %xmm3
-; AVX512DQ-FCP-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $2, %xmm7, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $8, %eax, %xmm3, %xmm3
-; AVX512DQ-FCP-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $3, %xmm5, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $9, %eax, %xmm3, %xmm3
-; AVX512DQ-FCP-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $3, %xmm6, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $10, %eax, %xmm3, %xmm3
-; AVX512DQ-FCP-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $3, %xmm7, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $11, %eax, %xmm3, %xmm3
-; AVX512DQ-FCP-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $4, %xmm5, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $12, %eax, %xmm3, %xmm3
-; AVX512DQ-FCP-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $4, %xmm6, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $13, %eax, %xmm3, %xmm3
-; AVX512DQ-FCP-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $4, %xmm7, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $14, %eax, %xmm3, %xmm3
-; AVX512DQ-FCP-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $5, %xmm5, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $15, %eax, %xmm3, %xmm3
-; AVX512DQ-FCP-NEXT:    vpextrb $5, %xmm1, %eax
-; AVX512DQ-FCP-NEXT:    vpextrb $5, %xmm2, %edx
-; AVX512DQ-FCP-NEXT:    vmovd %edx, %xmm7
-; AVX512DQ-FCP-NEXT:    vpinsrb $1, %eax, %xmm7, %xmm7
+; AVX512DQ-FCP-NEXT:    vpextrb $5, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $5, %xmm1, %edx
+; AVX512DQ-FCP-NEXT:    vmovd %edx, %xmm4
+; AVX512DQ-FCP-NEXT:    vpinsrb $1, %eax, %xmm4, %xmm4
 ; AVX512DQ-FCP-NEXT:    vpextrb $6, %xmm0, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
-; AVX512DQ-FCP-NEXT:    vpextrb $6, %xmm2, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
+; AVX512DQ-FCP-NEXT:    vpinsrb $2, %eax, %xmm4, %xmm4
 ; AVX512DQ-FCP-NEXT:    vpextrb $6, %xmm1, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
+; AVX512DQ-FCP-NEXT:    vpinsrb $3, %eax, %xmm4, %xmm4
+; AVX512DQ-FCP-NEXT:    vpextrb $6, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $4, %eax, %xmm4, %xmm4
 ; AVX512DQ-FCP-NEXT:    vpextrb $7, %xmm0, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
-; AVX512DQ-FCP-NEXT:    vpextrb $7, %xmm2, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
+; AVX512DQ-FCP-NEXT:    vpinsrb $5, %eax, %xmm4, %xmm4
 ; AVX512DQ-FCP-NEXT:    vpextrb $7, %xmm1, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
+; AVX512DQ-FCP-NEXT:    vpinsrb $6, %eax, %xmm4, %xmm4
+; AVX512DQ-FCP-NEXT:    vpextrb $7, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $7, %eax, %xmm4, %xmm4
 ; AVX512DQ-FCP-NEXT:    vpextrb $8, %xmm0, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
-; AVX512DQ-FCP-NEXT:    vpextrb $8, %xmm2, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
+; AVX512DQ-FCP-NEXT:    vpinsrb $8, %eax, %xmm4, %xmm4
 ; AVX512DQ-FCP-NEXT:    vpextrb $8, %xmm1, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
+; AVX512DQ-FCP-NEXT:    vpinsrb $9, %eax, %xmm4, %xmm4
+; AVX512DQ-FCP-NEXT:    vpextrb $8, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $10, %eax, %xmm4, %xmm4
 ; AVX512DQ-FCP-NEXT:    vpextrb $9, %xmm0, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
-; AVX512DQ-FCP-NEXT:    vpextrb $9, %xmm2, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
+; AVX512DQ-FCP-NEXT:    vpinsrb $11, %eax, %xmm4, %xmm4
 ; AVX512DQ-FCP-NEXT:    vpextrb $9, %xmm1, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm7
+; AVX512DQ-FCP-NEXT:    vpinsrb $12, %eax, %xmm4, %xmm4
+; AVX512DQ-FCP-NEXT:    vpextrb $9, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $13, %eax, %xmm4, %xmm4
 ; AVX512DQ-FCP-NEXT:    vpextrb $10, %xmm0, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $14, %eax, %xmm7, %xmm7
-; AVX512DQ-FCP-NEXT:    vpextrb $10, %xmm2, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $15, %eax, %xmm7, %xmm7
-; AVX512DQ-FCP-NEXT:    vpextrb $11, %xmm4, %eax
-; AVX512DQ-FCP-NEXT:    vpextrb $10, %xmm5, %edx
+; AVX512DQ-FCP-NEXT:    vpinsrb $14, %eax, %xmm4, %xmm4
+; AVX512DQ-FCP-NEXT:    vpextrb $10, %xmm1, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $15, %eax, %xmm4, %xmm4
+; AVX512DQ-FCP-NEXT:    vpextrb $11, %xmm5, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $10, %xmm7, %edx
 ; AVX512DQ-FCP-NEXT:    vmovd %edx, %xmm8
 ; AVX512DQ-FCP-NEXT:    vpinsrb $1, %eax, %xmm8, %xmm8
 ; AVX512DQ-FCP-NEXT:    vpextrb $11, %xmm6, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $2, %eax, %xmm8, %xmm8
-; AVX512DQ-FCP-NEXT:    vpextrb $11, %xmm5, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $11, %xmm7, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $3, %eax, %xmm8, %xmm8
-; AVX512DQ-FCP-NEXT:    vpextrb $12, %xmm4, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $12, %xmm5, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $4, %eax, %xmm8, %xmm8
 ; AVX512DQ-FCP-NEXT:    vpextrb $12, %xmm6, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $5, %eax, %xmm8, %xmm8
-; AVX512DQ-FCP-NEXT:    vpextrb $12, %xmm5, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $12, %xmm7, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $6, %eax, %xmm8, %xmm8
-; AVX512DQ-FCP-NEXT:    vpextrb $13, %xmm4, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $13, %xmm5, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $7, %eax, %xmm8, %xmm8
 ; AVX512DQ-FCP-NEXT:    vpextrb $13, %xmm6, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $8, %eax, %xmm8, %xmm8
-; AVX512DQ-FCP-NEXT:    vpextrb $13, %xmm5, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $13, %xmm7, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $9, %eax, %xmm8, %xmm8
-; AVX512DQ-FCP-NEXT:    vpextrb $14, %xmm4, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $14, %xmm5, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $10, %eax, %xmm8, %xmm8
 ; AVX512DQ-FCP-NEXT:    vpextrb $14, %xmm6, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $11, %eax, %xmm8, %xmm8
-; AVX512DQ-FCP-NEXT:    vpextrb $14, %xmm5, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $14, %xmm7, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $12, %eax, %xmm8, %xmm8
-; AVX512DQ-FCP-NEXT:    vpextrb $15, %xmm4, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $15, %xmm5, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $13, %eax, %xmm8, %xmm8
 ; AVX512DQ-FCP-NEXT:    vpextrb $15, %xmm6, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $14, %eax, %xmm8, %xmm8
-; AVX512DQ-FCP-NEXT:    vpextrb $15, %xmm5, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $15, %xmm7, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $15, %eax, %xmm8, %xmm8
-; AVX512DQ-FCP-NEXT:    vpextrb $5, %xmm5, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $5, %xmm7, %eax
 ; AVX512DQ-FCP-NEXT:    vpextrb $5, %xmm6, %edx
 ; AVX512DQ-FCP-NEXT:    vmovd %edx, %xmm9
 ; AVX512DQ-FCP-NEXT:    vpinsrb $1, %eax, %xmm9, %xmm9
-; AVX512DQ-FCP-NEXT:    vpextrb $6, %xmm4, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $6, %xmm5, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $2, %eax, %xmm9, %xmm9
 ; AVX512DQ-FCP-NEXT:    vpextrb $6, %xmm6, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $3, %eax, %xmm9, %xmm9
-; AVX512DQ-FCP-NEXT:    vpextrb $6, %xmm5, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $6, %xmm7, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $4, %eax, %xmm9, %xmm9
-; AVX512DQ-FCP-NEXT:    vpextrb $7, %xmm4, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $7, %xmm5, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $5, %eax, %xmm9, %xmm9
 ; AVX512DQ-FCP-NEXT:    vpextrb $7, %xmm6, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $6, %eax, %xmm9, %xmm9
-; AVX512DQ-FCP-NEXT:    vpextrb $7, %xmm5, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $7, %xmm7, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $7, %eax, %xmm9, %xmm9
-; AVX512DQ-FCP-NEXT:    vpextrb $8, %xmm4, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $8, %xmm5, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $8, %eax, %xmm9, %xmm9
 ; AVX512DQ-FCP-NEXT:    vpextrb $8, %xmm6, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $9, %eax, %xmm9, %xmm9
-; AVX512DQ-FCP-NEXT:    vpextrb $8, %xmm5, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $8, %xmm7, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $10, %eax, %xmm9, %xmm9
-; AVX512DQ-FCP-NEXT:    vpextrb $9, %xmm4, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $9, %xmm5, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $11, %eax, %xmm9, %xmm9
 ; AVX512DQ-FCP-NEXT:    vpextrb $9, %xmm6, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $12, %eax, %xmm9, %xmm9
-; AVX512DQ-FCP-NEXT:    vpextrb $9, %xmm5, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm9
-; AVX512DQ-FCP-NEXT:    vpextrb $10, %xmm4, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $14, %eax, %xmm9, %xmm9
+; AVX512DQ-FCP-NEXT:    vpextrb $9, %xmm7, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $13, %eax, %xmm9, %xmm7
+; AVX512DQ-FCP-NEXT:    vpextrb $10, %xmm5, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $14, %eax, %xmm7, %xmm5
 ; AVX512DQ-FCP-NEXT:    vpextrb $10, %xmm6, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $15, %eax, %xmm9, %xmm9
-; AVX512DQ-FCP-NEXT:    vmovd %xmm6, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $1, %eax, %xmm4, %xmm10
-; AVX512DQ-FCP-NEXT:    vmovd %xmm5, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $2, %eax, %xmm10, %xmm10
-; AVX512DQ-FCP-NEXT:    vpextrb $1, %xmm4, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $3, %eax, %xmm10, %xmm10
-; AVX512DQ-FCP-NEXT:    vpextrb $1, %xmm6, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $4, %eax, %xmm10, %xmm10
-; AVX512DQ-FCP-NEXT:    vpextrb $1, %xmm5, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $5, %eax, %xmm10, %xmm10
-; AVX512DQ-FCP-NEXT:    vpextrb $2, %xmm4, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $6, %eax, %xmm10, %xmm10
-; AVX512DQ-FCP-NEXT:    vpextrb $2, %xmm6, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $7, %eax, %xmm10, %xmm10
-; AVX512DQ-FCP-NEXT:    vpextrb $2, %xmm5, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $8, %eax, %xmm10, %xmm10
-; AVX512DQ-FCP-NEXT:    vpextrb $3, %xmm4, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $9, %eax, %xmm10, %xmm10
-; AVX512DQ-FCP-NEXT:    vpextrb $3, %xmm6, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $10, %eax, %xmm10, %xmm10
-; AVX512DQ-FCP-NEXT:    vpextrb $3, %xmm5, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $11, %eax, %xmm10, %xmm10
-; AVX512DQ-FCP-NEXT:    vpextrb $4, %xmm4, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $12, %eax, %xmm10, %xmm10
-; AVX512DQ-FCP-NEXT:    vpextrb $4, %xmm6, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $13, %eax, %xmm10, %xmm6
-; AVX512DQ-FCP-NEXT:    vpextrb $4, %xmm5, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm5
-; AVX512DQ-FCP-NEXT:    vpextrb $5, %xmm4, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $15, %eax, %xmm5, %xmm4
-; AVX512DQ-FCP-NEXT:    vmovd %xmm2, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $1, %eax, %xmm0, %xmm5
+; AVX512DQ-FCP-NEXT:    vpinsrb $15, %eax, %xmm5, %xmm5
+; AVX512DQ-FCP-NEXT:    vpextrb $11, %xmm0, %eax
+; AVX512DQ-FCP-NEXT:    vpextrb $10, %xmm2, %edx
+; AVX512DQ-FCP-NEXT:    vmovd %edx, %xmm6
+; AVX512DQ-FCP-NEXT:    vpinsrb $1, %eax, %xmm6, %xmm6
+; AVX512DQ-FCP-NEXT:    vpextrb $11, %xmm1, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $2, %eax, %xmm6, %xmm6
+; AVX512DQ-FCP-NEXT:    vpextrb $11, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $3, %eax, %xmm6, %xmm6
+; AVX512DQ-FCP-NEXT:    vpextrb $12, %xmm0, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $4, %eax, %xmm6, %xmm6
+; AVX512DQ-FCP-NEXT:    vpextrb $12, %xmm1, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $5, %eax, %xmm6, %xmm6
+; AVX512DQ-FCP-NEXT:    vpextrb $12, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $6, %eax, %xmm6, %xmm6
+; AVX512DQ-FCP-NEXT:    vpextrb $13, %xmm0, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $7, %eax, %xmm6, %xmm6
+; AVX512DQ-FCP-NEXT:    vpextrb $13, %xmm1, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $8, %eax, %xmm6, %xmm6
+; AVX512DQ-FCP-NEXT:    vpextrb $13, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $9, %eax, %xmm6, %xmm6
+; AVX512DQ-FCP-NEXT:    vpextrb $14, %xmm0, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $10, %eax, %xmm6, %xmm6
+; AVX512DQ-FCP-NEXT:    vpextrb $14, %xmm1, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $11, %eax, %xmm6, %xmm6
+; AVX512DQ-FCP-NEXT:    vpextrb $14, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $12, %eax, %xmm6, %xmm6
+; AVX512DQ-FCP-NEXT:    vpextrb $15, %xmm0, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $13, %eax, %xmm6, %xmm6
+; AVX512DQ-FCP-NEXT:    vpextrb $15, %xmm1, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $14, %eax, %xmm6, %xmm6
+; AVX512DQ-FCP-NEXT:    vpextrb $15, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $15, %eax, %xmm6, %xmm6
 ; AVX512DQ-FCP-NEXT:    vmovd %xmm1, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $2, %eax, %xmm5, %xmm5
+; AVX512DQ-FCP-NEXT:    vpinsrb $1, %eax, %xmm0, %xmm7
+; AVX512DQ-FCP-NEXT:    vmovd %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $2, %eax, %xmm7, %xmm7
 ; AVX512DQ-FCP-NEXT:    vpextrb $1, %xmm0, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $3, %eax, %xmm5, %xmm5
-; AVX512DQ-FCP-NEXT:    vpextrb $1, %xmm2, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $4, %eax, %xmm5, %xmm5
+; AVX512DQ-FCP-NEXT:    vpinsrb $3, %eax, %xmm7, %xmm7
 ; AVX512DQ-FCP-NEXT:    vpextrb $1, %xmm1, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $5, %eax, %xmm5, %xmm5
+; AVX512DQ-FCP-NEXT:    vpinsrb $4, %eax, %xmm7, %xmm7
+; AVX512DQ-FCP-NEXT:    vpextrb $1, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $5, %eax, %xmm7, %xmm7
 ; AVX512DQ-FCP-NEXT:    vpextrb $2, %xmm0, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $6, %eax, %xmm5, %xmm5
-; AVX512DQ-FCP-NEXT:    vpextrb $2, %xmm2, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $7, %eax, %xmm5, %xmm5
+; AVX512DQ-FCP-NEXT:    vpinsrb $6, %eax, %xmm7, %xmm7
 ; AVX512DQ-FCP-NEXT:    vpextrb $2, %xmm1, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $8, %eax, %xmm5, %xmm5
+; AVX512DQ-FCP-NEXT:    vpinsrb $7, %eax, %xmm7, %xmm7
+; AVX512DQ-FCP-NEXT:    vpextrb $2, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $8, %eax, %xmm7, %xmm7
 ; AVX512DQ-FCP-NEXT:    vpextrb $3, %xmm0, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $9, %eax, %xmm5, %xmm5
-; AVX512DQ-FCP-NEXT:    vpextrb $3, %xmm2, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $10, %eax, %xmm5, %xmm5
+; AVX512DQ-FCP-NEXT:    vpinsrb $9, %eax, %xmm7, %xmm7
 ; AVX512DQ-FCP-NEXT:    vpextrb $3, %xmm1, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $11, %eax, %xmm5, %xmm5
+; AVX512DQ-FCP-NEXT:    vpinsrb $10, %eax, %xmm7, %xmm7
+; AVX512DQ-FCP-NEXT:    vpextrb $3, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $11, %eax, %xmm7, %xmm7
 ; AVX512DQ-FCP-NEXT:    vpextrb $4, %xmm0, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $12, %eax, %xmm5, %xmm5
-; AVX512DQ-FCP-NEXT:    vpextrb $4, %xmm2, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $13, %eax, %xmm5, %xmm2
+; AVX512DQ-FCP-NEXT:    vpinsrb $12, %eax, %xmm7, %xmm7
 ; AVX512DQ-FCP-NEXT:    vpextrb $4, %xmm1, %eax
-; AVX512DQ-FCP-NEXT:    vpinsrb $14, %eax, %xmm2, %xmm1
+; AVX512DQ-FCP-NEXT:    vpinsrb $13, %eax, %xmm7, %xmm1
+; AVX512DQ-FCP-NEXT:    vpextrb $4, %xmm2, %eax
+; AVX512DQ-FCP-NEXT:    vpinsrb $14, %eax, %xmm1, %xmm1
 ; AVX512DQ-FCP-NEXT:    vpextrb $5, %xmm0, %eax
 ; AVX512DQ-FCP-NEXT:    vpinsrb $15, %eax, %xmm1, %xmm0
 ; AVX512DQ-FCP-NEXT:    vmovdqa %xmm0, (%rcx)
-; AVX512DQ-FCP-NEXT:    vmovdqa %xmm4, 48(%rcx)
-; AVX512DQ-FCP-NEXT:    vmovdqa %xmm9, 64(%rcx)
+; AVX512DQ-FCP-NEXT:    vmovdqa %xmm6, 32(%rcx)
+; AVX512DQ-FCP-NEXT:    vmovdqa %xmm5, 64(%rcx)
 ; AVX512DQ-FCP-NEXT:    vmovdqa %xmm8, 80(%rcx)
-; AVX512DQ-FCP-NEXT:    vmovdqa %xmm7, 16(%rcx)
-; AVX512DQ-FCP-NEXT:    vmovdqa %xmm3, 32(%rcx)
+; AVX512DQ-FCP-NEXT:    vmovdqa %xmm4, 16(%rcx)
+; AVX512DQ-FCP-NEXT:    vmovdqa %xmm3, 48(%rcx)
 ; AVX512DQ-FCP-NEXT:    retq
 ;
 ; AVX512BW-LABEL: store_i8_stride3_vf32:

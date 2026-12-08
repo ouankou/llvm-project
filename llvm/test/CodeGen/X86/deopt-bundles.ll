@@ -161,30 +161,30 @@ declare void @g_0(ptr %vl)
 
 define void @vector_deopt_bundle(<32 x ptr addrspace(1)> %val) {
 ; CHECK-LABEL: _vector_deopt_bundle:
-; CHECK: movaps  16(%rbp), %xmm8
-; CHECK-NEXT: movaps  32(%rbp), %xmm9
-; CHECK-NEXT: movaps  48(%rbp), %xmm10
-; CHECK-NEXT: movaps  64(%rbp), %xmm11
-; CHECK-NEXT: movaps  80(%rbp), %xmm12
-; CHECK-NEXT: movaps  96(%rbp), %xmm13
-; CHECK-NEXT: movaps  112(%rbp), %xmm14
-; CHECK-NEXT: movaps  128(%rbp), %xmm15
-; CHECK-NEXT: movaps  %xmm15, 240(%rsp)
-; CHECK-NEXT: movaps  %xmm14, 224(%rsp)
-; CHECK-NEXT: movaps  %xmm13, 208(%rsp)
-; CHECK-NEXT: movaps  %xmm12, 192(%rsp)
-; CHECK-NEXT: movaps  %xmm11, 176(%rsp)
-; CHECK-NEXT: movaps  %xmm10, 160(%rsp)
-; CHECK-NEXT: movaps  %xmm9, 144(%rsp)
-; CHECK-NEXT: movaps  %xmm8, 128(%rsp)
-; CHECK-NEXT: movaps  %xmm7, 112(%rsp)
-; CHECK-NEXT: movaps  %xmm6, 96(%rsp)
-; CHECK-NEXT: movaps  %xmm5, 80(%rsp)
-; CHECK-NEXT: movaps  %xmm4, 64(%rsp)
-; CHECK-NEXT: movaps  %xmm3, 48(%rsp)
-; CHECK-NEXT: movaps  %xmm2, 32(%rsp)
-; CHECK-NEXT: movaps  %xmm1, 16(%rsp)
+; CHECK: movaps  128(%rbp), %xmm8
+; CHECK-NEXT: movaps  112(%rbp), %xmm9
+; CHECK-NEXT: movaps  96(%rbp), %xmm10
+; CHECK-NEXT: movaps  80(%rbp), %xmm11
+; CHECK-NEXT: movaps  64(%rbp), %xmm12
+; CHECK-NEXT: movaps  48(%rbp), %xmm13
+; CHECK-NEXT: movaps  32(%rbp), %xmm14
+; CHECK-NEXT: movaps  16(%rbp), %xmm15
 ; CHECK-NEXT: movaps  %xmm0, (%rsp)
+; CHECK-NEXT: movaps  %xmm1, 16(%rsp)
+; CHECK-NEXT: movaps  %xmm2, 32(%rsp)
+; CHECK-NEXT: movaps  %xmm3, 48(%rsp)
+; CHECK-NEXT: movaps  %xmm4, 64(%rsp)
+; CHECK-NEXT: movaps  %xmm5, 80(%rsp)
+; CHECK-NEXT: movaps  %xmm6, 96(%rsp)
+; CHECK-NEXT: movaps  %xmm7, 112(%rsp)
+; CHECK-NEXT: movaps  %xmm15, 128(%rsp)
+; CHECK-NEXT: movaps  %xmm14, 144(%rsp)
+; CHECK-NEXT: movaps  %xmm13, 160(%rsp)
+; CHECK-NEXT: movaps  %xmm12, 176(%rsp)
+; CHECK-NEXT: movaps  %xmm11, 192(%rsp)
+; CHECK-NEXT: movaps  %xmm10, 208(%rsp)
+; CHECK-NEXT: movaps  %xmm9, 224(%rsp)
+; CHECK-NEXT: movaps  %xmm8, 240(%rsp)
   call void @unknown() [ "deopt"(<32 x ptr addrspace(1)> %val) ]
   ret void
 ; STACKMAPS: Stack Maps: callsite 2882400015

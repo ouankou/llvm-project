@@ -8,11 +8,11 @@ define void @bork(ptr nocapture align 4 %dst) nounwind {
 ; FAST:       # %bb.0:
 ; FAST-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; FAST-NEXT:    xorps %xmm0, %xmm0
-; FAST-NEXT:    movups %xmm0, 64(%eax)
-; FAST-NEXT:    movups %xmm0, 48(%eax)
-; FAST-NEXT:    movups %xmm0, 32(%eax)
-; FAST-NEXT:    movups %xmm0, 16(%eax)
 ; FAST-NEXT:    movups %xmm0, (%eax)
+; FAST-NEXT:    movups %xmm0, 16(%eax)
+; FAST-NEXT:    movups %xmm0, 32(%eax)
+; FAST-NEXT:    movups %xmm0, 48(%eax)
+; FAST-NEXT:    movups %xmm0, 64(%eax)
 ; FAST-NEXT:    retl
 ;
 ; SLOW_32-LABEL: bork:

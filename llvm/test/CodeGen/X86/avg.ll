@@ -1422,94 +1422,94 @@ define <512 x i8> @avg_v512i8_3(<512 x i8> %a, <512 x i8> %b) nounwind {
 ; SSE2-LABEL: avg_v512i8_3:
 ; SSE2:       # %bb.0:
 ; SSE2-NEXT:    movq %rdi, %rax
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 496(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 480(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 464(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 448(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 432(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 416(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 400(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 384(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 368(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 352(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 336(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 320(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 304(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 288(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 272(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 256(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 240(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 224(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 208(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 192(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 176(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 160(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 144(%rdi)
-; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm8
-; SSE2-NEXT:    movdqa %xmm8, 128(%rdi)
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm7
-; SSE2-NEXT:    movdqa %xmm7, 112(%rdi)
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm6
-; SSE2-NEXT:    movdqa %xmm6, 96(%rdi)
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm5
-; SSE2-NEXT:    movdqa %xmm5, 80(%rdi)
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm4
-; SSE2-NEXT:    movdqa %xmm4, 64(%rdi)
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm3
-; SSE2-NEXT:    movdqa %xmm3, 48(%rdi)
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm2
-; SSE2-NEXT:    movdqa %xmm2, 32(%rdi)
-; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm1
-; SSE2-NEXT:    movdqa %xmm1, 16(%rdi)
 ; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
 ; SSE2-NEXT:    movdqa %xmm0, (%rdi)
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm1
+; SSE2-NEXT:    movdqa %xmm1, 16(%rdi)
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm2
+; SSE2-NEXT:    movdqa %xmm2, 32(%rdi)
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm3
+; SSE2-NEXT:    movdqa %xmm3, 48(%rdi)
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm4
+; SSE2-NEXT:    movdqa %xmm4, 64(%rdi)
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm5
+; SSE2-NEXT:    movdqa %xmm5, 80(%rdi)
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm6
+; SSE2-NEXT:    movdqa %xmm6, 96(%rdi)
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm7
+; SSE2-NEXT:    movdqa %xmm7, 112(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 128(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 144(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 160(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 176(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 192(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 208(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 224(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 240(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 256(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 272(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 288(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 304(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 320(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 336(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 352(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 368(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 384(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 400(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 416(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 432(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 448(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 464(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 480(%rdi)
+; SSE2-NEXT:    movdqa {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    pavgb {{[0-9]+}}(%rsp), %xmm0
+; SSE2-NEXT:    movdqa %xmm0, 496(%rdi)
 ; SSE2-NEXT:    retq
 ;
 ; AVX1-LABEL: avg_v512i8_3:
@@ -1519,94 +1519,94 @@ define <512 x i8> @avg_v512i8_3(<512 x i8> %a, <512 x i8> %b) nounwind {
 ; AVX1-NEXT:    andq $-32, %rsp
 ; AVX1-NEXT:    subq $32, %rsp
 ; AVX1-NEXT:    movq %rdi, %rax
-; AVX1-NEXT:    vmovdqa 256(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 768(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 496(%rdi)
-; AVX1-NEXT:    vmovdqa 240(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 752(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 480(%rdi)
-; AVX1-NEXT:    vmovdqa 224(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 736(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 464(%rdi)
-; AVX1-NEXT:    vmovdqa 208(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 720(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 448(%rdi)
-; AVX1-NEXT:    vmovdqa 192(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 704(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 432(%rdi)
-; AVX1-NEXT:    vmovdqa 176(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 688(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 416(%rdi)
-; AVX1-NEXT:    vmovdqa 160(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 672(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 400(%rdi)
-; AVX1-NEXT:    vmovdqa 144(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 656(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 384(%rdi)
-; AVX1-NEXT:    vmovdqa 128(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 640(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 368(%rdi)
-; AVX1-NEXT:    vmovdqa 112(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 624(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 352(%rdi)
-; AVX1-NEXT:    vmovdqa 96(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 608(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 336(%rdi)
-; AVX1-NEXT:    vmovdqa 80(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 592(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 320(%rdi)
-; AVX1-NEXT:    vmovdqa 64(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 576(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 304(%rdi)
-; AVX1-NEXT:    vmovdqa 48(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 560(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 288(%rdi)
-; AVX1-NEXT:    vmovdqa 32(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 544(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 272(%rdi)
-; AVX1-NEXT:    vmovdqa 16(%rbp), %xmm8
-; AVX1-NEXT:    vpavgb 528(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 256(%rdi)
-; AVX1-NEXT:    vextractf128 $1, %ymm7, %xmm8
-; AVX1-NEXT:    vpavgb 512(%rbp), %xmm8, %xmm8
-; AVX1-NEXT:    vmovdqa %xmm8, 240(%rdi)
-; AVX1-NEXT:    vpavgb 496(%rbp), %xmm7, %xmm7
-; AVX1-NEXT:    vmovdqa %xmm7, 224(%rdi)
-; AVX1-NEXT:    vextractf128 $1, %ymm6, %xmm7
-; AVX1-NEXT:    vpavgb 480(%rbp), %xmm7, %xmm7
-; AVX1-NEXT:    vmovdqa %xmm7, 208(%rdi)
-; AVX1-NEXT:    vpavgb 464(%rbp), %xmm6, %xmm6
-; AVX1-NEXT:    vmovdqa %xmm6, 192(%rdi)
-; AVX1-NEXT:    vextractf128 $1, %ymm5, %xmm6
-; AVX1-NEXT:    vpavgb 448(%rbp), %xmm6, %xmm6
-; AVX1-NEXT:    vmovdqa %xmm6, 176(%rdi)
-; AVX1-NEXT:    vpavgb 432(%rbp), %xmm5, %xmm5
-; AVX1-NEXT:    vmovdqa %xmm5, 160(%rdi)
-; AVX1-NEXT:    vextractf128 $1, %ymm4, %xmm5
-; AVX1-NEXT:    vpavgb 416(%rbp), %xmm5, %xmm5
-; AVX1-NEXT:    vmovdqa %xmm5, 144(%rdi)
-; AVX1-NEXT:    vpavgb 400(%rbp), %xmm4, %xmm4
-; AVX1-NEXT:    vmovdqa %xmm4, 128(%rdi)
-; AVX1-NEXT:    vextractf128 $1, %ymm3, %xmm4
-; AVX1-NEXT:    vpavgb 384(%rbp), %xmm4, %xmm4
-; AVX1-NEXT:    vmovdqa %xmm4, 112(%rdi)
-; AVX1-NEXT:    vpavgb 368(%rbp), %xmm3, %xmm3
-; AVX1-NEXT:    vmovdqa %xmm3, 96(%rdi)
-; AVX1-NEXT:    vextractf128 $1, %ymm2, %xmm3
-; AVX1-NEXT:    vpavgb 352(%rbp), %xmm3, %xmm3
-; AVX1-NEXT:    vmovdqa %xmm3, 80(%rdi)
-; AVX1-NEXT:    vpavgb 336(%rbp), %xmm2, %xmm2
-; AVX1-NEXT:    vmovdqa %xmm2, 64(%rdi)
-; AVX1-NEXT:    vextractf128 $1, %ymm1, %xmm2
-; AVX1-NEXT:    vpavgb 320(%rbp), %xmm2, %xmm2
-; AVX1-NEXT:    vmovdqa %xmm2, 48(%rdi)
-; AVX1-NEXT:    vpavgb 304(%rbp), %xmm1, %xmm1
-; AVX1-NEXT:    vmovdqa %xmm1, 32(%rdi)
-; AVX1-NEXT:    vextractf128 $1, %ymm0, %xmm1
-; AVX1-NEXT:    vpavgb 288(%rbp), %xmm1, %xmm1
-; AVX1-NEXT:    vmovdqa %xmm1, 16(%rdi)
-; AVX1-NEXT:    vpavgb 272(%rbp), %xmm0, %xmm0
-; AVX1-NEXT:    vmovdqa %xmm0, (%rdi)
+; AVX1-NEXT:    vpavgb 272(%rbp), %xmm0, %xmm8
+; AVX1-NEXT:    vmovdqa %xmm8, (%rdi)
+; AVX1-NEXT:    vextractf128 $1, %ymm0, %xmm0
+; AVX1-NEXT:    vpavgb 288(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 16(%rdi)
+; AVX1-NEXT:    vpavgb 304(%rbp), %xmm1, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 32(%rdi)
+; AVX1-NEXT:    vextractf128 $1, %ymm1, %xmm0
+; AVX1-NEXT:    vpavgb 320(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 48(%rdi)
+; AVX1-NEXT:    vpavgb 336(%rbp), %xmm2, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 64(%rdi)
+; AVX1-NEXT:    vextractf128 $1, %ymm2, %xmm0
+; AVX1-NEXT:    vpavgb 352(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 80(%rdi)
+; AVX1-NEXT:    vpavgb 368(%rbp), %xmm3, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 96(%rdi)
+; AVX1-NEXT:    vextractf128 $1, %ymm3, %xmm0
+; AVX1-NEXT:    vpavgb 384(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 112(%rdi)
+; AVX1-NEXT:    vpavgb 400(%rbp), %xmm4, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 128(%rdi)
+; AVX1-NEXT:    vextractf128 $1, %ymm4, %xmm0
+; AVX1-NEXT:    vpavgb 416(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 144(%rdi)
+; AVX1-NEXT:    vpavgb 432(%rbp), %xmm5, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 160(%rdi)
+; AVX1-NEXT:    vextractf128 $1, %ymm5, %xmm0
+; AVX1-NEXT:    vpavgb 448(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 176(%rdi)
+; AVX1-NEXT:    vpavgb 464(%rbp), %xmm6, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 192(%rdi)
+; AVX1-NEXT:    vextractf128 $1, %ymm6, %xmm0
+; AVX1-NEXT:    vpavgb 480(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 208(%rdi)
+; AVX1-NEXT:    vpavgb 496(%rbp), %xmm7, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 224(%rdi)
+; AVX1-NEXT:    vextractf128 $1, %ymm7, %xmm0
+; AVX1-NEXT:    vpavgb 512(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 240(%rdi)
+; AVX1-NEXT:    vmovdqa 16(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 528(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 256(%rdi)
+; AVX1-NEXT:    vmovdqa 32(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 544(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 272(%rdi)
+; AVX1-NEXT:    vmovdqa 48(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 560(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 288(%rdi)
+; AVX1-NEXT:    vmovdqa 64(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 576(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 304(%rdi)
+; AVX1-NEXT:    vmovdqa 80(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 592(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 320(%rdi)
+; AVX1-NEXT:    vmovdqa 96(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 608(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 336(%rdi)
+; AVX1-NEXT:    vmovdqa 112(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 624(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 352(%rdi)
+; AVX1-NEXT:    vmovdqa 128(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 640(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 368(%rdi)
+; AVX1-NEXT:    vmovdqa 144(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 656(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 384(%rdi)
+; AVX1-NEXT:    vmovdqa 160(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 672(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 400(%rdi)
+; AVX1-NEXT:    vmovdqa 176(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 688(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 416(%rdi)
+; AVX1-NEXT:    vmovdqa 192(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 704(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 432(%rdi)
+; AVX1-NEXT:    vmovdqa 208(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 720(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 448(%rdi)
+; AVX1-NEXT:    vmovdqa 224(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 736(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 464(%rdi)
+; AVX1-NEXT:    vmovdqa 240(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 752(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 480(%rdi)
+; AVX1-NEXT:    vmovdqa 256(%rbp), %xmm0
+; AVX1-NEXT:    vpavgb 768(%rbp), %xmm0, %xmm0
+; AVX1-NEXT:    vmovdqa %xmm0, 496(%rdi)
 ; AVX1-NEXT:    movq %rbp, %rsp
 ; AVX1-NEXT:    popq %rbp
 ; AVX1-NEXT:    vzeroupper
@@ -1619,46 +1619,46 @@ define <512 x i8> @avg_v512i8_3(<512 x i8> %a, <512 x i8> %b) nounwind {
 ; AVX2-NEXT:    andq $-32, %rsp
 ; AVX2-NEXT:    subq $32, %rsp
 ; AVX2-NEXT:    movq %rdi, %rax
-; AVX2-NEXT:    vmovdqa 240(%rbp), %ymm8
-; AVX2-NEXT:    vmovdqa 208(%rbp), %ymm9
-; AVX2-NEXT:    vmovdqa 176(%rbp), %ymm10
-; AVX2-NEXT:    vmovdqa 144(%rbp), %ymm11
-; AVX2-NEXT:    vmovdqa 112(%rbp), %ymm12
-; AVX2-NEXT:    vmovdqa 80(%rbp), %ymm13
-; AVX2-NEXT:    vmovdqa 48(%rbp), %ymm14
-; AVX2-NEXT:    vmovdqa 16(%rbp), %ymm15
-; AVX2-NEXT:    vpavgb 272(%rbp), %ymm0, %ymm0
-; AVX2-NEXT:    vpavgb 304(%rbp), %ymm1, %ymm1
-; AVX2-NEXT:    vpavgb 336(%rbp), %ymm2, %ymm2
-; AVX2-NEXT:    vpavgb 368(%rbp), %ymm3, %ymm3
-; AVX2-NEXT:    vpavgb 400(%rbp), %ymm4, %ymm4
-; AVX2-NEXT:    vpavgb 432(%rbp), %ymm5, %ymm5
-; AVX2-NEXT:    vpavgb 464(%rbp), %ymm6, %ymm6
+; AVX2-NEXT:    vmovdqa 16(%rbp), %ymm8
+; AVX2-NEXT:    vmovdqa 48(%rbp), %ymm9
+; AVX2-NEXT:    vmovdqa 80(%rbp), %ymm10
+; AVX2-NEXT:    vmovdqa 112(%rbp), %ymm11
+; AVX2-NEXT:    vmovdqa 144(%rbp), %ymm12
+; AVX2-NEXT:    vmovdqa 176(%rbp), %ymm13
+; AVX2-NEXT:    vmovdqa 208(%rbp), %ymm14
+; AVX2-NEXT:    vmovdqa 240(%rbp), %ymm15
+; AVX2-NEXT:    vpavgb 752(%rbp), %ymm15, %ymm15
+; AVX2-NEXT:    vpavgb 720(%rbp), %ymm14, %ymm14
+; AVX2-NEXT:    vpavgb 688(%rbp), %ymm13, %ymm13
+; AVX2-NEXT:    vpavgb 656(%rbp), %ymm12, %ymm12
+; AVX2-NEXT:    vpavgb 624(%rbp), %ymm11, %ymm11
+; AVX2-NEXT:    vpavgb 592(%rbp), %ymm10, %ymm10
+; AVX2-NEXT:    vpavgb 560(%rbp), %ymm9, %ymm9
+; AVX2-NEXT:    vpavgb 528(%rbp), %ymm8, %ymm8
 ; AVX2-NEXT:    vpavgb 496(%rbp), %ymm7, %ymm7
-; AVX2-NEXT:    vpavgb 528(%rbp), %ymm15, %ymm15
-; AVX2-NEXT:    vpavgb 560(%rbp), %ymm14, %ymm14
-; AVX2-NEXT:    vpavgb 592(%rbp), %ymm13, %ymm13
-; AVX2-NEXT:    vpavgb 624(%rbp), %ymm12, %ymm12
-; AVX2-NEXT:    vpavgb 656(%rbp), %ymm11, %ymm11
-; AVX2-NEXT:    vpavgb 688(%rbp), %ymm10, %ymm10
-; AVX2-NEXT:    vpavgb 720(%rbp), %ymm9, %ymm9
-; AVX2-NEXT:    vpavgb 752(%rbp), %ymm8, %ymm8
-; AVX2-NEXT:    vmovdqa %ymm8, 480(%rdi)
-; AVX2-NEXT:    vmovdqa %ymm9, 448(%rdi)
-; AVX2-NEXT:    vmovdqa %ymm10, 416(%rdi)
-; AVX2-NEXT:    vmovdqa %ymm11, 384(%rdi)
-; AVX2-NEXT:    vmovdqa %ymm12, 352(%rdi)
-; AVX2-NEXT:    vmovdqa %ymm13, 320(%rdi)
-; AVX2-NEXT:    vmovdqa %ymm14, 288(%rdi)
-; AVX2-NEXT:    vmovdqa %ymm15, 256(%rdi)
-; AVX2-NEXT:    vmovdqa %ymm7, 224(%rdi)
-; AVX2-NEXT:    vmovdqa %ymm6, 192(%rdi)
-; AVX2-NEXT:    vmovdqa %ymm5, 160(%rdi)
-; AVX2-NEXT:    vmovdqa %ymm4, 128(%rdi)
-; AVX2-NEXT:    vmovdqa %ymm3, 96(%rdi)
-; AVX2-NEXT:    vmovdqa %ymm2, 64(%rdi)
-; AVX2-NEXT:    vmovdqa %ymm1, 32(%rdi)
+; AVX2-NEXT:    vpavgb 464(%rbp), %ymm6, %ymm6
+; AVX2-NEXT:    vpavgb 432(%rbp), %ymm5, %ymm5
+; AVX2-NEXT:    vpavgb 400(%rbp), %ymm4, %ymm4
+; AVX2-NEXT:    vpavgb 368(%rbp), %ymm3, %ymm3
+; AVX2-NEXT:    vpavgb 336(%rbp), %ymm2, %ymm2
+; AVX2-NEXT:    vpavgb 304(%rbp), %ymm1, %ymm1
+; AVX2-NEXT:    vpavgb 272(%rbp), %ymm0, %ymm0
 ; AVX2-NEXT:    vmovdqa %ymm0, (%rdi)
+; AVX2-NEXT:    vmovdqa %ymm1, 32(%rdi)
+; AVX2-NEXT:    vmovdqa %ymm2, 64(%rdi)
+; AVX2-NEXT:    vmovdqa %ymm3, 96(%rdi)
+; AVX2-NEXT:    vmovdqa %ymm4, 128(%rdi)
+; AVX2-NEXT:    vmovdqa %ymm5, 160(%rdi)
+; AVX2-NEXT:    vmovdqa %ymm6, 192(%rdi)
+; AVX2-NEXT:    vmovdqa %ymm7, 224(%rdi)
+; AVX2-NEXT:    vmovdqa %ymm8, 256(%rdi)
+; AVX2-NEXT:    vmovdqa %ymm9, 288(%rdi)
+; AVX2-NEXT:    vmovdqa %ymm10, 320(%rdi)
+; AVX2-NEXT:    vmovdqa %ymm11, 352(%rdi)
+; AVX2-NEXT:    vmovdqa %ymm12, 384(%rdi)
+; AVX2-NEXT:    vmovdqa %ymm13, 416(%rdi)
+; AVX2-NEXT:    vmovdqa %ymm14, 448(%rdi)
+; AVX2-NEXT:    vmovdqa %ymm15, 480(%rdi)
 ; AVX2-NEXT:    movq %rbp, %rsp
 ; AVX2-NEXT:    popq %rbp
 ; AVX2-NEXT:    vzeroupper
@@ -1671,46 +1671,46 @@ define <512 x i8> @avg_v512i8_3(<512 x i8> %a, <512 x i8> %b) nounwind {
 ; AVX512F-NEXT:    andq $-64, %rsp
 ; AVX512F-NEXT:    subq $64, %rsp
 ; AVX512F-NEXT:    movq %rdi, %rax
-; AVX512F-NEXT:    vpavgb 16(%rbp), %ymm0, %ymm8
-; AVX512F-NEXT:    vextracti64x4 $1, %zmm0, %ymm0
-; AVX512F-NEXT:    vpavgb 48(%rbp), %ymm0, %ymm0
-; AVX512F-NEXT:    vpavgb 80(%rbp), %ymm1, %ymm9
-; AVX512F-NEXT:    vextracti64x4 $1, %zmm1, %ymm1
-; AVX512F-NEXT:    vpavgb 112(%rbp), %ymm1, %ymm1
-; AVX512F-NEXT:    vpavgb 144(%rbp), %ymm2, %ymm10
-; AVX512F-NEXT:    vextracti64x4 $1, %zmm2, %ymm2
-; AVX512F-NEXT:    vpavgb 176(%rbp), %ymm2, %ymm2
-; AVX512F-NEXT:    vpavgb 208(%rbp), %ymm3, %ymm11
-; AVX512F-NEXT:    vextracti64x4 $1, %zmm3, %ymm3
-; AVX512F-NEXT:    vpavgb 240(%rbp), %ymm3, %ymm3
-; AVX512F-NEXT:    vpavgb 272(%rbp), %ymm4, %ymm12
-; AVX512F-NEXT:    vextracti64x4 $1, %zmm4, %ymm4
-; AVX512F-NEXT:    vpavgb 304(%rbp), %ymm4, %ymm4
-; AVX512F-NEXT:    vpavgb 336(%rbp), %ymm5, %ymm13
-; AVX512F-NEXT:    vextracti64x4 $1, %zmm5, %ymm5
-; AVX512F-NEXT:    vpavgb 368(%rbp), %ymm5, %ymm5
-; AVX512F-NEXT:    vpavgb 400(%rbp), %ymm6, %ymm14
-; AVX512F-NEXT:    vextracti64x4 $1, %zmm6, %ymm6
-; AVX512F-NEXT:    vpavgb 432(%rbp), %ymm6, %ymm6
-; AVX512F-NEXT:    vpavgb 464(%rbp), %ymm7, %ymm15
-; AVX512F-NEXT:    vextracti64x4 $1, %zmm7, %ymm7
-; AVX512F-NEXT:    vpavgb 496(%rbp), %ymm7, %ymm7
-; AVX512F-NEXT:    vmovdqa %ymm7, 480(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm15, 448(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm6, 416(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm14, 384(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm5, 352(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm13, 320(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm4, 288(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm12, 256(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm3, 224(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm11, 192(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm2, 160(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm10, 128(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm1, 96(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm9, 64(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm0, 32(%rdi)
-; AVX512F-NEXT:    vmovdqa %ymm8, (%rdi)
+; AVX512F-NEXT:    vextracti64x4 $1, %zmm7, %ymm8
+; AVX512F-NEXT:    vpavgb 496(%rbp), %ymm8, %ymm8
+; AVX512F-NEXT:    vpavgb 464(%rbp), %ymm7, %ymm7
+; AVX512F-NEXT:    vextracti64x4 $1, %zmm6, %ymm9
+; AVX512F-NEXT:    vpavgb 432(%rbp), %ymm9, %ymm9
+; AVX512F-NEXT:    vpavgb 400(%rbp), %ymm6, %ymm6
+; AVX512F-NEXT:    vextracti64x4 $1, %zmm5, %ymm10
+; AVX512F-NEXT:    vpavgb 368(%rbp), %ymm10, %ymm10
+; AVX512F-NEXT:    vpavgb 336(%rbp), %ymm5, %ymm5
+; AVX512F-NEXT:    vextracti64x4 $1, %zmm4, %ymm11
+; AVX512F-NEXT:    vpavgb 304(%rbp), %ymm11, %ymm11
+; AVX512F-NEXT:    vpavgb 272(%rbp), %ymm4, %ymm4
+; AVX512F-NEXT:    vextracti64x4 $1, %zmm3, %ymm12
+; AVX512F-NEXT:    vpavgb 240(%rbp), %ymm12, %ymm12
+; AVX512F-NEXT:    vpavgb 208(%rbp), %ymm3, %ymm3
+; AVX512F-NEXT:    vextracti64x4 $1, %zmm2, %ymm13
+; AVX512F-NEXT:    vpavgb 176(%rbp), %ymm13, %ymm13
+; AVX512F-NEXT:    vpavgb 144(%rbp), %ymm2, %ymm2
+; AVX512F-NEXT:    vextracti64x4 $1, %zmm1, %ymm14
+; AVX512F-NEXT:    vpavgb 112(%rbp), %ymm14, %ymm14
+; AVX512F-NEXT:    vpavgb 80(%rbp), %ymm1, %ymm1
+; AVX512F-NEXT:    vextracti64x4 $1, %zmm0, %ymm15
+; AVX512F-NEXT:    vpavgb 48(%rbp), %ymm15, %ymm15
+; AVX512F-NEXT:    vpavgb 16(%rbp), %ymm0, %ymm0
+; AVX512F-NEXT:    vmovdqa %ymm0, (%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm15, 32(%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm1, 64(%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm14, 96(%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm2, 128(%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm13, 160(%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm3, 192(%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm12, 224(%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm4, 256(%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm11, 288(%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm5, 320(%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm10, 352(%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm6, 384(%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm9, 416(%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm7, 448(%rdi)
+; AVX512F-NEXT:    vmovdqa %ymm8, 480(%rdi)
 ; AVX512F-NEXT:    movq %rbp, %rsp
 ; AVX512F-NEXT:    popq %rbp
 ; AVX512F-NEXT:    vzeroupper
@@ -1723,22 +1723,22 @@ define <512 x i8> @avg_v512i8_3(<512 x i8> %a, <512 x i8> %b) nounwind {
 ; AVX512BW-NEXT:    andq $-64, %rsp
 ; AVX512BW-NEXT:    subq $64, %rsp
 ; AVX512BW-NEXT:    movq %rdi, %rax
-; AVX512BW-NEXT:    vpavgb 16(%rbp), %zmm0, %zmm0
-; AVX512BW-NEXT:    vpavgb 80(%rbp), %zmm1, %zmm1
-; AVX512BW-NEXT:    vpavgb 144(%rbp), %zmm2, %zmm2
-; AVX512BW-NEXT:    vpavgb 208(%rbp), %zmm3, %zmm3
-; AVX512BW-NEXT:    vpavgb 272(%rbp), %zmm4, %zmm4
-; AVX512BW-NEXT:    vpavgb 336(%rbp), %zmm5, %zmm5
-; AVX512BW-NEXT:    vpavgb 400(%rbp), %zmm6, %zmm6
 ; AVX512BW-NEXT:    vpavgb 464(%rbp), %zmm7, %zmm7
-; AVX512BW-NEXT:    vmovdqa64 %zmm7, 448(%rdi)
-; AVX512BW-NEXT:    vmovdqa64 %zmm6, 384(%rdi)
-; AVX512BW-NEXT:    vmovdqa64 %zmm5, 320(%rdi)
-; AVX512BW-NEXT:    vmovdqa64 %zmm4, 256(%rdi)
-; AVX512BW-NEXT:    vmovdqa64 %zmm3, 192(%rdi)
-; AVX512BW-NEXT:    vmovdqa64 %zmm2, 128(%rdi)
-; AVX512BW-NEXT:    vmovdqa64 %zmm1, 64(%rdi)
+; AVX512BW-NEXT:    vpavgb 400(%rbp), %zmm6, %zmm6
+; AVX512BW-NEXT:    vpavgb 336(%rbp), %zmm5, %zmm5
+; AVX512BW-NEXT:    vpavgb 272(%rbp), %zmm4, %zmm4
+; AVX512BW-NEXT:    vpavgb 208(%rbp), %zmm3, %zmm3
+; AVX512BW-NEXT:    vpavgb 144(%rbp), %zmm2, %zmm2
+; AVX512BW-NEXT:    vpavgb 80(%rbp), %zmm1, %zmm1
+; AVX512BW-NEXT:    vpavgb 16(%rbp), %zmm0, %zmm0
 ; AVX512BW-NEXT:    vmovdqa64 %zmm0, (%rdi)
+; AVX512BW-NEXT:    vmovdqa64 %zmm1, 64(%rdi)
+; AVX512BW-NEXT:    vmovdqa64 %zmm2, 128(%rdi)
+; AVX512BW-NEXT:    vmovdqa64 %zmm3, 192(%rdi)
+; AVX512BW-NEXT:    vmovdqa64 %zmm4, 256(%rdi)
+; AVX512BW-NEXT:    vmovdqa64 %zmm5, 320(%rdi)
+; AVX512BW-NEXT:    vmovdqa64 %zmm6, 384(%rdi)
+; AVX512BW-NEXT:    vmovdqa64 %zmm7, 448(%rdi)
 ; AVX512BW-NEXT:    movq %rbp, %rsp
 ; AVX512BW-NEXT:    popq %rbp
 ; AVX512BW-NEXT:    vzeroupper

@@ -206,18 +206,18 @@ for.body.i:                                       ; preds = %for.body.i, %entry
 define void @blendv_split(ptr %p, <8 x i32> %cond, <8 x i32> %a, <8 x i32> %x, <8 x i32> %y, <8 x i32> %z, <8 x i32> %w) {
 ; AVX1-LABEL: blendv_split:
 ; AVX1:       ## %bb.0:
-; AVX1-NEXT:    vextractf128 $1, %ymm1, %xmm4
 ; AVX1-NEXT:    vpmovzxdq {{.*#+}} xmm2 = xmm2[0],zero,xmm2[1],zero
-; AVX1-NEXT:    vpslld %xmm2, %xmm4, %xmm5
-; AVX1-NEXT:    vpslld %xmm2, %xmm1, %xmm2
+; AVX1-NEXT:    vpslld %xmm2, %xmm1, %xmm4
+; AVX1-NEXT:    vextractf128 $1, %ymm1, %xmm5
+; AVX1-NEXT:    vpslld %xmm2, %xmm5, %xmm2
 ; AVX1-NEXT:    vpmovzxdq {{.*#+}} xmm3 = xmm3[0],zero,xmm3[1],zero
-; AVX1-NEXT:    vpslld %xmm3, %xmm4, %xmm4
 ; AVX1-NEXT:    vpslld %xmm3, %xmm1, %xmm1
-; AVX1-NEXT:    vblendvps %xmm0, %xmm2, %xmm1, %xmm1
-; AVX1-NEXT:    vextractf128 $1, %ymm0, %xmm0
-; AVX1-NEXT:    vblendvps %xmm0, %xmm5, %xmm4, %xmm0
-; AVX1-NEXT:    vmovups %xmm0, 16(%rdi)
-; AVX1-NEXT:    vmovups %xmm1, (%rdi)
+; AVX1-NEXT:    vpslld %xmm3, %xmm5, %xmm3
+; AVX1-NEXT:    vextractf128 $1, %ymm0, %xmm5
+; AVX1-NEXT:    vblendvps %xmm5, %xmm2, %xmm3, %xmm2
+; AVX1-NEXT:    vblendvps %xmm0, %xmm4, %xmm1, %xmm0
+; AVX1-NEXT:    vmovups %xmm0, (%rdi)
+; AVX1-NEXT:    vmovups %xmm2, 16(%rdi)
 ; AVX1-NEXT:    vzeroupper
 ; AVX1-NEXT:    retq
 ;

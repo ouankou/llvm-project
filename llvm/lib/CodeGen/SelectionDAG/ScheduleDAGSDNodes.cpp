@@ -33,11 +33,13 @@
 #include "llvm/Support/Debug.h"
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/Target/TargetMachine.h"
+#include <optional>
 using namespace llvm;
 
 #define DEBUG_TYPE "pre-RA-sched"
 
 STATISTIC(LoadsClustered, "Number of loads clustered together");
+STATISTIC(StoresOrdered, "Number of stores ordered by increasing address");
 
 ScheduleDAGSDNodes::ScheduleDAGSDNodes(MachineFunction &mf)
     : ScheduleDAG(mf), InstrItins(mf.getSubtarget().getInstrItineraryData()) {}
@@ -527,6 +529,70 @@ void ScheduleDAGSDNodes::AddSchedEdges() {
   }
 }
 
+/// OrderNeighboringStores - Stores that only share an input chain, such as the
+/// parts of a split vector store, are otherwise unordered, and the bottom-up
+/// schedulers tend to emit them in decreasing address order. Find stores of the
+/// same chain and base pointer, and add artificial edges that order the pairs
+/// the target accepts by increasing offset.
+void ScheduleDAGSDNodes::OrderNeighboringStores() {
+  auto IsCandidate = [this](SDNode *N) {
+    return N->isMachineOpcode() && TII->get(N->getMachineOpcode()).mayStore() &&
+           !N->getGluedNode() && !N->getGluedUser();
+  };
+
+  std::optional<ScheduleDAGTopologicalSort> Topo;
+  SmallPtrSet<SDNode *, 16> Visited;
+  SmallVector<std::pair<int64_t, SDNode *>, 4> Stores;
+  for (SUnit &SU : SUnits) {
+    SDNode *Node = SU.getNode();
+    if (!IsCandidate(Node) || !Visited.insert(Node).second)
+      continue;
+    SDValue Chain = Node->getOperand(Node->getNumOperands() - 1);
+    if (Chain.getValueType() != MVT::Other)
+      continue;
+
+    // As in ClusterNeighboringLoads, keep the use count low before a match.
+    Stores.clear();
+    unsigned UseCount = 0;
+    for (SDNode::user_iterator I = Chain->user_begin(), E = Chain->user_end();
+         I != E && UseCount < 100; ++I, ++UseCount) {
+      SDNode *User = *I;
+      int64_t Offset1, Offset2;
+      if (I.getUse().getResNo() != Chain.getResNo() || Visited.count(User) ||
+          !IsCandidate(User) ||
+          !TII->areStoresToSameBasePtr(Node, User, Offset1, Offset2) ||
+          Offset1 == Offset2)
+        continue;
+      if (Stores.empty())
+        Stores.emplace_back(Offset1, Node);
+      Stores.emplace_back(Offset2, User);
+      Visited.insert(User);
+      UseCount = 0;
+    }
+
+    llvm::stable_sort(Stores, llvm::less_first());
+    for (unsigned I = 1, E = Stores.size(); I < E; ++I) {
+      auto [Offset1, Store1] = Stores[I - 1];
+      auto [Offset2, Store2] = Stores[I];
+      if (Offset1 == Offset2 ||
+          !TII->shouldOrderStores(Store1, Store2, Offset1, Offset2))
+        continue;
+      SUnit *SU1 = &SUnits[Store1->getNodeId()];
+      SUnit *SU2 = &SUnits[Store2->getNodeId()];
+      if (!Topo) {
+        Topo.emplace(SUnits, nullptr);
+        Topo->InitDAGTopologicalSorting();
+      }
+      // Store1 may depend on Store2, e.g. through a load of Store2's memory.
+      if (Topo->WillCreateCycle(SU2, SU1))
+        continue;
+      Topo->AddPred(SU2, SU1);
+      SU2->addPred(SDep(SU1, SDep::Artificial));
+      ++StoresOrdered;
+    }
+  }
+}
+
 /// BuildSchedGraph - Build the SUnit graph from the selection dag that we
 /// are input.  This SUnit graph is similar to the SelectionDAG, but
 /// excludes nodes that aren't interesting to scheduling, and represents
@@ -538,6 +604,8 @@ void ScheduleDAGSDNodes::BuildSchedGraph() {
   BuildSchedUnits();
   // Compute all the scheduling dependencies between nodes.
   AddSchedEdges();
+  // Order stores to neighboring addresses.
+  OrderNeighboringStores();
 }
 
 // Initialize NumNodeDefs for the current Node's opcode.

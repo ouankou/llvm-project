@@ -436,9 +436,9 @@ define i1 @scalar_i128_lowestbit_eq(i128 %x, i128 %y) nounwind {
 ; X86-SSE2-NEXT:    subl $44, %esp
 ; X86-SSE2-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-SSE2-NEXT:    movaps {{[0-9]+}}(%esp), %xmm0
-; X86-SSE2-NEXT:    xorps %xmm1, %xmm1
-; X86-SSE2-NEXT:    movaps %xmm1, {{[0-9]+}}(%esp)
 ; X86-SSE2-NEXT:    movaps %xmm0, (%esp)
+; X86-SSE2-NEXT:    xorps %xmm0, %xmm0
+; X86-SSE2-NEXT:    movaps %xmm0, {{[0-9]+}}(%esp)
 ; X86-SSE2-NEXT:    movl %eax, %ecx
 ; X86-SSE2-NEXT:    shrb $3, %cl
 ; X86-SSE2-NEXT:    andl $12, %ecx
@@ -453,9 +453,9 @@ define i1 @scalar_i128_lowestbit_eq(i128 %x, i128 %y) nounwind {
 ; X86-BMI2-AVX2-NEXT:    subl $44, %esp
 ; X86-BMI2-AVX2-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-BMI2-AVX2-NEXT:    vmovaps {{[0-9]+}}(%esp), %xmm0
-; X86-BMI2-AVX2-NEXT:    vxorps %xmm1, %xmm1, %xmm1
-; X86-BMI2-AVX2-NEXT:    vmovaps %xmm1, {{[0-9]+}}(%esp)
 ; X86-BMI2-AVX2-NEXT:    vmovaps %xmm0, (%esp)
+; X86-BMI2-AVX2-NEXT:    vxorps %xmm0, %xmm0, %xmm0
+; X86-BMI2-AVX2-NEXT:    vmovaps %xmm0, {{[0-9]+}}(%esp)
 ; X86-BMI2-AVX2-NEXT:    movl %eax, %ecx
 ; X86-BMI2-AVX2-NEXT:    shrb $3, %cl
 ; X86-BMI2-AVX2-NEXT:    andl $12, %ecx

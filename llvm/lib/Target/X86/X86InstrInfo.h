@@ -552,6 +552,14 @@ public:
                                int64_t Offset2,
                                unsigned NumLoads) const override;
 
+  bool areStoresToSameBasePtr(SDNode *Store1, SDNode *Store2, int64_t &Offset1,
+                              int64_t &Offset2) const override;
+
+  /// Order adjacent full-width vector stores of the same size by increasing
+  /// address.
+  bool shouldOrderStores(SDNode *Store1, SDNode *Store2, int64_t Offset1,
+                         int64_t Offset2) const override;
+
   void insertNoop(MachineBasicBlock &MBB,
                   MachineBasicBlock::iterator MI) const override;
 

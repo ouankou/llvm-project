@@ -549,15 +549,15 @@ define void @memset_32(ptr %a) nounwind  {
 ; NEHALEM-LABEL: memset_32:
 ; NEHALEM:       # %bb.0: # %entry
 ; NEHALEM-NEXT:    xorps %xmm0, %xmm0
-; NEHALEM-NEXT:    movups %xmm0, 16(%rdi)
 ; NEHALEM-NEXT:    movups %xmm0, (%rdi)
+; NEHALEM-NEXT:    movups %xmm0, 16(%rdi)
 ; NEHALEM-NEXT:    retq
 ;
 ; SANDYBRIDGE-LABEL: memset_32:
 ; SANDYBRIDGE:       # %bb.0: # %entry
 ; SANDYBRIDGE-NEXT:    vxorps %xmm0, %xmm0, %xmm0
-; SANDYBRIDGE-NEXT:    vmovups %xmm0, 16(%rdi)
 ; SANDYBRIDGE-NEXT:    vmovups %xmm0, (%rdi)
+; SANDYBRIDGE-NEXT:    vmovups %xmm0, 16(%rdi)
 ; SANDYBRIDGE-NEXT:    retq
 ;
 ; SKYLAKE-LABEL: memset_32:
@@ -594,15 +594,15 @@ define void @memset_32_align32(ptr %a) nounwind  {
 ; CORE2-LABEL: memset_32_align32:
 ; CORE2:       # %bb.0: # %entry
 ; CORE2-NEXT:    xorps %xmm0, %xmm0
-; CORE2-NEXT:    movaps %xmm0, 16(%rdi)
 ; CORE2-NEXT:    movaps %xmm0, (%rdi)
+; CORE2-NEXT:    movaps %xmm0, 16(%rdi)
 ; CORE2-NEXT:    retq
 ;
 ; NEHALEM-LABEL: memset_32_align32:
 ; NEHALEM:       # %bb.0: # %entry
 ; NEHALEM-NEXT:    xorps %xmm0, %xmm0
-; NEHALEM-NEXT:    movaps %xmm0, 16(%rdi)
 ; NEHALEM-NEXT:    movaps %xmm0, (%rdi)
+; NEHALEM-NEXT:    movaps %xmm0, 16(%rdi)
 ; NEHALEM-NEXT:    retq
 ;
 ; SANDYBRIDGE-LABEL: memset_32_align32:
@@ -657,16 +657,16 @@ define void @memset_35(ptr %a) nounwind  {
 ; NEHALEM-LABEL: memset_35:
 ; NEHALEM:       # %bb.0: # %entry
 ; NEHALEM-NEXT:    xorps %xmm0, %xmm0
-; NEHALEM-NEXT:    movups %xmm0, 16(%rdi)
 ; NEHALEM-NEXT:    movups %xmm0, (%rdi)
+; NEHALEM-NEXT:    movups %xmm0, 16(%rdi)
 ; NEHALEM-NEXT:    movl $0, 31(%rdi)
 ; NEHALEM-NEXT:    retq
 ;
 ; SANDYBRIDGE-LABEL: memset_35:
 ; SANDYBRIDGE:       # %bb.0: # %entry
 ; SANDYBRIDGE-NEXT:    vxorps %xmm0, %xmm0, %xmm0
-; SANDYBRIDGE-NEXT:    vmovups %xmm0, 16(%rdi)
 ; SANDYBRIDGE-NEXT:    vmovups %xmm0, (%rdi)
+; SANDYBRIDGE-NEXT:    vmovups %xmm0, 16(%rdi)
 ; SANDYBRIDGE-NEXT:    movl $0, 31(%rdi)
 ; SANDYBRIDGE-NEXT:    retq
 ;
@@ -726,26 +726,26 @@ define void @memset_64(ptr %a) nounwind  {
 ; NEHALEM-LABEL: memset_64:
 ; NEHALEM:       # %bb.0: # %entry
 ; NEHALEM-NEXT:    xorps %xmm0, %xmm0
-; NEHALEM-NEXT:    movups %xmm0, 48(%rdi)
-; NEHALEM-NEXT:    movups %xmm0, 32(%rdi)
-; NEHALEM-NEXT:    movups %xmm0, 16(%rdi)
 ; NEHALEM-NEXT:    movups %xmm0, (%rdi)
+; NEHALEM-NEXT:    movups %xmm0, 16(%rdi)
+; NEHALEM-NEXT:    movups %xmm0, 32(%rdi)
+; NEHALEM-NEXT:    movups %xmm0, 48(%rdi)
 ; NEHALEM-NEXT:    retq
 ;
 ; SANDYBRIDGE-LABEL: memset_64:
 ; SANDYBRIDGE:       # %bb.0: # %entry
 ; SANDYBRIDGE-NEXT:    vxorps %xmm0, %xmm0, %xmm0
-; SANDYBRIDGE-NEXT:    vmovups %xmm0, 16(%rdi)
 ; SANDYBRIDGE-NEXT:    vmovups %xmm0, (%rdi)
-; SANDYBRIDGE-NEXT:    vmovups %xmm0, 48(%rdi)
+; SANDYBRIDGE-NEXT:    vmovups %xmm0, 16(%rdi)
 ; SANDYBRIDGE-NEXT:    vmovups %xmm0, 32(%rdi)
+; SANDYBRIDGE-NEXT:    vmovups %xmm0, 48(%rdi)
 ; SANDYBRIDGE-NEXT:    retq
 ;
 ; SKYLAKE-LABEL: memset_64:
 ; SKYLAKE:       # %bb.0: # %entry
 ; SKYLAKE-NEXT:    vxorps %xmm0, %xmm0, %xmm0
-; SKYLAKE-NEXT:    vmovups %ymm0, 32(%rdi)
 ; SKYLAKE-NEXT:    vmovups %ymm0, (%rdi)
+; SKYLAKE-NEXT:    vmovups %ymm0, 32(%rdi)
 ; SKYLAKE-NEXT:    vzeroupper
 ; SKYLAKE-NEXT:    retq
 ;
@@ -784,34 +784,34 @@ define void @memset_64_align64(ptr %a) nounwind  {
 ; CORE2-LABEL: memset_64_align64:
 ; CORE2:       # %bb.0: # %entry
 ; CORE2-NEXT:    xorps %xmm0, %xmm0
-; CORE2-NEXT:    movaps %xmm0, 48(%rdi)
-; CORE2-NEXT:    movaps %xmm0, 32(%rdi)
-; CORE2-NEXT:    movaps %xmm0, 16(%rdi)
 ; CORE2-NEXT:    movaps %xmm0, (%rdi)
+; CORE2-NEXT:    movaps %xmm0, 16(%rdi)
+; CORE2-NEXT:    movaps %xmm0, 32(%rdi)
+; CORE2-NEXT:    movaps %xmm0, 48(%rdi)
 ; CORE2-NEXT:    retq
 ;
 ; NEHALEM-LABEL: memset_64_align64:
 ; NEHALEM:       # %bb.0: # %entry
 ; NEHALEM-NEXT:    xorps %xmm0, %xmm0
-; NEHALEM-NEXT:    movaps %xmm0, 48(%rdi)
-; NEHALEM-NEXT:    movaps %xmm0, 32(%rdi)
-; NEHALEM-NEXT:    movaps %xmm0, 16(%rdi)
 ; NEHALEM-NEXT:    movaps %xmm0, (%rdi)
+; NEHALEM-NEXT:    movaps %xmm0, 16(%rdi)
+; NEHALEM-NEXT:    movaps %xmm0, 32(%rdi)
+; NEHALEM-NEXT:    movaps %xmm0, 48(%rdi)
 ; NEHALEM-NEXT:    retq
 ;
 ; SANDYBRIDGE-LABEL: memset_64_align64:
 ; SANDYBRIDGE:       # %bb.0: # %entry
 ; SANDYBRIDGE-NEXT:    vxorps %xmm0, %xmm0, %xmm0
-; SANDYBRIDGE-NEXT:    vmovaps %ymm0, 32(%rdi)
 ; SANDYBRIDGE-NEXT:    vmovaps %ymm0, (%rdi)
+; SANDYBRIDGE-NEXT:    vmovaps %ymm0, 32(%rdi)
 ; SANDYBRIDGE-NEXT:    vzeroupper
 ; SANDYBRIDGE-NEXT:    retq
 ;
 ; SKYLAKE-LABEL: memset_64_align64:
 ; SKYLAKE:       # %bb.0: # %entry
 ; SKYLAKE-NEXT:    vxorps %xmm0, %xmm0, %xmm0
-; SKYLAKE-NEXT:    vmovaps %ymm0, 32(%rdi)
 ; SKYLAKE-NEXT:    vmovaps %ymm0, (%rdi)
+; SKYLAKE-NEXT:    vmovaps %ymm0, 32(%rdi)
 ; SKYLAKE-NEXT:    vzeroupper
 ; SKYLAKE-NEXT:    retq
 ;

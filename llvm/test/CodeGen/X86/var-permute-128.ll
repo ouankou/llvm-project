@@ -1575,54 +1575,54 @@ define <16 x i8> @var_shuffle_v16i8_from_v32i8_v16i8(<32 x i8> %v, <16 x i8> %in
 ; SSE3-NEXT:    pushq %rbx
 ; SSE3-NEXT:    subq $424, %rsp # imm = 0x1A8
 ; SSE3-NEXT:    movaps %xmm2, -128(%rsp)
-; SSE3-NEXT:    movaps %xmm1, 400(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, 384(%rsp)
+; SSE3-NEXT:    movaps %xmm1, 400(%rsp)
 ; SSE3-NEXT:    movzbl -128(%rsp), %eax
 ; SSE3-NEXT:    movq %rax, -104(%rsp) # 8-byte Spill
-; SSE3-NEXT:    movaps %xmm1, 368(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, 352(%rsp)
+; SSE3-NEXT:    movaps %xmm1, 368(%rsp)
 ; SSE3-NEXT:    movzbl -127(%rsp), %ecx
-; SSE3-NEXT:    movaps %xmm1, 336(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, 320(%rsp)
+; SSE3-NEXT:    movaps %xmm1, 336(%rsp)
 ; SSE3-NEXT:    movzbl -126(%rsp), %edx
-; SSE3-NEXT:    movaps %xmm1, 304(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, 288(%rsp)
+; SSE3-NEXT:    movaps %xmm1, 304(%rsp)
 ; SSE3-NEXT:    movzbl -125(%rsp), %esi
-; SSE3-NEXT:    movaps %xmm1, 272(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, 256(%rsp)
+; SSE3-NEXT:    movaps %xmm1, 272(%rsp)
 ; SSE3-NEXT:    movzbl -124(%rsp), %edi
-; SSE3-NEXT:    movaps %xmm1, 240(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, 224(%rsp)
+; SSE3-NEXT:    movaps %xmm1, 240(%rsp)
 ; SSE3-NEXT:    movzbl -123(%rsp), %r8d
-; SSE3-NEXT:    movaps %xmm1, 208(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, 192(%rsp)
+; SSE3-NEXT:    movaps %xmm1, 208(%rsp)
 ; SSE3-NEXT:    movzbl -122(%rsp), %r9d
-; SSE3-NEXT:    movaps %xmm1, 176(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, 160(%rsp)
+; SSE3-NEXT:    movaps %xmm1, 176(%rsp)
 ; SSE3-NEXT:    movzbl -121(%rsp), %r10d
-; SSE3-NEXT:    movaps %xmm1, 144(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, 128(%rsp)
+; SSE3-NEXT:    movaps %xmm1, 144(%rsp)
 ; SSE3-NEXT:    movzbl -120(%rsp), %r11d
-; SSE3-NEXT:    movaps %xmm1, 112(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, 96(%rsp)
+; SSE3-NEXT:    movaps %xmm1, 112(%rsp)
 ; SSE3-NEXT:    movzbl -119(%rsp), %ebx
-; SSE3-NEXT:    movaps %xmm1, 80(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, 64(%rsp)
+; SSE3-NEXT:    movaps %xmm1, 80(%rsp)
 ; SSE3-NEXT:    movzbl -118(%rsp), %r14d
-; SSE3-NEXT:    movaps %xmm1, 48(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, 32(%rsp)
+; SSE3-NEXT:    movaps %xmm1, 48(%rsp)
 ; SSE3-NEXT:    movzbl -117(%rsp), %r15d
-; SSE3-NEXT:    movaps %xmm1, 16(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, (%rsp)
+; SSE3-NEXT:    movaps %xmm1, 16(%rsp)
 ; SSE3-NEXT:    movzbl -116(%rsp), %r12d
-; SSE3-NEXT:    movaps %xmm1, -16(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, -32(%rsp)
+; SSE3-NEXT:    movaps %xmm1, -16(%rsp)
 ; SSE3-NEXT:    movzbl -115(%rsp), %r13d
-; SSE3-NEXT:    movaps %xmm1, -48(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, -64(%rsp)
+; SSE3-NEXT:    movaps %xmm1, -48(%rsp)
 ; SSE3-NEXT:    movzbl -114(%rsp), %ebp
-; SSE3-NEXT:    movaps %xmm1, -80(%rsp)
 ; SSE3-NEXT:    movaps %xmm0, -96(%rsp)
+; SSE3-NEXT:    movaps %xmm1, -80(%rsp)
 ; SSE3-NEXT:    movzbl -113(%rsp), %eax
 ; SSE3-NEXT:    andl $31, %eax
 ; SSE3-NEXT:    movzbl -96(%rsp,%rax), %eax
@@ -1707,54 +1707,54 @@ define <16 x i8> @var_shuffle_v16i8_from_v32i8_v16i8(<32 x i8> %v, <16 x i8> %in
 ; SSSE3-NEXT:    pushq %rbx
 ; SSSE3-NEXT:    subq $424, %rsp # imm = 0x1A8
 ; SSSE3-NEXT:    movaps %xmm2, -128(%rsp)
-; SSSE3-NEXT:    movaps %xmm1, 400(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, 384(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, 400(%rsp)
 ; SSSE3-NEXT:    movzbl -128(%rsp), %eax
 ; SSSE3-NEXT:    movq %rax, -104(%rsp) # 8-byte Spill
-; SSSE3-NEXT:    movaps %xmm1, 368(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, 352(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, 368(%rsp)
 ; SSSE3-NEXT:    movzbl -127(%rsp), %ecx
-; SSSE3-NEXT:    movaps %xmm1, 336(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, 320(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, 336(%rsp)
 ; SSSE3-NEXT:    movzbl -126(%rsp), %edx
-; SSSE3-NEXT:    movaps %xmm1, 304(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, 288(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, 304(%rsp)
 ; SSSE3-NEXT:    movzbl -125(%rsp), %esi
-; SSSE3-NEXT:    movaps %xmm1, 272(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, 256(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, 272(%rsp)
 ; SSSE3-NEXT:    movzbl -124(%rsp), %edi
-; SSSE3-NEXT:    movaps %xmm1, 240(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, 224(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, 240(%rsp)
 ; SSSE3-NEXT:    movzbl -123(%rsp), %r8d
-; SSSE3-NEXT:    movaps %xmm1, 208(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, 192(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, 208(%rsp)
 ; SSSE3-NEXT:    movzbl -122(%rsp), %r9d
-; SSSE3-NEXT:    movaps %xmm1, 176(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, 160(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, 176(%rsp)
 ; SSSE3-NEXT:    movzbl -121(%rsp), %r10d
-; SSSE3-NEXT:    movaps %xmm1, 144(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, 128(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, 144(%rsp)
 ; SSSE3-NEXT:    movzbl -120(%rsp), %r11d
-; SSSE3-NEXT:    movaps %xmm1, 112(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, 96(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, 112(%rsp)
 ; SSSE3-NEXT:    movzbl -119(%rsp), %ebx
-; SSSE3-NEXT:    movaps %xmm1, 80(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, 64(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, 80(%rsp)
 ; SSSE3-NEXT:    movzbl -118(%rsp), %r14d
-; SSSE3-NEXT:    movaps %xmm1, 48(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, 32(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, 48(%rsp)
 ; SSSE3-NEXT:    movzbl -117(%rsp), %r15d
-; SSSE3-NEXT:    movaps %xmm1, 16(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, (%rsp)
+; SSSE3-NEXT:    movaps %xmm1, 16(%rsp)
 ; SSSE3-NEXT:    movzbl -116(%rsp), %r12d
-; SSSE3-NEXT:    movaps %xmm1, -16(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, -32(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, -16(%rsp)
 ; SSSE3-NEXT:    movzbl -115(%rsp), %r13d
-; SSSE3-NEXT:    movaps %xmm1, -48(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, -64(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, -48(%rsp)
 ; SSSE3-NEXT:    movzbl -114(%rsp), %ebp
-; SSSE3-NEXT:    movaps %xmm1, -80(%rsp)
 ; SSSE3-NEXT:    movaps %xmm0, -96(%rsp)
+; SSSE3-NEXT:    movaps %xmm1, -80(%rsp)
 ; SSSE3-NEXT:    movzbl -113(%rsp), %eax
 ; SSSE3-NEXT:    andl $31, %eax
 ; SSSE3-NEXT:    movzbl -96(%rsp,%rax), %eax
@@ -1833,39 +1833,39 @@ define <16 x i8> @var_shuffle_v16i8_from_v32i8_v16i8(<32 x i8> %v, <16 x i8> %in
 ; SSE41:       # %bb.0:
 ; SSE41-NEXT:    subq $392, %rsp # imm = 0x188
 ; SSE41-NEXT:    movd %xmm2, %eax
-; SSE41-NEXT:    movaps %xmm1, 368(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, 352(%rsp)
+; SSE41-NEXT:    movaps %xmm1, 368(%rsp)
 ; SSE41-NEXT:    andl $31, %eax
-; SSE41-NEXT:    movaps %xmm1, 336(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, 320(%rsp)
-; SSE41-NEXT:    movaps %xmm1, 304(%rsp)
+; SSE41-NEXT:    movaps %xmm1, 336(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, 288(%rsp)
-; SSE41-NEXT:    movaps %xmm1, 272(%rsp)
+; SSE41-NEXT:    movaps %xmm1, 304(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, 256(%rsp)
-; SSE41-NEXT:    movaps %xmm1, 240(%rsp)
+; SSE41-NEXT:    movaps %xmm1, 272(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, 224(%rsp)
-; SSE41-NEXT:    movaps %xmm1, 208(%rsp)
+; SSE41-NEXT:    movaps %xmm1, 240(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, 192(%rsp)
-; SSE41-NEXT:    movaps %xmm1, 176(%rsp)
+; SSE41-NEXT:    movaps %xmm1, 208(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, 160(%rsp)
-; SSE41-NEXT:    movaps %xmm1, 144(%rsp)
+; SSE41-NEXT:    movaps %xmm1, 176(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, 128(%rsp)
-; SSE41-NEXT:    movaps %xmm1, 112(%rsp)
+; SSE41-NEXT:    movaps %xmm1, 144(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, 96(%rsp)
-; SSE41-NEXT:    movaps %xmm1, 80(%rsp)
+; SSE41-NEXT:    movaps %xmm1, 112(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, 64(%rsp)
-; SSE41-NEXT:    movaps %xmm1, 48(%rsp)
+; SSE41-NEXT:    movaps %xmm1, 80(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, 32(%rsp)
-; SSE41-NEXT:    movaps %xmm1, 16(%rsp)
+; SSE41-NEXT:    movaps %xmm1, 48(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, (%rsp)
-; SSE41-NEXT:    movaps %xmm1, -16(%rsp)
+; SSE41-NEXT:    movaps %xmm1, 16(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, -32(%rsp)
-; SSE41-NEXT:    movaps %xmm1, -48(%rsp)
+; SSE41-NEXT:    movaps %xmm1, -16(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, -64(%rsp)
-; SSE41-NEXT:    movaps %xmm1, -80(%rsp)
+; SSE41-NEXT:    movaps %xmm1, -48(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, -96(%rsp)
-; SSE41-NEXT:    movaps %xmm1, -112(%rsp)
+; SSE41-NEXT:    movaps %xmm1, -80(%rsp)
 ; SSE41-NEXT:    movaps %xmm0, -128(%rsp)
+; SSE41-NEXT:    movaps %xmm1, -112(%rsp)
 ; SSE41-NEXT:    movzbl 352(%rsp,%rax), %eax
 ; SSE41-NEXT:    movd %eax, %xmm0
 ; SSE41-NEXT:    pextrb $1, %xmm2, %eax
@@ -2030,13 +2030,13 @@ define void @indices_convert() {
 ; SSE3-NEXT:    pshufd {{.*#+}} xmm1 = xmm0[2,3,2,3]
 ; SSE3-NEXT:    pand {{\.?LCPI[0-9]+_[0-9]+}}(%rip), %xmm1
 ; SSE3-NEXT:    movd %xmm1, %eax
-; SSE3-NEXT:    movdqa %xmm0, -24(%rsp)
 ; SSE3-NEXT:    movdqa %xmm0, -40(%rsp)
+; SSE3-NEXT:    movdqa %xmm0, -24(%rsp)
 ; SSE3-NEXT:    andl $3, %eax
 ; SSE3-NEXT:    pshufd {{.*#+}} xmm1 = xmm1[1,1,1,1]
 ; SSE3-NEXT:    movd %xmm1, %ecx
-; SSE3-NEXT:    movdqa %xmm0, -56(%rsp)
 ; SSE3-NEXT:    movdqa %xmm0, -72(%rsp)
+; SSE3-NEXT:    movdqa %xmm0, -56(%rsp)
 ; SSE3-NEXT:    andl $3, %ecx
 ; SSE3-NEXT:    movsd -40(%rsp,%rax,8), %xmm0 # xmm0 = mem[0],zero
 ; SSE3-NEXT:    movsd -72(%rsp,%rcx,8), %xmm1 # xmm1 = mem[0],zero
@@ -2050,13 +2050,13 @@ define void @indices_convert() {
 ; SSSE3-NEXT:    pshufd {{.*#+}} xmm1 = xmm0[2,3,2,3]
 ; SSSE3-NEXT:    pand {{\.?LCPI[0-9]+_[0-9]+}}(%rip), %xmm1
 ; SSSE3-NEXT:    movd %xmm1, %eax
-; SSSE3-NEXT:    movdqa %xmm0, -24(%rsp)
 ; SSSE3-NEXT:    movdqa %xmm0, -40(%rsp)
+; SSSE3-NEXT:    movdqa %xmm0, -24(%rsp)
 ; SSSE3-NEXT:    andl $3, %eax
 ; SSSE3-NEXT:    pshufd {{.*#+}} xmm1 = xmm1[1,1,1,1]
 ; SSSE3-NEXT:    movd %xmm1, %ecx
-; SSSE3-NEXT:    movdqa %xmm0, -56(%rsp)
 ; SSSE3-NEXT:    movdqa %xmm0, -72(%rsp)
+; SSSE3-NEXT:    movdqa %xmm0, -56(%rsp)
 ; SSSE3-NEXT:    andl $3, %ecx
 ; SSSE3-NEXT:    movsd -40(%rsp,%rax,8), %xmm0 # xmm0 = mem[0],zero
 ; SSSE3-NEXT:    movsd -72(%rsp,%rcx,8), %xmm1 # xmm1 = mem[0],zero
@@ -2070,12 +2070,12 @@ define void @indices_convert() {
 ; SSE41-NEXT:    pshufd {{.*#+}} xmm1 = xmm0[2,3,2,3]
 ; SSE41-NEXT:    pand {{\.?LCPI[0-9]+_[0-9]+}}(%rip), %xmm1
 ; SSE41-NEXT:    movd %xmm1, %eax
-; SSE41-NEXT:    movdqa %xmm0, -24(%rsp)
 ; SSE41-NEXT:    movdqa %xmm0, -40(%rsp)
+; SSE41-NEXT:    movdqa %xmm0, -24(%rsp)
 ; SSE41-NEXT:    andl $3, %eax
 ; SSE41-NEXT:    pextrd $1, %xmm1, %ecx
-; SSE41-NEXT:    movdqa %xmm0, -56(%rsp)
 ; SSE41-NEXT:    movdqa %xmm0, -72(%rsp)
+; SSE41-NEXT:    movdqa %xmm0, -56(%rsp)
 ; SSE41-NEXT:    andl $3, %ecx
 ; SSE41-NEXT:    movsd -72(%rsp,%rcx,8), %xmm0 # xmm0 = mem[0],zero
 ; SSE41-NEXT:    movsd -40(%rsp,%rax,8), %xmm1 # xmm1 = mem[0],zero

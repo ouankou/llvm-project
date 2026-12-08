@@ -112,15 +112,15 @@ define void @add12i32(ptr sret(%i32vec12) %ret, ptr %ap, ptr %bp)  {
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %ecx
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %edx
-; X86-NEXT:    movdqa 32(%edx), %xmm0
-; X86-NEXT:    movdqa (%edx), %xmm1
-; X86-NEXT:    movdqa 16(%edx), %xmm2
-; X86-NEXT:    paddd (%ecx), %xmm1
-; X86-NEXT:    paddd 32(%ecx), %xmm0
-; X86-NEXT:    paddd 16(%ecx), %xmm2
-; X86-NEXT:    movdqa %xmm2, 16(%eax)
-; X86-NEXT:    movdqa %xmm0, 32(%eax)
-; X86-NEXT:    movdqa %xmm1, (%eax)
+; X86-NEXT:    movdqa (%edx), %xmm0
+; X86-NEXT:    movdqa 16(%edx), %xmm1
+; X86-NEXT:    movdqa 32(%edx), %xmm2
+; X86-NEXT:    paddd 32(%ecx), %xmm2
+; X86-NEXT:    paddd 16(%ecx), %xmm1
+; X86-NEXT:    paddd (%ecx), %xmm0
+; X86-NEXT:    movdqa %xmm0, (%eax)
+; X86-NEXT:    movdqa %xmm1, 16(%eax)
+; X86-NEXT:    movdqa %xmm2, 32(%eax)
 ; X86-NEXT:    retl $4
 ;
 ; X64-LABEL: add12i32:
@@ -129,12 +129,12 @@ define void @add12i32(ptr sret(%i32vec12) %ret, ptr %ap, ptr %bp)  {
 ; X64-NEXT:    movdqa (%rsi), %xmm0
 ; X64-NEXT:    movdqa 16(%rsi), %xmm1
 ; X64-NEXT:    movdqa 32(%rsi), %xmm2
-; X64-NEXT:    paddd (%rdx), %xmm0
 ; X64-NEXT:    paddd 32(%rdx), %xmm2
 ; X64-NEXT:    paddd 16(%rdx), %xmm1
+; X64-NEXT:    paddd (%rdx), %xmm0
+; X64-NEXT:    movdqa %xmm0, (%rdi)
 ; X64-NEXT:    movdqa %xmm1, 16(%rdi)
 ; X64-NEXT:    movdqa %xmm2, 32(%rdi)
-; X64-NEXT:    movdqa %xmm0, (%rdi)
 ; X64-NEXT:    retq
 	%a = load %i32vec12, ptr %ap, align 16
 	%b = load %i32vec12, ptr %bp, align 16
@@ -244,15 +244,15 @@ define void @add18i16(ptr nocapture sret(%i16vec18) %ret, ptr %ap, ptr %bp) noun
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %ecx
 ; X86-NEXT:    movl {{[0-9]+}}(%esp), %edx
-; X86-NEXT:    movdqa 32(%edx), %xmm0
-; X86-NEXT:    movdqa (%edx), %xmm1
-; X86-NEXT:    movdqa 16(%edx), %xmm2
-; X86-NEXT:    paddw (%ecx), %xmm1
-; X86-NEXT:    paddw 32(%ecx), %xmm0
-; X86-NEXT:    paddw 16(%ecx), %xmm2
-; X86-NEXT:    movdqa %xmm2, 16(%eax)
-; X86-NEXT:    movd %xmm0, 32(%eax)
-; X86-NEXT:    movdqa %xmm1, (%eax)
+; X86-NEXT:    movdqa (%edx), %xmm0
+; X86-NEXT:    movdqa 16(%edx), %xmm1
+; X86-NEXT:    movdqa 32(%edx), %xmm2
+; X86-NEXT:    paddw 32(%ecx), %xmm2
+; X86-NEXT:    paddw 16(%ecx), %xmm1
+; X86-NEXT:    paddw (%ecx), %xmm0
+; X86-NEXT:    movdqa %xmm0, (%eax)
+; X86-NEXT:    movdqa %xmm1, 16(%eax)
+; X86-NEXT:    movd %xmm2, 32(%eax)
 ; X86-NEXT:    retl $4
 ;
 ; X64-LABEL: add18i16:
@@ -261,12 +261,12 @@ define void @add18i16(ptr nocapture sret(%i16vec18) %ret, ptr %ap, ptr %bp) noun
 ; X64-NEXT:    movdqa (%rsi), %xmm0
 ; X64-NEXT:    movdqa 16(%rsi), %xmm1
 ; X64-NEXT:    movdqa 32(%rsi), %xmm2
-; X64-NEXT:    paddw (%rdx), %xmm0
 ; X64-NEXT:    paddw 32(%rdx), %xmm2
 ; X64-NEXT:    paddw 16(%rdx), %xmm1
+; X64-NEXT:    paddw (%rdx), %xmm0
+; X64-NEXT:    movdqa %xmm0, (%rdi)
 ; X64-NEXT:    movdqa %xmm1, 16(%rdi)
 ; X64-NEXT:    movd %xmm2, 32(%rdi)
-; X64-NEXT:    movdqa %xmm0, (%rdi)
 ; X64-NEXT:    retq
 	%a = load %i16vec18, ptr %ap, align 16
 	%b = load %i16vec18, ptr %bp, align 16

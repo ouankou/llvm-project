@@ -2547,10 +2547,10 @@ define void @store_atomic_vec8_double_unaligned(ptr %x, <8 x double> %v) nounwin
 ; CHECK-SSE-O3:       # %bb.0:
 ; CHECK-SSE-O3-NEXT:    subq $72, %rsp
 ; CHECK-SSE-O3-NEXT:    movq %rdi, %rsi
-; CHECK-SSE-O3-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
-; CHECK-SSE-O3-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
-; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movaps %xmm0, (%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movq %rsp, %rdx
 ; CHECK-SSE-O3-NEXT:    movl $64, %edi
 ; CHECK-SSE-O3-NEXT:    movl $3, %ecx
@@ -2562,8 +2562,8 @@ define void @store_atomic_vec8_double_unaligned(ptr %x, <8 x double> %v) nounwin
 ; CHECK-AVX2-O3:       # %bb.0:
 ; CHECK-AVX2-O3-NEXT:    subq $72, %rsp
 ; CHECK-AVX2-O3-NEXT:    movq %rdi, %rsi
-; CHECK-AVX2-O3-NEXT:    vmovups %ymm1, {{[0-9]+}}(%rsp)
 ; CHECK-AVX2-O3-NEXT:    vmovups %ymm0, (%rsp)
+; CHECK-AVX2-O3-NEXT:    vmovups %ymm1, {{[0-9]+}}(%rsp)
 ; CHECK-AVX2-O3-NEXT:    movq %rsp, %rdx
 ; CHECK-AVX2-O3-NEXT:    movl $64, %edi
 ; CHECK-AVX2-O3-NEXT:    movl $3, %ecx
@@ -2635,8 +2635,8 @@ define void @store_atomic_vec16_bfloat_unaligned(ptr %x, <16 x bfloat> %v) nounw
 ; CHECK-SSE-O3:       # %bb.0:
 ; CHECK-SSE-O3-NEXT:    subq $40, %rsp
 ; CHECK-SSE-O3-NEXT:    movq %rdi, %rsi
-; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movaps %xmm0, (%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movq %rsp, %rdx
 ; CHECK-SSE-O3-NEXT:    movl $32, %edi
 ; CHECK-SSE-O3-NEXT:    movl $3, %ecx
@@ -2936,10 +2936,10 @@ define void @store_atomic_vec32_half_unaligned(ptr %x, <32 x half> %v) nounwind 
 ; CHECK-SSE-O3:       # %bb.0:
 ; CHECK-SSE-O3-NEXT:    subq $72, %rsp
 ; CHECK-SSE-O3-NEXT:    movq %rdi, %rsi
-; CHECK-SSE-O3-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
-; CHECK-SSE-O3-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
-; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movaps %xmm0, (%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movq %rsp, %rdx
 ; CHECK-SSE-O3-NEXT:    movl $64, %edi
 ; CHECK-SSE-O3-NEXT:    movl $3, %ecx
@@ -2951,8 +2951,8 @@ define void @store_atomic_vec32_half_unaligned(ptr %x, <32 x half> %v) nounwind 
 ; CHECK-AVX2-O3:       # %bb.0:
 ; CHECK-AVX2-O3-NEXT:    subq $72, %rsp
 ; CHECK-AVX2-O3-NEXT:    movq %rdi, %rsi
-; CHECK-AVX2-O3-NEXT:    vmovups %ymm1, {{[0-9]+}}(%rsp)
 ; CHECK-AVX2-O3-NEXT:    vmovups %ymm0, (%rsp)
+; CHECK-AVX2-O3-NEXT:    vmovups %ymm1, {{[0-9]+}}(%rsp)
 ; CHECK-AVX2-O3-NEXT:    movq %rsp, %rdx
 ; CHECK-AVX2-O3-NEXT:    movl $64, %edi
 ; CHECK-AVX2-O3-NEXT:    movl $3, %ecx
@@ -3024,8 +3024,8 @@ define void @store_atomic_vec8_float_align(ptr %x, <8 x float> %v) nounwind {
 ; CHECK-SSE-O3:       # %bb.0:
 ; CHECK-SSE-O3-NEXT:    subq $40, %rsp
 ; CHECK-SSE-O3-NEXT:    movq %rdi, %rsi
-; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movaps %xmm0, (%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movq %rsp, %rdx
 ; CHECK-SSE-O3-NEXT:    movl $32, %edi
 ; CHECK-SSE-O3-NEXT:    movl $3, %ecx
@@ -3080,10 +3080,10 @@ define void @store_atomic_vec16_float_align(ptr %x, <16 x float> %v) nounwind {
 ; CHECK-SSE-O3:       # %bb.0:
 ; CHECK-SSE-O3-NEXT:    subq $72, %rsp
 ; CHECK-SSE-O3-NEXT:    movq %rdi, %rsi
-; CHECK-SSE-O3-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
-; CHECK-SSE-O3-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
-; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movaps %xmm0, (%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movq %rsp, %rdx
 ; CHECK-SSE-O3-NEXT:    movl $64, %edi
 ; CHECK-SSE-O3-NEXT:    movl $3, %ecx
@@ -3095,8 +3095,8 @@ define void @store_atomic_vec16_float_align(ptr %x, <16 x float> %v) nounwind {
 ; CHECK-AVX2-O3:       # %bb.0:
 ; CHECK-AVX2-O3-NEXT:    subq $72, %rsp
 ; CHECK-AVX2-O3-NEXT:    movq %rdi, %rsi
-; CHECK-AVX2-O3-NEXT:    vmovups %ymm1, {{[0-9]+}}(%rsp)
 ; CHECK-AVX2-O3-NEXT:    vmovups %ymm0, (%rsp)
+; CHECK-AVX2-O3-NEXT:    vmovups %ymm1, {{[0-9]+}}(%rsp)
 ; CHECK-AVX2-O3-NEXT:    movq %rsp, %rdx
 ; CHECK-AVX2-O3-NEXT:    movl $64, %edi
 ; CHECK-AVX2-O3-NEXT:    movl $3, %ecx
@@ -3168,10 +3168,10 @@ define void @store_atomic_vec8_double_align(ptr %x, <8 x double> %v) nounwind {
 ; CHECK-SSE-O3:       # %bb.0:
 ; CHECK-SSE-O3-NEXT:    subq $72, %rsp
 ; CHECK-SSE-O3-NEXT:    movq %rdi, %rsi
-; CHECK-SSE-O3-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
-; CHECK-SSE-O3-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
-; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movaps %xmm0, (%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movq %rsp, %rdx
 ; CHECK-SSE-O3-NEXT:    movl $64, %edi
 ; CHECK-SSE-O3-NEXT:    movl $3, %ecx
@@ -3183,8 +3183,8 @@ define void @store_atomic_vec8_double_align(ptr %x, <8 x double> %v) nounwind {
 ; CHECK-AVX2-O3:       # %bb.0:
 ; CHECK-AVX2-O3-NEXT:    subq $72, %rsp
 ; CHECK-AVX2-O3-NEXT:    movq %rdi, %rsi
-; CHECK-AVX2-O3-NEXT:    vmovups %ymm1, {{[0-9]+}}(%rsp)
 ; CHECK-AVX2-O3-NEXT:    vmovups %ymm0, (%rsp)
+; CHECK-AVX2-O3-NEXT:    vmovups %ymm1, {{[0-9]+}}(%rsp)
 ; CHECK-AVX2-O3-NEXT:    movq %rsp, %rdx
 ; CHECK-AVX2-O3-NEXT:    movl $64, %edi
 ; CHECK-AVX2-O3-NEXT:    movl $3, %ecx
@@ -3256,8 +3256,8 @@ define void @store_atomic_vec16_bfloat_align(ptr %x, <16 x bfloat> %v) nounwind 
 ; CHECK-SSE-O3:       # %bb.0:
 ; CHECK-SSE-O3-NEXT:    subq $40, %rsp
 ; CHECK-SSE-O3-NEXT:    movq %rdi, %rsi
-; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movaps %xmm0, (%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movq %rsp, %rdx
 ; CHECK-SSE-O3-NEXT:    movl $32, %edi
 ; CHECK-SSE-O3-NEXT:    movl $3, %ecx
@@ -3557,10 +3557,10 @@ define void @store_atomic_vec32_half_align(ptr %x, <32 x half> %v) nounwind {
 ; CHECK-SSE-O3:       # %bb.0:
 ; CHECK-SSE-O3-NEXT:    subq $72, %rsp
 ; CHECK-SSE-O3-NEXT:    movq %rdi, %rsi
-; CHECK-SSE-O3-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
-; CHECK-SSE-O3-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
-; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movaps %xmm0, (%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm1, {{[0-9]+}}(%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm2, {{[0-9]+}}(%rsp)
+; CHECK-SSE-O3-NEXT:    movaps %xmm3, {{[0-9]+}}(%rsp)
 ; CHECK-SSE-O3-NEXT:    movq %rsp, %rdx
 ; CHECK-SSE-O3-NEXT:    movl $64, %edi
 ; CHECK-SSE-O3-NEXT:    movl $3, %ecx
@@ -3572,8 +3572,8 @@ define void @store_atomic_vec32_half_align(ptr %x, <32 x half> %v) nounwind {
 ; CHECK-AVX2-O3:       # %bb.0:
 ; CHECK-AVX2-O3-NEXT:    subq $72, %rsp
 ; CHECK-AVX2-O3-NEXT:    movq %rdi, %rsi
-; CHECK-AVX2-O3-NEXT:    vmovups %ymm1, {{[0-9]+}}(%rsp)
 ; CHECK-AVX2-O3-NEXT:    vmovups %ymm0, (%rsp)
+; CHECK-AVX2-O3-NEXT:    vmovups %ymm1, {{[0-9]+}}(%rsp)
 ; CHECK-AVX2-O3-NEXT:    movq %rsp, %rdx
 ; CHECK-AVX2-O3-NEXT:    movl $64, %edi
 ; CHECK-AVX2-O3-NEXT:    movl $3, %ecx

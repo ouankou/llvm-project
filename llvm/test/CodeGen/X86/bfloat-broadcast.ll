@@ -284,8 +284,8 @@ define void @splat_v16i16_from_bitcast_v8bf16(<8 x bfloat> %v, i1 %c, ptr %dst) 
 ; SSE-NEXT:    pslld $16, %xmm0
 ; SSE-NEXT:    pshuflw {{.*#+}} xmm0 = xmm0[1,1,1,1,4,5,6,7]
 ; SSE-NEXT:    pshufd {{.*#+}} xmm0 = xmm0[0,1,0,1]
-; SSE-NEXT:    movdqa %xmm0, 16(%rsi)
 ; SSE-NEXT:    movdqa %xmm0, (%rsi)
+; SSE-NEXT:    movdqa %xmm0, 16(%rsi)
 ; SSE-NEXT:  .LBB6_2: # %exit
 ; SSE-NEXT:    retq
 ;
@@ -334,8 +334,8 @@ define void @rebroadcast_v8i32_from_v8bf16(ptr %src, ptr %dst1, ptr %dst2) nounw
 ; SSE-NEXT:    movw %ax, (%rsi)
 ; SSE-NEXT:    movd %ecx, %xmm0
 ; SSE-NEXT:    pshufd {{.*#+}} xmm0 = xmm0[0,0,0,0]
-; SSE-NEXT:    movdqa %xmm0, 16(%rdx)
 ; SSE-NEXT:    movdqa %xmm0, (%rdx)
+; SSE-NEXT:    movdqa %xmm0, 16(%rdx)
 ; SSE-NEXT:    retq
 ;
 ; AVX-LABEL: rebroadcast_v8i32_from_v8bf16:

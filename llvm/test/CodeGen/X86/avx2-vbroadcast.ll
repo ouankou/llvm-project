@@ -1043,16 +1043,16 @@ define void @broadcast_v16i32(ptr %a, ptr %b) {
 ; X86-AVX2-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-AVX2-NEXT:    movl {{[0-9]+}}(%esp), %ecx
 ; X86-AVX2-NEXT:    vbroadcastss (%ecx), %ymm0
-; X86-AVX2-NEXT:    vmovups %ymm0, 32(%eax)
 ; X86-AVX2-NEXT:    vmovups %ymm0, (%eax)
+; X86-AVX2-NEXT:    vmovups %ymm0, 32(%eax)
 ; X86-AVX2-NEXT:    vzeroupper
 ; X86-AVX2-NEXT:    retl
 ;
 ; X64-AVX2-LABEL: broadcast_v16i32:
 ; X64-AVX2:       ## %bb.0:
 ; X64-AVX2-NEXT:    vbroadcastss (%rdi), %ymm0
-; X64-AVX2-NEXT:    vmovups %ymm0, 32(%rsi)
 ; X64-AVX2-NEXT:    vmovups %ymm0, (%rsi)
+; X64-AVX2-NEXT:    vmovups %ymm0, 32(%rsi)
 ; X64-AVX2-NEXT:    vzeroupper
 ; X64-AVX2-NEXT:    retq
 ;

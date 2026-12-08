@@ -144,8 +144,8 @@ define void @tryset(ptr nocapture %x) {
 ; X64AVX-LABEL: tryset:
 ; X64AVX:       # %bb.0:
 ; X64AVX-NEXT:    vxorps %xmm0, %xmm0, %xmm0
-; X64AVX-NEXT:    vmovups %ymm0, 32(%rdi)
 ; X64AVX-NEXT:    vmovups %ymm0, (%rdi)
+; X64AVX-NEXT:    vmovups %ymm0, 32(%rdi)
 ; X64AVX-NEXT:    vzeroupper
 ; X64AVX-NEXT:    retq
 ;
@@ -153,8 +153,8 @@ define void @tryset(ptr nocapture %x) {
 ; X86AVX:       # %bb.0:
 ; X86AVX-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86AVX-NEXT:    vxorps %xmm0, %xmm0, %xmm0
-; X86AVX-NEXT:    vmovups %ymm0, 32(%eax)
 ; X86AVX-NEXT:    vmovups %ymm0, (%eax)
+; X86AVX-NEXT:    vmovups %ymm0, 32(%eax)
 ; X86AVX-NEXT:    vzeroupper
 ; X86AVX-NEXT:    retl
   tail call void @llvm.memset.p0.i64(ptr align 1 %x, i8 0, i64 64, i1 false)

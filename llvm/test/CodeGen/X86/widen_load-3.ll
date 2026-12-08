@@ -11,18 +11,20 @@
 define <7 x i64> @load7_aligned(ptr %x) nounwind {
 ; X86-SSE-LABEL: load7_aligned:
 ; X86-SSE:       # %bb.0:
+; X86-SSE-NEXT:    pushl %esi
 ; X86-SSE-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-SSE-NEXT:    movl {{[0-9]+}}(%esp), %ecx
-; X86-SSE-NEXT:    movaps (%ecx), %xmm0
-; X86-SSE-NEXT:    movaps 16(%ecx), %xmm1
-; X86-SSE-NEXT:    movaps 32(%ecx), %xmm2
+; X86-SSE-NEXT:    movaps 32(%ecx), %xmm0
 ; X86-SSE-NEXT:    movl 48(%ecx), %edx
-; X86-SSE-NEXT:    movl 52(%ecx), %ecx
-; X86-SSE-NEXT:    movl %ecx, 52(%eax)
+; X86-SSE-NEXT:    movl 52(%ecx), %esi
+; X86-SSE-NEXT:    movaps (%ecx), %xmm1
+; X86-SSE-NEXT:    movaps 16(%ecx), %xmm2
+; X86-SSE-NEXT:    movaps %xmm1, (%eax)
+; X86-SSE-NEXT:    movaps %xmm2, 16(%eax)
+; X86-SSE-NEXT:    movl %esi, 52(%eax)
 ; X86-SSE-NEXT:    movl %edx, 48(%eax)
-; X86-SSE-NEXT:    movaps %xmm2, 32(%eax)
-; X86-SSE-NEXT:    movaps %xmm1, 16(%eax)
-; X86-SSE-NEXT:    movaps %xmm0, (%eax)
+; X86-SSE-NEXT:    movaps %xmm0, 32(%eax)
+; X86-SSE-NEXT:    popl %esi
 ; X86-SSE-NEXT:    retl $4
 ;
 ; X86-AVX-LABEL: load7_aligned:
@@ -42,14 +44,14 @@ define <7 x i64> @load7_aligned(ptr %x) nounwind {
 ; X64-SSE-LABEL: load7_aligned:
 ; X64-SSE:       # %bb.0:
 ; X64-SSE-NEXT:    movq %rdi, %rax
+; X64-SSE-NEXT:    movq 48(%rsi), %rcx
 ; X64-SSE-NEXT:    movaps (%rsi), %xmm0
 ; X64-SSE-NEXT:    movaps 16(%rsi), %xmm1
 ; X64-SSE-NEXT:    movaps 32(%rsi), %xmm2
-; X64-SSE-NEXT:    movq 48(%rsi), %rcx
+; X64-SSE-NEXT:    movaps %xmm0, (%rdi)
+; X64-SSE-NEXT:    movaps %xmm1, 16(%rdi)
 ; X64-SSE-NEXT:    movq %rcx, 48(%rdi)
 ; X64-SSE-NEXT:    movaps %xmm2, 32(%rdi)
-; X64-SSE-NEXT:    movaps %xmm1, 16(%rdi)
-; X64-SSE-NEXT:    movaps %xmm0, (%rdi)
 ; X64-SSE-NEXT:    retq
 ;
 ; X64-AVX-LABEL: load7_aligned:
@@ -70,18 +72,20 @@ define <7 x i64> @load7_aligned(ptr %x) nounwind {
 define <7 x i64> @load7_unaligned(ptr %x) nounwind {
 ; X86-SSE-LABEL: load7_unaligned:
 ; X86-SSE:       # %bb.0:
+; X86-SSE-NEXT:    pushl %esi
 ; X86-SSE-NEXT:    movl {{[0-9]+}}(%esp), %eax
 ; X86-SSE-NEXT:    movl {{[0-9]+}}(%esp), %ecx
-; X86-SSE-NEXT:    movups (%ecx), %xmm0
-; X86-SSE-NEXT:    movups 16(%ecx), %xmm1
-; X86-SSE-NEXT:    movups 32(%ecx), %xmm2
+; X86-SSE-NEXT:    movups 32(%ecx), %xmm0
 ; X86-SSE-NEXT:    movl 48(%ecx), %edx
-; X86-SSE-NEXT:    movl 52(%ecx), %ecx
-; X86-SSE-NEXT:    movl %ecx, 52(%eax)
+; X86-SSE-NEXT:    movl 52(%ecx), %esi
+; X86-SSE-NEXT:    movups (%ecx), %xmm1
+; X86-SSE-NEXT:    movups 16(%ecx), %xmm2
+; X86-SSE-NEXT:    movaps %xmm1, (%eax)
+; X86-SSE-NEXT:    movaps %xmm2, 16(%eax)
+; X86-SSE-NEXT:    movl %esi, 52(%eax)
 ; X86-SSE-NEXT:    movl %edx, 48(%eax)
-; X86-SSE-NEXT:    movaps %xmm2, 32(%eax)
-; X86-SSE-NEXT:    movaps %xmm1, 16(%eax)
-; X86-SSE-NEXT:    movaps %xmm0, (%eax)
+; X86-SSE-NEXT:    movaps %xmm0, 32(%eax)
+; X86-SSE-NEXT:    popl %esi
 ; X86-SSE-NEXT:    retl $4
 ;
 ; X86-AVX-LABEL: load7_unaligned:
@@ -102,14 +106,14 @@ define <7 x i64> @load7_unaligned(ptr %x) nounwind {
 ; X64-SSE-LABEL: load7_unaligned:
 ; X64-SSE:       # %bb.0:
 ; X64-SSE-NEXT:    movq %rdi, %rax
+; X64-SSE-NEXT:    movq 48(%rsi), %rcx
 ; X64-SSE-NEXT:    movups (%rsi), %xmm0
 ; X64-SSE-NEXT:    movups 16(%rsi), %xmm1
 ; X64-SSE-NEXT:    movups 32(%rsi), %xmm2
-; X64-SSE-NEXT:    movq 48(%rsi), %rcx
+; X64-SSE-NEXT:    movaps %xmm0, (%rdi)
+; X64-SSE-NEXT:    movaps %xmm1, 16(%rdi)
 ; X64-SSE-NEXT:    movq %rcx, 48(%rdi)
 ; X64-SSE-NEXT:    movaps %xmm2, 32(%rdi)
-; X64-SSE-NEXT:    movaps %xmm1, 16(%rdi)
-; X64-SSE-NEXT:    movaps %xmm0, (%rdi)
 ; X64-SSE-NEXT:    retq
 ;
 ; X64-AVX-LABEL: load7_unaligned:

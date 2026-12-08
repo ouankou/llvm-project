@@ -164,10 +164,10 @@ define void @test(ptr %arg, ptr %arg1, ptr %arg2, ptr %arg3, ptr %arg4, i1 %arg5
 ; CHECK-NEXT:    imulq %rdi, %r8
 ; CHECK-NEXT:    movq {{[-0-9]+}}(%r{{[sb]}}p), %rbx # 8-byte Reload
 ; CHECK-NEXT:    leaq (%rbx,%r8,8), %r8
-; CHECK-NEXT:    movups %xmm0, 48(%r8,%rax,8)
-; CHECK-NEXT:    movups %xmm0, 32(%r8,%rax,8)
-; CHECK-NEXT:    movups %xmm0, 16(%r8,%rax,8)
 ; CHECK-NEXT:    movups %xmm0, (%r8,%rax,8)
+; CHECK-NEXT:    movups %xmm0, 16(%r8,%rax,8)
+; CHECK-NEXT:    movups %xmm0, 32(%r8,%rax,8)
+; CHECK-NEXT:    movups %xmm0, 48(%r8,%rax,8)
 ; CHECK-NEXT:    movq {{[-0-9]+}}(%r{{[sb]}}p), %r8 # 8-byte Reload
 ; CHECK-NEXT:    cmpq %r8, {{[-0-9]+}}(%r{{[sb]}}p) # 8-byte Folded Reload
 ; CHECK-NEXT:    movq %rcx, %rbx

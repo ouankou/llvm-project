@@ -5816,8 +5816,8 @@ define void @mstore_constmask_allones_split(<16 x i64> %trigger, ptr %addr, <16 
 ; AVX1-NEXT:    vmaskmovpd %ymm5, %ymm0, 32(%rdi)
 ; AVX1-NEXT:    vmovapd {{.*#+}} ymm0 = [18446744073709551615,18446744073709551615,0,18446744073709551615]
 ; AVX1-NEXT:    vmaskmovpd %ymm4, %ymm0, (%rdi)
-; AVX1-NEXT:    vmovups %ymm7, 96(%rdi)
 ; AVX1-NEXT:    vmovups %ymm6, 64(%rdi)
+; AVX1-NEXT:    vmovups %ymm7, 96(%rdi)
 ; AVX1-NEXT:    vzeroupper
 ; AVX1-NEXT:    retq
 ;
@@ -5827,8 +5827,8 @@ define void @mstore_constmask_allones_split(<16 x i64> %trigger, ptr %addr, <16 
 ; AVX2-NEXT:    vpmaskmovq %ymm5, %ymm0, 32(%rdi)
 ; AVX2-NEXT:    vpmovsxbq {{.*#+}} ymm0 = [18446744073709551615,18446744073709551615,0,18446744073709551615]
 ; AVX2-NEXT:    vpmaskmovq %ymm4, %ymm0, (%rdi)
-; AVX2-NEXT:    vmovups %ymm7, 96(%rdi)
 ; AVX2-NEXT:    vmovups %ymm6, 64(%rdi)
+; AVX2-NEXT:    vmovups %ymm7, 96(%rdi)
 ; AVX2-NEXT:    vzeroupper
 ; AVX2-NEXT:    retq
 ;

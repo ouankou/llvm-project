@@ -1338,8 +1338,8 @@ define void @test_masked_store_multiple_v8i64(<8 x i64> %x, <8 x i64> %y, ptr %p
 ; AVX-NEXT:    vblendvpd %ymm5, %ymm2, %ymm6, %ymm2
 ; AVX-NEXT:    vmaskmovpd %ymm0, %ymm4, (%rdi)
 ; AVX-NEXT:    vmaskmovpd %ymm1, %ymm8, 32(%rdi)
-; AVX-NEXT:    vmovapd %ymm3, 32(%rsi)
 ; AVX-NEXT:    vmovapd %ymm2, (%rsi)
+; AVX-NEXT:    vmovapd %ymm3, 32(%rsi)
 ; AVX-NEXT:    vzeroupper
 ; AVX-NEXT:    retq
 ;
@@ -1363,8 +1363,8 @@ define void @test_masked_store_multiple_v8i64(<8 x i64> %x, <8 x i64> %y, ptr %p
 ; AVX2-NEXT:    vblendvpd %ymm5, %ymm3, %ymm7, %ymm3
 ; AVX2-NEXT:    vpmaskmovq %ymm0, %ymm4, (%rdi)
 ; AVX2-NEXT:    vpmaskmovq %ymm1, %ymm8, 32(%rdi)
-; AVX2-NEXT:    vmovapd %ymm3, 32(%rsi)
 ; AVX2-NEXT:    vmovapd %ymm2, (%rsi)
+; AVX2-NEXT:    vmovapd %ymm3, 32(%rsi)
 ; AVX2-NEXT:    vzeroupper
 ; AVX2-NEXT:    retq
 ;

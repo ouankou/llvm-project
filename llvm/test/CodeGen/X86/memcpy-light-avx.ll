@@ -18,8 +18,8 @@ define void @test1(ptr %a, ptr %b) nounwind {
 ; NO256:       # %bb.0:
 ; NO256-NEXT:    vmovups (%rsi), %xmm0
 ; NO256-NEXT:    vmovups 16(%rsi), %xmm1
-; NO256-NEXT:    vmovups %xmm1, 16(%rdi)
 ; NO256-NEXT:    vmovups %xmm0, (%rdi)
+; NO256-NEXT:    vmovups %xmm1, 16(%rdi)
 ; NO256-NEXT:    retq
   tail call void @llvm.memcpy.p0.p0.i64(ptr %a, ptr %b, i64 32, i1 0 )
   ret void

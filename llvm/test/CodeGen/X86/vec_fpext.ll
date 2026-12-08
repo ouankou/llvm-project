@@ -129,10 +129,10 @@ define void @fpext_frommem4(ptr %in, ptr %out) {
 ; X86-SSE:       # %bb.0: # %entry
 ; X86-SSE-NEXT:    movl {{[0-9]+}}(%esp), %eax # encoding: [0x8b,0x44,0x24,0x08]
 ; X86-SSE-NEXT:    movl {{[0-9]+}}(%esp), %ecx # encoding: [0x8b,0x4c,0x24,0x04]
-; X86-SSE-NEXT:    cvtps2pd (%ecx), %xmm0 # encoding: [0x0f,0x5a,0x01]
-; X86-SSE-NEXT:    cvtps2pd 8(%ecx), %xmm1 # encoding: [0x0f,0x5a,0x49,0x08]
-; X86-SSE-NEXT:    movups %xmm1, 16(%eax) # encoding: [0x0f,0x11,0x48,0x10]
-; X86-SSE-NEXT:    movups %xmm0, (%eax) # encoding: [0x0f,0x11,0x00]
+; X86-SSE-NEXT:    cvtps2pd 8(%ecx), %xmm0 # encoding: [0x0f,0x5a,0x41,0x08]
+; X86-SSE-NEXT:    cvtps2pd (%ecx), %xmm1 # encoding: [0x0f,0x5a,0x09]
+; X86-SSE-NEXT:    movups %xmm1, (%eax) # encoding: [0x0f,0x11,0x08]
+; X86-SSE-NEXT:    movups %xmm0, 16(%eax) # encoding: [0x0f,0x11,0x40,0x10]
 ; X86-SSE-NEXT:    retl # encoding: [0xc3]
 ;
 ; X86-AVX-LABEL: fpext_frommem4:
@@ -155,10 +155,10 @@ define void @fpext_frommem4(ptr %in, ptr %out) {
 ;
 ; X64-SSE-LABEL: fpext_frommem4:
 ; X64-SSE:       # %bb.0: # %entry
-; X64-SSE-NEXT:    cvtps2pd (%rdi), %xmm0 # encoding: [0x0f,0x5a,0x07]
-; X64-SSE-NEXT:    cvtps2pd 8(%rdi), %xmm1 # encoding: [0x0f,0x5a,0x4f,0x08]
-; X64-SSE-NEXT:    movups %xmm1, 16(%rsi) # encoding: [0x0f,0x11,0x4e,0x10]
-; X64-SSE-NEXT:    movups %xmm0, (%rsi) # encoding: [0x0f,0x11,0x06]
+; X64-SSE-NEXT:    cvtps2pd 8(%rdi), %xmm0 # encoding: [0x0f,0x5a,0x47,0x08]
+; X64-SSE-NEXT:    cvtps2pd (%rdi), %xmm1 # encoding: [0x0f,0x5a,0x0f]
+; X64-SSE-NEXT:    movups %xmm1, (%rsi) # encoding: [0x0f,0x11,0x0e]
+; X64-SSE-NEXT:    movups %xmm0, 16(%rsi) # encoding: [0x0f,0x11,0x46,0x10]
 ; X64-SSE-NEXT:    retq # encoding: [0xc3]
 ;
 ; X64-AVX-LABEL: fpext_frommem4:
@@ -186,24 +186,24 @@ define void @fpext_frommem8(ptr %in, ptr %out) {
 ; X86-SSE:       # %bb.0: # %entry
 ; X86-SSE-NEXT:    movl {{[0-9]+}}(%esp), %eax # encoding: [0x8b,0x44,0x24,0x08]
 ; X86-SSE-NEXT:    movl {{[0-9]+}}(%esp), %ecx # encoding: [0x8b,0x4c,0x24,0x04]
-; X86-SSE-NEXT:    cvtps2pd 8(%ecx), %xmm0 # encoding: [0x0f,0x5a,0x41,0x08]
-; X86-SSE-NEXT:    cvtps2pd (%ecx), %xmm1 # encoding: [0x0f,0x5a,0x09]
-; X86-SSE-NEXT:    cvtps2pd 24(%ecx), %xmm2 # encoding: [0x0f,0x5a,0x51,0x18]
-; X86-SSE-NEXT:    cvtps2pd 16(%ecx), %xmm3 # encoding: [0x0f,0x5a,0x59,0x10]
-; X86-SSE-NEXT:    movups %xmm3, 32(%eax) # encoding: [0x0f,0x11,0x58,0x20]
-; X86-SSE-NEXT:    movups %xmm2, 48(%eax) # encoding: [0x0f,0x11,0x50,0x30]
-; X86-SSE-NEXT:    movups %xmm1, (%eax) # encoding: [0x0f,0x11,0x08]
-; X86-SSE-NEXT:    movups %xmm0, 16(%eax) # encoding: [0x0f,0x11,0x40,0x10]
+; X86-SSE-NEXT:    cvtps2pd 24(%ecx), %xmm0 # encoding: [0x0f,0x5a,0x41,0x18]
+; X86-SSE-NEXT:    cvtps2pd 16(%ecx), %xmm1 # encoding: [0x0f,0x5a,0x49,0x10]
+; X86-SSE-NEXT:    cvtps2pd 8(%ecx), %xmm2 # encoding: [0x0f,0x5a,0x51,0x08]
+; X86-SSE-NEXT:    cvtps2pd (%ecx), %xmm3 # encoding: [0x0f,0x5a,0x19]
+; X86-SSE-NEXT:    movups %xmm3, (%eax) # encoding: [0x0f,0x11,0x18]
+; X86-SSE-NEXT:    movups %xmm2, 16(%eax) # encoding: [0x0f,0x11,0x50,0x10]
+; X86-SSE-NEXT:    movups %xmm1, 32(%eax) # encoding: [0x0f,0x11,0x48,0x20]
+; X86-SSE-NEXT:    movups %xmm0, 48(%eax) # encoding: [0x0f,0x11,0x40,0x30]
 ; X86-SSE-NEXT:    retl # encoding: [0xc3]
 ;
 ; X86-AVX-LABEL: fpext_frommem8:
 ; X86-AVX:       # %bb.0: # %entry
 ; X86-AVX-NEXT:    movl {{[0-9]+}}(%esp), %eax # encoding: [0x8b,0x44,0x24,0x08]
 ; X86-AVX-NEXT:    movl {{[0-9]+}}(%esp), %ecx # encoding: [0x8b,0x4c,0x24,0x04]
-; X86-AVX-NEXT:    vcvtps2pd (%ecx), %ymm0 # encoding: [0xc5,0xfc,0x5a,0x01]
-; X86-AVX-NEXT:    vcvtps2pd 16(%ecx), %ymm1 # encoding: [0xc5,0xfc,0x5a,0x49,0x10]
-; X86-AVX-NEXT:    vmovups %ymm1, 32(%eax) # encoding: [0xc5,0xfc,0x11,0x48,0x20]
-; X86-AVX-NEXT:    vmovups %ymm0, (%eax) # encoding: [0xc5,0xfc,0x11,0x00]
+; X86-AVX-NEXT:    vcvtps2pd 16(%ecx), %ymm0 # encoding: [0xc5,0xfc,0x5a,0x41,0x10]
+; X86-AVX-NEXT:    vcvtps2pd (%ecx), %ymm1 # encoding: [0xc5,0xfc,0x5a,0x09]
+; X86-AVX-NEXT:    vmovups %ymm1, (%eax) # encoding: [0xc5,0xfc,0x11,0x08]
+; X86-AVX-NEXT:    vmovups %ymm0, 32(%eax) # encoding: [0xc5,0xfc,0x11,0x40,0x20]
 ; X86-AVX-NEXT:    vzeroupper # encoding: [0xc5,0xf8,0x77]
 ; X86-AVX-NEXT:    retl # encoding: [0xc3]
 ;
@@ -218,22 +218,22 @@ define void @fpext_frommem8(ptr %in, ptr %out) {
 ;
 ; X64-SSE-LABEL: fpext_frommem8:
 ; X64-SSE:       # %bb.0: # %entry
-; X64-SSE-NEXT:    cvtps2pd 8(%rdi), %xmm0 # encoding: [0x0f,0x5a,0x47,0x08]
-; X64-SSE-NEXT:    cvtps2pd (%rdi), %xmm1 # encoding: [0x0f,0x5a,0x0f]
-; X64-SSE-NEXT:    cvtps2pd 24(%rdi), %xmm2 # encoding: [0x0f,0x5a,0x57,0x18]
-; X64-SSE-NEXT:    cvtps2pd 16(%rdi), %xmm3 # encoding: [0x0f,0x5a,0x5f,0x10]
-; X64-SSE-NEXT:    movups %xmm3, 32(%rsi) # encoding: [0x0f,0x11,0x5e,0x20]
-; X64-SSE-NEXT:    movups %xmm2, 48(%rsi) # encoding: [0x0f,0x11,0x56,0x30]
-; X64-SSE-NEXT:    movups %xmm1, (%rsi) # encoding: [0x0f,0x11,0x0e]
-; X64-SSE-NEXT:    movups %xmm0, 16(%rsi) # encoding: [0x0f,0x11,0x46,0x10]
+; X64-SSE-NEXT:    cvtps2pd 24(%rdi), %xmm0 # encoding: [0x0f,0x5a,0x47,0x18]
+; X64-SSE-NEXT:    cvtps2pd 16(%rdi), %xmm1 # encoding: [0x0f,0x5a,0x4f,0x10]
+; X64-SSE-NEXT:    cvtps2pd 8(%rdi), %xmm2 # encoding: [0x0f,0x5a,0x57,0x08]
+; X64-SSE-NEXT:    cvtps2pd (%rdi), %xmm3 # encoding: [0x0f,0x5a,0x1f]
+; X64-SSE-NEXT:    movups %xmm3, (%rsi) # encoding: [0x0f,0x11,0x1e]
+; X64-SSE-NEXT:    movups %xmm2, 16(%rsi) # encoding: [0x0f,0x11,0x56,0x10]
+; X64-SSE-NEXT:    movups %xmm1, 32(%rsi) # encoding: [0x0f,0x11,0x4e,0x20]
+; X64-SSE-NEXT:    movups %xmm0, 48(%rsi) # encoding: [0x0f,0x11,0x46,0x30]
 ; X64-SSE-NEXT:    retq # encoding: [0xc3]
 ;
 ; X64-AVX-LABEL: fpext_frommem8:
 ; X64-AVX:       # %bb.0: # %entry
-; X64-AVX-NEXT:    vcvtps2pd (%rdi), %ymm0 # encoding: [0xc5,0xfc,0x5a,0x07]
-; X64-AVX-NEXT:    vcvtps2pd 16(%rdi), %ymm1 # encoding: [0xc5,0xfc,0x5a,0x4f,0x10]
-; X64-AVX-NEXT:    vmovups %ymm1, 32(%rsi) # encoding: [0xc5,0xfc,0x11,0x4e,0x20]
-; X64-AVX-NEXT:    vmovups %ymm0, (%rsi) # encoding: [0xc5,0xfc,0x11,0x06]
+; X64-AVX-NEXT:    vcvtps2pd 16(%rdi), %ymm0 # encoding: [0xc5,0xfc,0x5a,0x47,0x10]
+; X64-AVX-NEXT:    vcvtps2pd (%rdi), %ymm1 # encoding: [0xc5,0xfc,0x5a,0x0f]
+; X64-AVX-NEXT:    vmovups %ymm1, (%rsi) # encoding: [0xc5,0xfc,0x11,0x0e]
+; X64-AVX-NEXT:    vmovups %ymm0, 32(%rsi) # encoding: [0xc5,0xfc,0x11,0x46,0x20]
 ; X64-AVX-NEXT:    vzeroupper # encoding: [0xc5,0xf8,0x77]
 ; X64-AVX-NEXT:    retq # encoding: [0xc3]
 ;

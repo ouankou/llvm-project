@@ -9325,6 +9325,93 @@ bool X86InstrInfo::shouldScheduleLoadsNear(SDNode *Load1, SDNode *Load2,
   return true;
 }
 
+bool X86InstrInfo::areStoresToSameBasePtr(SDNode *Store1, SDNode *Store2,
+                                          int64_t &Offset1,
+                                          int64_t &Offset2) const {
+  if (!Store1->isMachineOpcode() || !Store2->isMachineOpcode())
+    return false;
+
+  auto IsVectorStoreOpcode = [](unsigned Opcode) {
+    switch (Opcode) {
+    default:
+      return false;
+    case X86::MOVAPSmr:
+    case X86::MOVUPSmr:
+    case X86::MOVAPDmr:
+    case X86::MOVUPDmr:
+    case X86::MOVDQAmr:
+    case X86::MOVDQUmr:
+    // AVX store instructions
+    case X86::VMOVAPSmr:
+    case X86::VMOVUPSmr:
+    case X86::VMOVAPDmr:
+    case X86::VMOVUPDmr:
+    case X86::VMOVDQAmr:
+    case X86::VMOVDQUmr:
+    case X86::VMOVAPSYmr:
+    case X86::VMOVUPSYmr:
+    case X86::VMOVAPDYmr:
+    case X86::VMOVUPDYmr:
+    case X86::VMOVDQAYmr:
+    case X86::VMOVDQUYmr:
+    // AVX512 store instructions
+    case X86::VMOVAPSZ128mr:
+    case X86::VMOVUPSZ128mr:
+    case X86::VMOVAPSZ128mr_NOVLX:
+    case X86::VMOVUPSZ128mr_NOVLX:
+    case X86::VMOVAPDZ128mr:
+    case X86::VMOVUPDZ128mr:
+    case X86::VMOVDQU8Z128mr:
+    case X86::VMOVDQU16Z128mr:
+    case X86::VMOVDQA32Z128mr:
+    case X86::VMOVDQU32Z128mr:
+    case X86::VMOVDQA64Z128mr:
+    case X86::VMOVDQU64Z128mr:
+    case X86::VMOVAPSZ256mr:
+    case X86::VMOVUPSZ256mr:
+    case X86::VMOVAPSZ256mr_NOVLX:
+    case X86::VMOVUPSZ256mr_NOVLX:
+    case X86::VMOVAPDZ256mr:
+    case X86::VMOVUPDZ256mr:
+    case X86::VMOVDQU8Z256mr:
+    case X86::VMOVDQU16Z256mr:
+    case X86::VMOVDQA32Z256mr:
+    case X86::VMOVDQU32Z256mr:
+    case X86::VMOVDQA64Z256mr:
+    case X86::VMOVDQU64Z256mr:
+    case X86::VMOVAPSZmr:
+    case X86::VMOVUPSZmr:
+    case X86::VMOVAPDZmr:
+    case X86::VMOVUPDZmr:
+    case X86::VMOVDQU8Zmr:
+    case X86::VMOVDQU16Zmr:
+    case X86::VMOVDQA32Zmr:
+    case X86::VMOVDQU32Zmr:
+    case X86::VMOVDQA64Zmr:
+    case X86::VMOVDQU64Zmr:
+      return true;
+    }
+  };
+
+  if (!IsVectorStoreOpcode(Store1->getMachineOpcode()) ||
+      !IsVectorStoreOpcode(Store2->getMachineOpcode()))
+    return false;
+
+  // The stored value follows the address operands, then the chain.
+  return getSameBaseDisplacements(Store1, Store2, X86::AddrNumOperands + 1,
+                                  Offset1, Offset2);
+}
+
+bool X86InstrInfo::shouldOrderStores(SDNode *Store1, SDNode *Store2,
+                                     int64_t Offset1, int64_t Offset2) const {
+  assert(Offset2 > Offset1);
+  TypeSize Size1 =
+      Store1->getOperand(X86::AddrNumOperands).getValueType().getStoreSize();
+  TypeSize Size2 =
+      Store2->getOperand(X86::AddrNumOperands).getValueType().getStoreSize();
+  return Size1 == Size2 && Offset2 - Offset1 == (int64_t)Size1.getFixedValue();
+}
+
 bool X86InstrInfo::isSchedulingBoundary(const MachineInstr &MI,
                                         const MachineBasicBlock *MBB,
                                         const MachineFunction &MF) const {
