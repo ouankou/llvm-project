@@ -1876,11 +1876,13 @@ Prescanner::IsFixedFormCompilerDirectiveLine(const char *start) const {
 }
 
 std::optional<Prescanner::LineClassification>
-Prescanner::IsFreeFormCompilerDirectiveLine(const char *start) const {
+Prescanner::IsFreeFormCompilerDirectiveLine(
+    const char *start, const TokenSequence *expandedLine) const {
   if (const char *p{
           SkipWhiteSpaceIncludingEmptyMacros(start, /*cComment=*/nullptr)};
       p && *p == '!') {
-    if (auto lnClass{IsCompilerDirectiveSentinelAfterKeywordMacro(p + 1)}) {
+    if (auto lnClass{IsCompilerDirectiveSentinelAfterKeywordMacro(
+            p + 1, expandedLine)}) {
       if (lnClass->kind == LineClassification::Kind::CompilerDirective) {
         const char *sentinel{lnClass->sentinel};
         CHECK(sentinel != nullptr);
@@ -2007,9 +2009,14 @@ Prescanner::IsCompilerDirectiveSentinel(const char *p) const {
 }
 
 auto Prescanner::IsCompilerDirectiveSentinelAfterKeywordMacro(
-    const char *p) const -> std::optional<LineClassification> {
+    const char *p, const TokenSequence *expandedLine) const
+    -> std::optional<LineClassification> {
   if (auto name{GetKeywordMacroName(p)}) {
-    Provenance provenance{GetProvenance(p)};
+    // GetProvenance() is valid only for characters of the source.
+    Provenance provenance{expandedLine
+            ? expandedLine->GetCharProvenance(static_cast<std::size_t>(
+                  p - expandedLine->ToCharBlock().begin()))
+            : GetProvenance(p)};
     TokenSequence expansion{ExpandKeywordMacro(*name, provenance)};
     expansion.Put("\n", 1, provenance); // termination
     CharBlock block{expansion.ToLowerCase().ToCharBlock()};
@@ -2025,7 +2032,8 @@ auto Prescanner::IsCompilerDirectiveSentinelAfterKeywordMacro(
   return std::nullopt;
 }
 
-auto Prescanner::ClassifyLine(const char *start) const -> LineClassification {
+auto Prescanner::ClassifyLine(const char *start,
+    const TokenSequence *expandedLine) const -> LineClassification {
   if (inFixedForm_) {
     if (std::optional<LineClassification> lc{
             IsFixedFormCompilerDirectiveLine(start)}) {
@@ -2036,7 +2044,7 @@ auto Prescanner::ClassifyLine(const char *start) const -> LineClassification {
     }
   } else {
     if (std::optional<LineClassification> lc{
-            IsFreeFormCompilerDirectiveLine(start)}) {
+            IsFreeFormCompilerDirectiveLine(start, expandedLine)}) {
       return std::move(*lc);
     }
     if (const char *bang{IsFreeFormComment(start)}) {
@@ -2068,7 +2076,7 @@ Prescanner::LineClassification Prescanner::ClassifyLine(
   tokens.PutNextTokenChar('\n', newlineProvenance);
   tokens.CloseToken();
   const char *ppd{tokens.ToCharBlock().begin()};
-  LineClassification classification{ClassifyLine(ppd)};
+  LineClassification classification{ClassifyLine(ppd, &tokens)};
   tokens.pop_back(); // remove the newline
   return classification;
 }

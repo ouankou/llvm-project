@@ -267,16 +267,20 @@ private:
   bool Continuation(bool mightNeedFixedFormSpace);
   std::optional<LineClassification> IsFixedFormCompilerDirectiveLine(
       const char *) const;
+  // These take the TokenSequence holding the text when it is a macro
+  // expansion rather than this prescanner's source.
   std::optional<LineClassification> IsFreeFormCompilerDirectiveLine(
-      const char *) const;
-  LineClassification ClassifyLine(const char *) const;
+      const char *, const TokenSequence *expandedLine) const;
+  LineClassification ClassifyLine(
+      const char *, const TokenSequence *expandedLine = nullptr) const;
   LineClassification ClassifyLine(
       TokenSequence &, Provenance newlineProvenance) const;
   bool SourceFormChange(std::string &&);
   bool CompilerDirectiveContinuation(TokenSequence &, const char *sentinel);
   bool SourceLineContinuation(TokenSequence &);
   std::optional<LineClassification>
-  IsCompilerDirectiveSentinelAfterKeywordMacro(const char *p) const;
+  IsCompilerDirectiveSentinelAfterKeywordMacro(
+      const char *p, const TokenSequence *expandedLine = nullptr) const;
 
   Messages &messages_;
   CookedSource &cooked_;
