@@ -1853,9 +1853,11 @@ Prescanner::IsFixedFormCompilerDirectiveLine(const char *start) const {
     }
     ++column;
   }
-  const bool isOpenMPSentinelScan{isOpenMPConditional ||
-      (features_.IsEnabled(LanguageFeature::OpenMP) &&
-          std::strcmp(sentinel, "$omp") == 0)};
+  // An !$omp line holding only blanks and a comment is a comment card, not an
+  // empty directive, however $omp came to be registered: by -fopenmp, by -E,
+  // or through Options::compilerDirectiveSentinels.
+  const bool isOpenMPSentinelScan{
+      isOpenMPConditional || std::strcmp(sentinel, "$omp") == 0};
   if (isOpenMPSentinelScan) {
     for (; !IsPastFixedFormColumnLimit(column); ++column, ++p) {
       if (IsSpaceOrTab(p)) {

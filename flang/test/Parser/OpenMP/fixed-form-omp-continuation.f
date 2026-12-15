@@ -1,6 +1,9 @@
 ! RUN: %flang_fc1 -fopenmp -ffixed-form -fdebug-unparse %s 2>&1 | FileCheck %s --ignore-case
 ! RUN: %flang_fc1 -fopenmp -ffixed-form -fdebug-dump-parse-tree %s 2>&1 | FileCheck %s --check-prefix=TREE
+! RUN: %flang_fc1 -ffixed-form -E %s 2>&1 | FileCheck %s --check-prefix=CPP
 ! Exercise fixed-form OpenMP sentinels with continuation and column-72 padding.
+! An !$omp comment card is a comment also when -E registers $omp without
+! -fopenmp.
       subroutine sub1
 !23456789012345678901234567890123456789012345678901234567890123456789012
 *$omp   paral
@@ -19,9 +22,16 @@ c$ompyections n
       print *,'ok'
 !$omp end sections
       end subroutine
+      subroutine sub3
+!$omp parallel
+!$omp  ! a comment card, not an empty directive
+      print *,'ok'
+!$omp end parallel
+      end subroutine
       program main
       call sub1
       call sub2
+      call sub3
       end program
 
 !CHECK: !$omp parallel sections num_threads(2_4)
@@ -30,6 +40,20 @@ c$ompyections n
 !CHECK: !$omp sections{{$}}
 !CHECK: !$omp section{{$}}
 !CHECK: !$omp end sections{{$}}
+!CHECK: !$omp parallel{{$}}
+!CHECK: !$omp end parallel{{$}}
+
+!CPP-LABEL: subroutine sub2
+!CPP-NEXT: !$omp sections{{$}}
+!CPP-NEXT: !$omp section{{$}}
+!CPP-NOT: !$omp
+!CPP: print *,'ok'
+!CPP-NEXT: !$omp end sections{{$}}
+!CPP-LABEL: subroutine sub3
+!CPP-NEXT: !$omp parallel{{$}}
+!CPP-NOT: !$omp
+!CPP: print *,'ok'
+!CPP-NEXT: !$omp end parallel{{$}}
 
 !TREE: OpenMPSectionsConstruct
 !TREE: OmpSectionDirective
