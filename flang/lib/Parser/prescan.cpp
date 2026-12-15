@@ -1669,12 +1669,9 @@ const char *Prescanner::GetFreeFormContinuationLine(
     // Conditional lines can be continuations
     if (auto lClass{IsCompilerDirectiveSentinelAfterKeywordMacro(p + 1)}) {
       if (lClass->sentinel &&
-          ((IsOpenMPConditionalLine(lClass->sentinel) &&
-               features_.IsEnabled(LanguageFeature::OpenMP)) ||
-              (IsOpenACCConditionalLine(lClass->sentinel) &&
-                  features_.IsEnabled(LanguageFeature::OpenACC)) ||
-              (IsCUDAConditionalLine(lClass->sentinel) &&
-                  features_.IsEnabled(LanguageFeature::CUDA)))) {
+          (IsOpenMPConditionalLine(lClass->sentinel) ||
+              IsOpenACCConditionalLine(lClass->sentinel) ||
+              IsCUDAConditionalLine(lClass->sentinel))) {
         lineStart = p = SkipWhiteSpace(p + 1 + lClass->payloadOffset);
       }
     }
