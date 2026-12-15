@@ -123,7 +123,7 @@ void Prescanner::Statement() {
     NextLine();
     return;
   case LineClassification::Kind::IncludeLine:
-    FortranInclude(nextLine_ + line.payloadOffset);
+    FortranInclude(nextLine_, nextLine_ + line.payloadOffset);
     NextLine();
     return;
   case LineClassification::Kind::ConditionalCompilationDirective:
@@ -161,7 +161,7 @@ void Prescanner::Statement() {
     if (condOffset && !preprocessingOnly_) {
       at_ += *condOffset, column_ += *condOffset;
       if (auto payload{IsIncludeLine(at_)}) {
-        FortranInclude(at_ + *payload);
+        FortranInclude(statementStart, at_ + *payload);
         return;
       }
       if (inFixedForm_) {
@@ -305,9 +305,28 @@ void Prescanner::Statement() {
     switch (ppl.kind) {
     case LineClassification::Kind::Comment:
       break;
-    case LineClassification::Kind::IncludeLine:
-      FortranInclude(preprocessed->TokenAt(0).begin() + ppl.payloadOffset);
-      break;
+    case LineClassification::Kind::IncludeLine: {
+      // The expansion replaces the source lines of the statement, through
+      // the end of the line that holds its last character from the source
+      // (padding is not); at_ can be past directive lines that follow it.
+      ProvenanceRange rest{GetProvenanceRange(statementStart, limit_)};
+      const char *end{statementStart};
+      for (std::size_t j{tokens.SizeInChars()}; j-- > 0;) {
+        if (Provenance last{tokens.GetCharProvenance(j)}; rest.Contains(last)) {
+          end += rest.MemberOffset(last);
+          break;
+        }
+      }
+      while (end < limit_ && *end != '\n') {
+        ++end;
+      }
+      ProvenanceRange expandedFrom{GetProvenanceRange(statementStart, end)};
+      // FortranInclude() scans the expansion up to its newline.
+      preprocessed->Put("\n", 1, newlineProvenance);
+      FortranInclude(statementStart,
+          preprocessed->ToCharBlock().begin() + ppl.payloadOffset,
+          &*preprocessed, expandedFrom);
+    } break;
     case LineClassification::Kind::ConditionalCompilationDirective:
     case LineClassification::Kind::IncludeDirective:
     case LineClassification::Kind::DefinitionDirective:
@@ -1358,7 +1377,20 @@ std::optional<std::size_t> Prescanner::IsIncludeLine(const char *start) const {
   return std::nullopt;
 }
 
-void Prescanner::FortranInclude(const char *firstQuote) {
+void Prescanner::FortranInclude(const char *lineStart, const char *firstQuote,
+    const TokenSequence *expandedLine, ProvenanceRange expandedFrom) {
+  // GetProvenanceRange() is valid only for characters of the source.  An
+  // expansion can combine text from several origins, so a message about its
+  // text is located at the first character of the offending text.
+  auto textRange{[&](const char *first, const char *afterLast) {
+    if (expandedLine) {
+      return ProvenanceRange{
+          expandedLine->GetCharProvenance(static_cast<std::size_t>(
+              first - expandedLine->ToCharBlock().begin())),
+          1};
+    }
+    return GetProvenanceRange(first, afterLast);
+  }};
   const char *p{firstQuote};
   while (*p != '"' && *p != '\'') {
     ++p;
@@ -1375,8 +1407,7 @@ void Prescanner::FortranInclude(const char *firstQuote) {
     path += *p;
   }
   if (*p != quote) {
-    Say(GetProvenanceRange(firstQuote, p),
-        "malformed path name string"_err_en_US);
+    Say(textRange(firstQuote, p), "malformed path name string"_err_en_US);
     return;
   }
   p = SkipWhiteSpace(p + 1);
@@ -1385,13 +1416,13 @@ void Prescanner::FortranInclude(const char *firstQuote) {
     for (; *p != '\n' && *p != '!'; ++p) {
     }
     if (features_.ShouldWarn(common::UsageWarning::Scanning)) {
-      Say(common::UsageWarning::Scanning, GetProvenanceRange(garbage, p),
+      Say(common::UsageWarning::Scanning, textRange(garbage, p),
           "excess characters after path name"_warn_en_US);
     }
   }
   std::string buf;
   llvm::raw_string_ostream error{buf};
-  Provenance provenance{GetProvenance(nextLine_)};
+  Provenance provenance{GetProvenance(lineStart)};
   std::optional<std::string> prependPath;
   if (const SourceFile * currentFile{allSources_.GetSourceFile(provenance)}) {
     prependPath = DirectoryName(currentFile->path());
@@ -1401,8 +1432,9 @@ void Prescanner::FortranInclude(const char *firstQuote) {
   if (!included) {
     Say(provenance, "INCLUDE: %s"_err_en_US, buf);
   } else if (included->bytes() > 0) {
+    // The included file replaces the INCLUDE line's source text.
     ProvenanceRange includeLineRange{
-        provenance, static_cast<std::size_t>(p - nextLine_)};
+        expandedLine ? expandedFrom : GetProvenanceRange(lineStart, p)};
     ProvenanceRange fileRange{
         allSources_.AddIncludedFile(*included, includeLineRange)};
     Preprocessor cleanPrepro{allSources_};

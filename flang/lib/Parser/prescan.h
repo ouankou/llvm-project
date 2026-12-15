@@ -255,7 +255,13 @@ private:
   bool IsFixedFormCommentLine(const char *) const;
   const char *IsFreeFormComment(const char *) const;
   std::optional<std::size_t> IsIncludeLine(const char *) const;
-  void FortranInclude(const char *quote);
+  // The INCLUDE line begins at 'lineStart' in the source, and 'quote' points
+  // into it.  When the INCLUDE line is the result of macro replacement,
+  // 'quote' points instead into 'expandedLine', which replaces the source
+  // text 'expandedFrom'.
+  void FortranInclude(const char *lineStart, const char *quote,
+      const TokenSequence *expandedLine = nullptr,
+      ProvenanceRange expandedFrom = {});
   const char *IsPreprocessorDirectiveLine(const char *) const;
   const char *FixedFormContinuationLine(
       bool atNewline, const char *&cComment, const char *&unterminatedCComment);
