@@ -441,6 +441,45 @@ void Preprocessor::Define(const std::string &macro, const std::string &value) {
 
 void Preprocessor::Undefine(std::string macro) { definitions_.erase(macro); }
 
+// The provenance of a macro invocation, from its name through its closing
+// parenthesis.  Blanks that the prescanner skipped leave gaps between the
+// provenance of the tokens, or of the pieces of a token; the range spans a
+// gap that holds only such blanks in the source, and ends at any other gap,
+// such as a continuation line or text elsewhere.
+static ProvenanceRange GetInvocationProvenanceRange(const TokenSequence &input,
+    std::size_t first, std::size_t last, const AllSources &allSources) {
+  auto onlyBlanks{[&](ProvenanceRange gap) {
+    const char *p{allSources.GetSource(gap)};
+    if (!p) {
+      return false;
+    }
+    for (const char *end{p + gap.size()}; p < end;) {
+      int n{IsSpaceOrTab(p)};
+      if (n == 0 || n > end - p) {
+        return false;
+      }
+      p += n;
+    }
+    return true;
+  }};
+  ProvenanceRange range{input.GetTokenProvenanceRange(first)};
+  std::size_t offset{range.size()};
+  for (std::size_t j{first}; j <= last; ++j, offset = 0) {
+    for (std::size_t bytes{input.TokenAt(j).size()}; offset < bytes;) {
+      ProvenanceRange piece{input.GetTokenProvenanceRange(j, offset)};
+      if (piece.start() < range.NextAfter() ||
+          (range.NextAfter() < piece.start() &&
+              !onlyBlanks(
+                  {range.NextAfter(), piece.start() - range.NextAfter()}))) {
+        return range;
+      }
+      range.Annex(piece);
+      offset += piece.size();
+    }
+  }
+  return range;
+}
+
 std::optional<TokenSequence> Preprocessor::MacroReplacement(
     const TokenSequence &input, const Prescanner &prescanner,
     std::optional<std::size_t> *partialFunctionLikeMacro, bool inIfExpression) {
@@ -653,7 +692,8 @@ std::optional<TokenSequence> Preprocessor::MacroReplacement(
       }
       if (!replaced.empty()) {
         ProvenanceRange from{def->replacement().GetProvenanceRange()};
-        ProvenanceRange use{input.GetIntervalProvenanceRange(j, k - j)};
+        ProvenanceRange use{
+            GetInvocationProvenanceRange(input, j, k, allSources_)};
         ProvenanceRange newRange{
             allSources_.AddMacroCall(from, use, replaced.ToString())};
         result.CopyWithProvenance(replaced, newRange);

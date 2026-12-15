@@ -48,25 +48,6 @@ Prescanner::Prescanner(const Prescanner &that, Preprocessor &prepro,
       compilerDirectiveBloomFilter_{that.compilerDirectiveBloomFilter_},
       compilerDirectiveSentinels_{that.compilerDirectiveSentinels_} {}
 
-// Returns number of bytes to skip
-static inline int IsSpace(const char *p) {
-  if (*p == ' ') {
-    return 1;
-  } else if (*p == '\xa0') { // LATIN-1 NBSP non-breaking space
-    return 1;
-  } else if (p[0] == '\xc2' && p[1] == '\xa0') { // UTF-8 NBSP
-    return 2;
-  } else if (*p == '\r') { // bare carriage return retained in line
-    return 1;
-  } else {
-    return 0;
-  }
-}
-
-static inline int IsSpaceOrTab(const char *p) {
-  return *p == '\t' ? 1 : IsSpace(p);
-}
-
 static inline constexpr bool IsFixedFormCommentChar(char ch) {
   return ch == '!' || ch == '*' || ch == 'C' || ch == 'c';
 }
